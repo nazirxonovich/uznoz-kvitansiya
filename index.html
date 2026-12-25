@@ -34,10 +34,345 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      position: relative;
+      overflow-x: hidden;
     }
-    .glass {
+    /* ======================================================================
+       LIQUID GLASS + GLASSMORPHISM THEME (Emerald Green & Sky Blue Accents)
+       ====================================================================== */
+    html {
+      scroll-behavior: smooth;
+    }
+    @keyframes liquidDrift {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      50%  { transform: translate3d(-1.8%, 1.6%, 0) scale(1.04); }
+      100% { transform: translate3d(1.8%, -1.4%, 0) scale(1.02); }
+    }
+    /* Serene blurred natural landscape atmosphere (100% offline SVG + gradients) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: -8%;
+      z-index: -1;
+      pointer-events: none;
+      animation: liquidDrift 22s ease-in-out infinite alternate;
+      background:
+        radial-gradient(760px circle at 14% 12%, rgba(16, 185, 129, 0.24), transparent 58%),
+        radial-gradient(720px circle at 88% 14%, rgba(14, 165, 233, 0.26), transparent 56%),
+        radial-gradient(860px circle at 50% 88%, rgba(52, 211, 153, 0.20), transparent 60%),
+        linear-gradient(180deg, #f0f9ff 0%, #e6f6f4 48%, #d7ebe3 100%);
+    }
+    .dark body::before {
+      background:
+        radial-gradient(820px circle at 12% 10%, rgba(16, 185, 129, 0.26), transparent 56%),
+        radial-gradient(760px circle at 88% 14%, rgba(14, 165, 233, 0.28), transparent 54%),
+        radial-gradient(840px circle at 50% 92%, rgba(6, 182, 212, 0.20), transparent 58%),
+        linear-gradient(180deg, #07111b 0%, #0b1925 52%, #081c1a 100%);
+    }
+    /* Subtle misty horizon silhouette beneath the glass */
+    body::after {
+      content: '';
+      position: fixed;
+      left: -4%; right: -4%; bottom: -4%;
+      height: 46vh;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.42;
+      filter: blur(22px);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: bottom center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 420' preserveAspectRatio='none'%3E%3Cpath fill='%2310b981' fill-opacity='0.34' d='M0,260 C220,170 420,310 690,230 C960,150 1180,290 1440,190 L1440,420 L0,420 Z'/%3E%3Cpath fill='%230ea5e9' fill-opacity='0.28' d='M0,310 C280,230 520,350 820,265 C1090,190 1260,310 1440,255 L1440,420 L0,420 Z'/%3E%3C/svg%3E");
+    }
+    .dark body::after { opacity: 0.34; }
+
+    /* Top Liquid Progress Bar */
+    #uzScrollProgress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      pointer-events: none;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.72);
+      transition: width 0.08s linear;
+    }
+
+    /* Frosted Liquid Glass Header & Sticky Nav */
+    header {
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(24px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(170%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8) !important;
+      box-shadow: 0 8px 30px -14px rgba(14, 116, 144, 0.22), inset 0 -1px 0 rgba(16, 185, 129, 0.14);
+    }
+    .dark header {
+      background: rgba(11, 22, 34, 0.64) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: 0 10px 34px -14px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(56, 189, 248, 0.14);
+    }
+    nav {
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.72) !important;
+    }
+    .dark nav {
+      background: rgba(9, 19, 30, 0.52) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Layered Liquid Glass Section Cards */
+    #accReceipt, #accAvia, #accEditor, #accPhoto, #accPrint, #accInvite, #accCalc {
+      position: relative;
+      background: rgba(255, 255, 255, 0.64) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.82) !important;
+      border-radius: 1.65rem !important;
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.34s ease, border-color 0.3s ease, background-color 0.3s ease;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 0 0 1px rgba(16, 185, 129, 0.06),
+        0 14px 38px -18px rgba(15, 23, 42, 0.16);
+    }
+    .dark #accReceipt, .dark #accAvia, .dark #accEditor, .dark #accPhoto, .dark #accPrint, .dark #accInvite, .dark #accCalc {
+      background: rgba(13, 25, 38, 0.58) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1px rgba(56, 189, 248, 0.06),
+        0 18px 46px -18px rgba(0, 0, 0, 0.72);
+    }
+    #accReceipt:hover, #accAvia:hover, #accEditor:hover, #accPhoto:hover, #accPrint:hover, #accInvite:hover, #accCalc:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.45) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        0 22px 48px -18px rgba(14, 165, 233, 0.28),
+        0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+    .dark #accReceipt:hover, .dark #accAvia:hover, .dark #accEditor:hover, .dark #accPhoto:hover, .dark #accPrint:hover, .dark #accInvite:hover, .dark #accCalc:hover {
+      border-color: rgba(52, 211, 153, 0.42) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 24px 54px -18px rgba(14, 165, 233, 0.34),
+        0 0 0 1px rgba(16, 185, 129, 0.22);
+    }
+    #accReceipt.acc-open, #accAvia.acc-open, #accEditor.acc-open, #accPhoto.acc-open, #accPrint.acc-open, #accInvite.acc-open, #accCalc.acc-open {
+      background: rgba(255, 255, 255, 0.76) !important;
+      border-color: rgba(14, 165, 233, 0.48) !important;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        0 24px 58px -20px rgba(16, 185, 129, 0.30);
+    }
+    .dark #accReceipt.acc-open, .dark #accAvia.acc-open, .dark #accEditor.acc-open, .dark #accPhoto.acc-open, .dark #accPrint.acc-open, .dark #accInvite.acc-open, .dark #accCalc.acc-open {
+      background: rgba(13, 27, 42, 0.72) !important;
+      border-color: rgba(56, 189, 248, 0.38) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        0 26px 60px -20px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Soft Specular Sheen gliding over glass header button on hover */
+    button[data-acc-toggle] {
+      position: relative;
+      overflow: hidden;
+    }
+    button[data-acc-toggle]::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -120%;
+      width: 55%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .dark button[data-acc-toggle]::before {
+      background: linear-gradient(110deg, transparent, rgba(186, 230, 253, 0.18), transparent);
+    }
+    button[data-acc-toggle]:hover::before { left: 145%; }
+
+    /* Silky-smooth accordion & collapsible details animations */
+    @keyframes accReveal {
+      from { opacity: 0; transform: translateY(-10px) scale(0.986); filter: blur(2px); }
+      to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes uzSmoothDrop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .acc-open > .acc-body {
+      animation: accReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    details.uz-smooth-details[open] > *:not(summary) {
+      animation: uzSmoothDrop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    details.uz-smooth-details > summary {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    details.uz-smooth-details > summary:hover {
+      background-color: rgba(16, 185, 129, 0.10);
+    }
+    details.uz-smooth-details > summary::-webkit-details-marker { display: none; }
+    details.uz-smooth-details[open] > summary .uz-det-arrow { transform: rotate(180deg); }
+    .uz-det-arrow { transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Icon badge pop on card hover */
+    button[data-acc-toggle] > div > div:first-child {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 6px 16px -6px rgba(15, 23, 42, 0.32);
+    }
+    button[data-acc-toggle]:hover > div > div:first-child {
+      transform: scale(1.12) rotate(-3deg);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 10px 22px -6px rgba(16, 185, 129, 0.50);
+    }
+
+    /* Gentle Liquid Ripple Effect */
+    @keyframes uzRippleAnim {
+      from { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
+      to   { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+    .uz-ripple-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.88), rgba(56,189,248,0.38));
+      pointer-events: none;
+      width: 120px; height: 120px;
+      animation: uzRippleAnim 0.58s ease-out forwards;
+      z-index: 5;
+    }
+
+    /* Glossy Liquid Primary Buttons */
+    @keyframes uzSheen {
+      0%   { left: -120%; }
+      38%  { left: 145%; }
+      100% { left: 145%; }
+    }
+    .uz-btn-glow {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px -8px rgba(14, 165, 233, 0.45);
+    }
+    .uz-btn-glow::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -120%;
+      width: 55%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.44), transparent);
+      transform: skewX(-22deg);
+      animation: uzSheen 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .uz-btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 12px 26px -8px rgba(16, 185, 129, 0.58);
+    }
+    .uz-btn-glow:active { transform: scale(0.95); }
+
+    /* Laser Scanner Line for Live Camera Modal */
+    @keyframes uzScanLaser {
+      0%   { top: 10%; opacity: 0.25; }
+      15%  { opacity: 1; }
+      50%  { top: 88%; opacity: 1; }
+      85%  { opacity: 1; }
+      100% { top: 10%; opacity: 0.25; }
+    }
+    .uz-scan-laser {
+      position: absolute;
+      left: 8%; right: 8%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #10b981, #38bdf8, #10b981, transparent);
+      box-shadow: 0 0 18px 3px rgba(16, 185, 129, 0.85);
+      border-radius: 9999px;
+      animation: uzScanLaser 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Tactile Spring Click Animation */
+    @keyframes uzClickPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(0.93); filter: brightness(1.08); }
+      75%  { transform: scale(1.035); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+    .uz-click-pop {
+      animation: uzClickPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    button:active { transform: scale(0.96); }
+
+    /* Frosted Quick Nav Pills (Emerald Green & Sky Blue Active) */
+    nav button[data-jump-acc] {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      border-radius: 9999px !important;
+      padding-left: 0.72rem !important;
+      padding-right: 0.72rem !important;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 4px 12px -6px rgba(15, 23, 42, 0.14);
+      transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dark nav button[data-jump-acc] {
+      background: rgba(20, 36, 52, 0.68) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 14px -6px rgba(0, 0, 0, 0.55);
+    }
+    nav button[data-jump-acc]:hover {
+      transform: translateY(-2px) scale(1.03);
+      border-color: rgba(16, 185, 129, 0.55) !important;
+      box-shadow: 0 8px 18px -6px rgba(16, 185, 129, 0.42);
+    }
+    nav button[data-jump-acc].jump-active {
+      background: linear-gradient(135deg, #10b981, #0ea5e9) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 20px -5px rgba(14, 165, 233, 0.62) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Smooth Rounded Form Controls & Toggle Accent */
+    input[type="checkbox"], input[type="range"] { accent-color: #10b981; }
+    .hit-card-modern {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .dark .hit-card-modern {
+      background: rgba(17, 31, 46, 0.68) !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+    }
+    .hit-card-modern:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 165, 233, 0.48) !important;
+      box-shadow: 0 10px 24px -10px rgba(14, 165, 233, 0.38);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    #btnScrollTop {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.92);
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: linear-gradient(135deg, #10b981, #0ea5e9) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 24px -6px rgba(14, 165, 233, 0.62);
+    }
+    #btnScrollTop.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .glass {
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
     /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -210,6 +545,38 @@
         max-width: 297mm !important;
         max-height: 210mm !important;
       }
+      body.print-doc-mode > *:not(#docPrintHost) { display: none !important; }
+      body.print-doc-mode {
+        margin: 0 !important; padding: 0 !important;
+        background: #ffffff !important;
+        height: auto !important; max-height: none !important;
+        overflow: visible !important;
+      }
+      html.print-doc-html {
+        margin: 0 !important; padding: 0 !important;
+        background: #ffffff !important;
+        height: auto !important; max-height: none !important;
+        overflow: visible !important;
+      }
+      body.print-doc-mode #docPrintHost {
+        display: block !important;
+        margin: 0 !important; padding: 0 !important;
+        background: #ffffff !important;
+      }
+      body.print-doc-mode #docPrintHost img {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important; padding: 0 !important;
+        border: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.print-doc-mode #docPrintHost img:last-child {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      #btnScrollTop, #uzScrollProgress, body::before, body::after { display: none !important; }
       body.print-receipt * { visibility: hidden !important; }
       body.print-receipt #receiptPrintArea,
       body.print-receipt #receiptPrintArea * { visibility: visible !important; }
@@ -329,32 +696,45 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-studio-900/85 glass">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <img id="mainHeaderLogo" src="" alt="UZNOZ" class="w-9 h-9 rounded-xl object-contain bg-white/95 p-0.5 shadow-lg shrink-0 border border-amber-400/40" />
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">UZNOZ Studio — MP3, Foto, Chek va Xitlar</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">uznoz music standarti · Teglar, muqova, matn va nom tozalash</p>
+          <p class="hidden">uznoz music standarti</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btnOpenStandards" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25 border border-indigo-200/70 dark:border-indigo-500/30 transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-          <span class="hidden sm:inline">Standart sozlamalar</span>
-          <span class="sm:hidden">Standart</span>
+      <div class="relative flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Compact Weather Button (Today & Tomorrow) -->
+        <button id="btnWeatherToggle" type="button" title="Bugun va ertangi ob-havo" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-bold bg-sky-50 text-sky-800 dark:bg-sky-500/15 dark:text-sky-200 border border-sky-200/80 dark:border-sky-500/35 hover:bg-sky-100 dark:hover:bg-sky-500/25 shadow-sm transition">
+          <span id="weatherBtnIcon" class="text-sm leading-none">🌤</span>
+          <span id="weatherBtnText" class="tabular-nums whitespace-nowrap">Ob-havo...</span>
         </button>
 
-        <button id="btnHeaderDownloadAll" class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-600/25 transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>Hammasini yuklash</span>
-          <span id="hdrTrackCount" class="px-1 py-0.2 rounded bg-white/20 text-[10px]">0</span>
-        </button>
+        <!-- Weather Popover -->
+        <div id="weatherPopover" class="hidden absolute right-0 top-12 z-50 w-72 sm:w-80 rounded-2xl border border-sky-200/80 dark:border-sky-500/30 bg-white/95 dark:bg-studio-900/95 backdrop-blur-xl shadow-2xl p-3 space-y-2.5 text-xs animate-in">
+          <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200 dark:border-slate-800">
+            <select id="weatherCitySelect" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-studio-850 text-xs font-bold">
+              <option value="namangan">📍 Namangan</option>
+              <option value="kosonsoy">📍 Kosonsoy</option>
+              <option value="toshkent">📍 Toshkent</option>
+              <option value="fargona">📍 Farg‘ona</option>
+              <option value="andijon">📍 Andijon</option>
+              <option value="samarqand">📍 Samarqand</option>
+              <option value="buxoro">📍 Buxoro</option>
+            </select>
+            <button id="btnWeatherRefresh" type="button" title="Yangilash" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-studio-800 hover:bg-sky-600 hover:text-white font-bold transition">↻</button>
+          </div>
+          <div id="weatherCardsWrap" class="grid grid-cols-2 gap-2">
+            <div class="col-span-2 text-center py-4 text-[11px] text-slate-400">Ma’lumot yuklanmoqda...</div>
+          </div>
+          <div id="weatherUpdatedNote" class="text-[10px] text-slate-400 text-right">Open-Meteo</div>
+        </div>
 
-        <button id="btnAddFiles" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-600/25 transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
-          <span>MP3 qo'shish</span>
-        </button>
+        <button id="btnLangToggle" type="button" title="Tilni almashtirish (O‘zbekcha / Русский)" class="px-2 py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white transition">UZ</button>
+
+        <button id="btnSoundToggle" type="button" title="Ovoz effektlarini yoqish/o‘chirish" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition text-sm leading-none">🔊</button>
 
         <button id="btnThemeToggle" title="Mavzuni almashtirish" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
           <svg id="iconSun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
@@ -368,10 +748,11 @@
   <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5">
 
     <!-- Quick Jump Navigation Bar -->
-    <nav class="sticky top-14 z-20 -mx-3 sm:-mx-5 px-3 sm:px-5 py-1.5 bg-slate-100/90 dark:bg-studio-950/90 glass border-b border-slate-200/70 dark:border-slate-800/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
+    <nav class="sticky top-12 z-20 -mx-3 sm:-mx-5 px-3 sm:px-5 py-1.5 bg-slate-100/90 dark:bg-studio-950/90 glass border-b border-slate-200/70 dark:border-slate-800/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
       <button type="button" data-jump-acc="accReceipt" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 transition">🧾 Chek</button>
       <button type="button" data-jump-acc="accAvia" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition">✈️ Aviakassa</button>
       <button type="button" data-jump-acc="accEditor" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition">🎵 MP3 &amp; Xitlar</button>
+      <button type="button" data-jump-acc="accPrint" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-violet-500 transition">🖨 Chop etish</button>
       <button type="button" data-jump-acc="accPhoto" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-sky-400 transition">🖼️ Foto</button>
       <button type="button" data-jump-acc="accInvite" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 transition">💌 Taklifnoma</button>
       <button type="button" data-jump-acc="accCalc" class="shrink-0 px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 transition">🧮 Kalkulyator</button>
@@ -3413,6 +3794,23 @@ updatePreview();
         </div>
 
         <div id="unifiedMp3Panel">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-indigo-200/70 dark:border-indigo-500/25 bg-indigo-50/50 dark:bg-studio-850/70 p-2 sm:p-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnOpenStandards" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-studio-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-500/35 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 shadow-sm transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                <span>Standart sozlamalar</span>
+              </button>
+              <button id="btnHeaderDownloadAll" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Hammasini yuklash</span>
+                <span id="hdrTrackCount" class="px-1 rounded bg-white/20 text-[10px]">0</span>
+              </button>
+            </div>
+            <button id="btnAddFiles" type="button" class="uz-btn-glow inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              <span>MP3 qo'shish</span>
+            </button>
+          </div>
     <!-- Empty Dropzone View -->
     <section id="emptyState" class="max-w-2xl mx-auto my-2 sm:my-4 animate-in">
       <div id="mainDropzone" class="relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 p-5 sm:p-7 text-center transition-all cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500/70 shadow-sm">
@@ -3885,8 +4283,224 @@ updatePreview();
       </div><!-- /.acc-body -->
     </div><!-- /#accEditor -->
 
+    <!-- Accordion: Zamonaviy chop etish (Avto skan, A4 tepa-past, PDF yaratish) -->
+    <section id="accPrint" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-studio-900 shadow-sm overflow-hidden">
+      <button type="button" data-acc-toggle="accPrint" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-studio-850/50 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-sm shrink-0">🖨</div>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Zamonaviy chop etish (Skaner &amp; PDF tayyorlash)</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Avto hujjat aniqlash · Perspektiva kesish · Kontrast/yorug‘lik · A4 tepa-past · Ko‘p sahifali PDF</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/25">A4 / PDF</span>
+          <svg class="acc-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </button>
+
+      <div class="acc-body acc-grid grid-cols-1 lg:grid-cols-12 gap-4 border-t border-slate-200 dark:border-slate-800 p-4 sm:p-5">
+        <!-- Clean Liquid Glass Mode Switcher -->
+        <div class="lg:col-span-full flex items-center justify-center">
+          <div class="inline-flex items-center p-1 rounded-2xl bg-slate-200/65 dark:bg-studio-800/75 border border-white/60 dark:border-white/10 shadow-inner backdrop-blur-md">
+            <button type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm cursor-default" aria-current="page">🖨 Chop etish / PDF (A4)</button>
+            <button type="button" onclick="openAccordion('accPhoto', true);" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🖼️ Foto terish (102×152)</button>
+          </div>
+        </div>
+        <!-- Left controls -->
+        <div class="lg:col-span-5 min-w-0 space-y-3 text-xs">
+          <!-- Upload Dropzone -->
+          <div id="printDropZone" class="rounded-2xl border-2 border-dashed border-violet-300 dark:border-violet-500/40 bg-violet-50/40 dark:bg-violet-950/20 p-3 text-center transition">
+            <div class="font-bold text-violet-800 dark:text-violet-200 text-xs">📄 Surat yoki tayyor PDF fayllarni yuklang</div>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Sudrab tashlang, tanlang, kamerada oling yoki <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">Ctrl+V</kbd> bosing</p>
+            <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2">
+              <button id="btnPrintLiveScan" type="button" class="uz-btn-glow px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-600 to-violet-600 hover:from-cyan-500 hover:to-violet-500 text-white font-extrabold shadow-md transition active:scale-95">📸 Jonli skaner</button>
+              <label for="printFileInput" class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold cursor-pointer transition active:scale-95">📁 Fayl tanlash</label>
+              <input id="printFileInput" type="file" accept="image/*,.pdf,application/pdf" multiple class="hidden" />
+              <label for="printCameraInput" class="px-3 py-1.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold cursor-pointer transition active:scale-95">📷 Kamera</label>
+              <input id="printCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <button id="btnPrintPaste" type="button" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-studio-800 border border-slate-300 dark:border-slate-700 hover:border-violet-400 font-semibold transition">📋 Qo‘yish</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 mt-2 text-[10px] font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
+              <input id="printAutoOnUpload" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-violet-600" />
+              <span>Yuklanganda avtomatik hujjatni kesish va yorqinlashtirish</span>
+            </label>
+          </div>
+
+          <!-- Queue List -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-studio-950/60 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-700 dark:text-slate-200">Yig‘ilgan sahifalar (<span id="printQueueCount">0</span>)</span>
+              <div class="flex items-center gap-1">
+                <button id="btnPrintAddBlank" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white transition" title="Bo'sh yoki matnli sahifa qo'shish">+ Bo‘sh bet</button>
+                <button id="btnPrintReverse" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white transition" title="Sahifalar tartibini teskari qilish">⇅</button>
+                <button id="btnPrintCropWizard" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white transition" title="Barcha sahifalarni birma-bir kesib tekislash">✂ Kesish</button>
+                <button id="btnPrintAutoEnhanceAll" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500 hover:text-white transition" title="Barcha rasmlarga avto yorqinlik qo'llash">✨ Yorqin</button>
+                <button id="btnPrintClearQueue" type="button" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-300 hover:bg-rose-600 hover:text-white transition">🗑</button>
+              </div>
+            </div>
+            <div id="printQueueList" class="space-y-1.5 max-h-[190px] overflow-y-auto pr-1">
+              <div class="text-center py-4 text-[11px] text-slate-400">Hozircha rasm yuklanmagan</div>
+            </div>
+          </div>
+
+          <!-- Selected image Enhance & Filters -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-studio-950/70 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-800 dark:text-slate-100">🎨 Tanlangan rasmni sozlash</span>
+              <div class="flex items-center gap-1">
+                <button id="btnPrintOpenCrop" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-600 hover:bg-violet-500 text-white transition">✂ Kesish / Avto</button>
+                <button id="btnPrintAutoEnhanceOne" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">✨ Avto</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1">
+              <button type="button" data-print-filter="original" class="px-1.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Asl</button>
+              <button type="button" data-print-filter="magic" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-violet-600 text-white transition">Avto rang</button>
+              <button type="button" data-print-filter="bw" class="px-1.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Oq-qora</button>
+              <button type="button" data-print-filter="gray" class="px-1.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Kulrang</button>
+              <button type="button" data-print-filter="vivid" class="px-1.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Yorqin</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5 text-[10px]">
+              <label class="inline-flex items-center gap-1.5 font-bold text-fuchsia-700 dark:text-fuchsia-300 cursor-pointer px-2 py-1 rounded-lg bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-500/30">
+                <input id="printInvert" type="checkbox" class="w-3.5 h-3.5 rounded accent-fuchsia-600" />
+                <span>🔄 Inversiya (ranglar aksi)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <button id="btnPrintFlipH" type="button" class="px-2 py-1 rounded-lg font-bold bg-slate-100 dark:bg-studio-800 hover:bg-violet-600 hover:text-white transition" title="Gorizontal aks ettirish">⇄ Aks</button>
+                <button id="btnPrintFlipV" type="button" class="px-2 py-1 rounded-lg font-bold bg-slate-100 dark:bg-studio-800 hover:bg-violet-600 hover:text-white transition" title="Vertikal aks ettirish">⇅ Aks</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+              <label class="space-y-0.5">
+                <div class="flex justify-between"><span>Yorug‘lik</span><span id="valPrintBright" class="font-bold tabular-nums">0</span></div>
+                <input id="printBright" type="range" min="-80" max="100" value="0" class="w-full" />
+              </label>
+              <label class="space-y-0.5">
+                <div class="flex justify-between"><span>Kontrast</span><span id="valPrintContrast" class="font-bold tabular-nums">0</span></div>
+                <input id="printContrast" type="range" min="-60" max="100" value="0" class="w-full" />
+              </label>
+              <label class="space-y-0.5">
+                <div class="flex justify-between"><span>To‘yinganlik</span><span id="valPrintSat" class="font-bold tabular-nums">0</span></div>
+                <input id="printSat" type="range" min="-100" max="100" value="0" class="w-full" />
+              </label>
+              <label class="space-y-0.5">
+                <div class="flex justify-between"><span>Skan chegara</span><span id="valPrintThresh" class="font-bold tabular-nums">158</span></div>
+                <input id="printThresh" type="range" min="90" max="225" value="158" class="w-full" />
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <button id="btnPrintApplyAll" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition">Barcha sahifalarga qo‘llash</button>
+              <button id="btnPrintResetAdj" type="button" class="px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white transition">↺ Tiklash</button>
+            </div>
+          </div>
+
+          <!-- Collapsible PDF / Sheet Preparation Settings -->
+          <details class="uz-smooth-details rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-studio-950/70 overflow-hidden">
+            <summary class="cursor-pointer select-none px-3 py-2 flex items-center justify-between font-bold text-slate-800 dark:text-slate-100">
+              <span>⚙️ Sahifa va PDF sozlamalari</span>
+              <span class="uz-det-arrow text-slate-400">▾</span>
+            </summary>
+            <div class="px-2.5 pb-2.5 pt-1.5 space-y-2 border-t border-slate-200/70 dark:border-slate-800">
+            <div class="grid grid-cols-2 gap-1.5">
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-semibold text-slate-500">Joylashuv</span>
+                <select id="printLayout" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                  <option value="1" selected>1 ta / sahifa (Asosiy)</option>
+                  <option value="2">2 ta / A4 (Tepa va Past · qo‘sh.)</option>
+                  <option value="4">4 ta / sahifa (2×2 · qo‘sh.)</option>
+                </select>
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-semibold text-slate-500">Qog‘oz o‘lchami</span>
+                <select id="printPaperSize" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                  <option value="a4" selected>A4 (210×297 mm)</option>
+                  <option value="a5">A5 (148×210 mm)</option>
+                  <option value="letter">Letter (216×279 mm)</option>
+                </select>
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-semibold text-slate-500">Yo‘nalish</span>
+                <select id="printOrientation" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                  <option value="portrait" selected>Vertikal (Kitobiy)</option>
+                  <option value="landscape">Gorizontal (Albomniy)</option>
+                </select>
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-semibold text-slate-500">Joylashtirish</span>
+                <select id="printFitMode" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                  <option value="contain" selected>To‘liq sig‘dirish</option>
+                  <option value="cover">Maydonni to‘ldirish</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-[11px]">
+              <label class="space-y-0.5">
+                <div class="flex justify-between"><span>Chet (mm)</span><span id="valPrintMargin" class="font-bold tabular-nums">6</span></div>
+                <input id="printMarginMm" type="range" min="0" max="20" value="6" class="w-full" />
+              </label>
+              <label class="space-y-0.5">
+                <div class="flex justify-between"><span>Orasidagi bo‘shliq</span><span id="valPrintGap" class="font-bold tabular-nums">6</span></div>
+                <input id="printGapMm" type="range" min="0" max="16" value="6" class="w-full" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <input id="printHeaderText" type="text" placeholder="Yuqori sarlavha (ixtiyoriy)" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" />
+              <input id="printWatermarkText" type="text" placeholder="Suv belgisi / NUSXA" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" />
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <input id="printPdfName" type="text" placeholder="PDF nomi" value="uznoz_hujjat" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" title="Saqlanadigan PDF fayl nomi" />
+              <input id="printPageRange" type="text" placeholder="Betlar: 1-3, 5" class="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" title="Bo'sh bo'lsa barcha sahifalar eksport qilinadi" />
+              <select id="printPdfQuality" class="px-1.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold" title="PDF sifati va hajmi">
+                <option value="0.92">Yuqori (92%)</option>
+                <option value="0.80" selected>O‘rta (80%)</option>
+                <option value="0.58">Yengil (58%)</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-medium text-slate-600 dark:text-slate-300">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input id="printCutLines" type="checkbox" checked class="accent-violet-600" /> Kesish chizig‘i</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input id="printPageNumbers" type="checkbox" class="accent-violet-600" /> Sahifa raqami</label>
+                <label class="inline-flex items-center gap-1 cursor-pointer"><input id="printBorderFrame" type="checkbox" class="accent-violet-600" /> Nozik ramka</label>
+              </div>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <span>Fon:</span>
+                <input id="printBgColor" type="color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent" />
+              </label>
+            </div>
+            </div>
+          </details>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnPrintSavePdf" type="button" class="uz-btn-glow px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md active:scale-[0.98] transition">💾 PDF saqlash</button>
+            <button id="btnPrintOpenPdf" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-[0.98] transition">👁 PDF ochish</button>
+            <button id="btnPrintDirect" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white shadow-sm active:scale-[0.98] transition">🖨 Chop etish</button>
+            <button id="btnPrintSavePng" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm active:scale-[0.98] transition">🖼 Joriy PNG</button>
+          </div>
+        </div>
+
+        <!-- Right A4 Preview -->
+        <div class="lg:col-span-7 min-w-0 flex flex-col items-center justify-between gap-2.5 rounded-2xl bg-slate-200/80 dark:bg-studio-950/90 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
+          <div class="w-full flex items-center justify-between gap-2 text-[11px]">
+            <span id="printSheetMeta" class="font-semibold text-slate-600 dark:text-slate-300">A4 Vertikal · 2 ta / sahifa</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btnPrintPrevPage" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-studio-800 border border-slate-300 dark:border-slate-700 font-bold hover:border-violet-400 transition">◀</button>
+              <span id="printPageIndicator" class="font-bold tabular-nums px-1">1 / 1</span>
+              <button id="btnPrintNextPage" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-studio-800 border border-slate-300 dark:border-slate-700 font-bold hover:border-violet-400 transition">▶</button>
+            </div>
+          </div>
+          <div class="flex-1 w-full flex items-center justify-center min-h-[340px]">
+            <canvas id="printPreviewCanvas" width="1240" height="1754" class="max-w-full max-h-[560px] w-auto h-auto object-contain rounded-lg shadow-2xl border border-slate-300 dark:border-slate-700 bg-white"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Accordion 4: ID Photo Sheet Studio (102 × 152 mm photo paper, CLOSED by default) -->
-    <section id="accPhoto" class="mb-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-studio-900 shadow-sm overflow-hidden">
+    <section id="accPhoto" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-studio-900 shadow-sm overflow-hidden">
       <button type="button" data-acc-toggle="accPhoto" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-studio-850/50 transition">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center text-white shadow-sm shrink-0">
@@ -3912,6 +4526,13 @@ updatePreview();
       </button>
 
       <div id="photoSheetSection" class="acc-body acc-grid border-t border-slate-100 dark:border-slate-800 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Clean Liquid Glass Mode Switcher -->
+        <div class="lg:col-span-full flex items-center justify-center">
+          <div class="inline-flex items-center p-1 rounded-2xl bg-slate-200/65 dark:bg-studio-800/75 border border-white/60 dark:border-white/10 shadow-inner backdrop-blur-md">
+            <button type="button" onclick="openAccordion('accPrint', true);" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🖨 Chop etish / PDF (A4)</button>
+            <button type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-sm cursor-default" aria-current="page">🖼️ Foto terish (102×152)</button>
+          </div>
+        </div>
         <!-- Controls -->
         <div class="lg:col-span-5 xl:col-span-4 space-y-4">
           <input id="photoFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
@@ -4068,22 +4689,29 @@ updatePreview();
         <!-- Left Controls -->
         <div class="lg:col-span-5 min-w-0 space-y-2.5">
           <div class="flex items-center gap-1.5">
-            <button id="btnInvModeInvite" type="button" class="flex-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm">💌 Taklifnoma</button>
-            <button id="btnInvModeCard" type="button" class="flex-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200">🪪 Vizitka (UZNOZ)</button>
+            <button id="btnInvModeInvite" type="button" class="flex-1 px-2 py-1.5 rounded-xl text-[11px] font-bold bg-amber-600 text-white shadow-sm">💌 Taklifnoma</button>
+            <button id="btnInvModeCard" type="button" class="flex-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200">🪪 Vizitka (UZNOZ)</button>
+            <button id="btnInvModeAd" type="button" class="flex-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200">📢 A4 E’lon</button>
           </div>
 
-          <!-- Shared Logo Upload / Toggle (Invite & Business Card) -->
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-studio-850/60 p-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <label class="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
-              <input id="invShowLogo" type="checkbox" class="w-3.5 h-3.5 rounded accent-amber-600" />
-              <span>Logotipni ko‘rsatish</span>
-            </label>
-            <div class="flex items-center gap-1.5">
-              <label for="invLogoInput" class="px-2.5 py-1 rounded-lg font-semibold bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 hover:bg-amber-600 hover:text-white transition cursor-pointer">Logotip almashtirish</label>
-              <input id="invLogoInput" type="file" accept="image/*" class="hidden" />
-              <button id="btnInvLogoReset" type="button" class="px-2 py-1 rounded-lg font-semibold bg-slate-200/70 dark:bg-studio-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-studio-700 transition" title="Standart UZNOZ logotipiga qaytarish">↺</button>
+          <!-- Collapsible Logo Settings -->
+          <details class="uz-smooth-details rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-studio-850/60 overflow-hidden text-[11px]">
+            <summary class="cursor-pointer select-none px-2.5 py-1.5 flex items-center justify-between font-semibold text-slate-700 dark:text-slate-200">
+              <span>⚙️ Logotip sozlamalari</span>
+              <span class="uz-det-arrow text-slate-400">▾</span>
+            </summary>
+            <div class="px-2.5 pb-2 pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-700/70">
+              <label class="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="invShowLogo" type="checkbox" class="w-3.5 h-3.5 rounded accent-amber-600" />
+                <span>Logotipni ko‘rsatish</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <label for="invLogoInput" class="px-2.5 py-1 rounded-lg font-semibold bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 hover:bg-amber-600 hover:text-white transition cursor-pointer">Logotip almashtirish</label>
+                <input id="invLogoInput" type="file" accept="image/*" class="hidden" />
+                <button id="btnInvLogoReset" type="button" class="px-2 py-1 rounded-lg font-semibold bg-slate-200/70 dark:bg-studio-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-studio-700 transition" title="Standart UZNOZ logotipiga qaytarish">↺</button>
+              </div>
             </div>
-          </div>
+          </details>
 
           <!-- Shared Frame / Color Theme Selector -->
           <div class="grid grid-cols-[120px_1fr] items-center gap-1.5 text-xs">
@@ -4241,6 +4869,104 @@ updatePreview();
             </div>
           </div>
 
+          <div id="adFormWrap" class="hidden space-y-2 text-xs">
+            <div class="grid grid-cols-2 gap-1.5">
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-semibold text-slate-500">Rang mavzusi</span>
+                <select id="adTheme" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                  <option value="outline" selected>⬜ Faqat ramka (oq fon, chiziqlar)</option>
+                  <option value="fire">🔥 Qizil-Sariq Aksiya</option>
+                  <option value="royal">💎 Ko‘k-Yorqin</option>
+                  <option value="emerald">🌿 Yashil-Zumrad</option>
+                  <option value="neon">⚡ Binafsha-Neon</option>
+                  <option value="sunset">🌅 To‘q sariq-Oltin</option>
+                  <option value="berry">🎀 Pushti-Yorqin</option>
+                </select>
+              </label>
+              <label class="space-y-0.5">
+                <span class="text-[10px] font-semibold text-slate-500">A4 yo‘nalishi</span>
+                <select id="adOrientation" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                  <option value="landscape" selected>Gorizontal (297×210)</option>
+                  <option value="portrait">Vertikal (210×297)</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Katta sarlavha:</label>
+              <input id="adTitle" type="text" value="" placeholder="Masalan: DIQQAT! SOTILADI" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-bold" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Belgisi / Narx:</label>
+              <input id="adBadge" type="text" value="" placeholder="Masalan: -30% CHEGIRMA" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Qo‘shimcha:</label>
+              <input id="adSubtitle" type="text" value="" placeholder="Qisqa izoh (ixtiyoriy)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Asosiy matn (varaqqa to‘lib chiqadi):</label>
+              <textarea id="adBody" rows="4" placeholder="Har qatorni alohida yozing — matn qog‘ozga to‘liq kattalashtirilib chiqadi" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 leading-snug resize-y"></textarea>
+              <!-- Typography Toolbar -->
+              <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-studio-850/70 p-2 space-y-2 text-[11px]">
+                <div class="grid grid-cols-[1fr_auto] gap-1.5 items-center">
+                  <select id="adFont" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 font-semibold text-[11px]">
+                    <option value="Inter, system-ui, sans-serif" selected>Inter (Zamonaviy)</option>
+                    <option value="Impact, 'Arial Black', sans-serif">Impact / Arial Black (Katta)</option>
+                    <option value="Georgia, 'Times New Roman', serif">Georgia (Klassik serif)</option>
+                    <option value="'Trebuchet MS', sans-serif">Trebuchet MS (Yumshoq)</option>
+                    <option value="'Courier New', monospace">Courier New (Bosma)</option>
+                  </select>
+                  <div class="flex items-center gap-1">
+                    <button id="btnAdBold" type="button" data-active="1" title="Qalin (Bold)" class="w-7 h-7 rounded-lg font-black bg-indigo-600 text-white border border-indigo-600 transition">B</button>
+                    <button id="btnAdItalic" type="button" data-active="0" title="Kursiv (Italic)" class="w-7 h-7 rounded-lg italic font-serif font-bold bg-white dark:bg-studio-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition">I</button>
+                    <button id="btnAdUnderline" type="button" data-active="0" title="Tagiga chizish" class="w-7 h-7 rounded-lg underline font-bold bg-white dark:bg-studio-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition">U</button>
+                    <button id="btnAdUpper" type="button" data-active="0" title="HAMMA HARF KATTA" class="w-7 h-7 rounded-lg font-bold text-[10px] bg-white dark:bg-studio-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition">AA</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-ad-align="left" class="px-2 py-0.5 rounded-md font-semibold bg-white dark:bg-studio-900 border border-slate-300 dark:border-slate-700 text-[10px] transition">Chap</button>
+                    <button type="button" data-ad-align="center" class="px-2 py-0.5 rounded-md font-bold bg-indigo-600 text-white border border-indigo-600 text-[10px] transition">Markaz</button>
+                    <button type="button" data-ad-align="right" class="px-2 py-0.5 rounded-md font-semibold bg-white dark:bg-studio-900 border border-slate-300 dark:border-slate-700 text-[10px] transition">O‘ng</button>
+                  </div>
+                  <label class="inline-flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300 cursor-pointer text-[10px]">
+                    <input id="adFontAuto" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600" />
+                    <span>Avto to‘ldirish</span>
+                  </label>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[10px]">
+                  <label class="space-y-0.5">
+                    <div class="flex justify-between"><span>Shrift kattaligi</span><span id="valAdFontSize" class="font-bold tabular-nums">Avto</span></div>
+                    <input id="adFontSize" type="range" min="40" max="420" value="180" class="w-full" />
+                  </label>
+                  <label class="space-y-0.5">
+                    <div class="flex justify-between"><span>Qator oralig‘i</span><span id="valAdLineH" class="font-bold tabular-nums">1.16</span></div>
+                    <input id="adLineH" type="range" min="0.95" max="1.80" step="0.02" value="1.16" class="w-full" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Telefon:</label>
+              <input id="adPhone" type="text" value="" placeholder="+998 93 409 44 40" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Manzil / TG:</label>
+              <input id="adAddress" type="text" value="" placeholder="Manzil yoki @telegram" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" />
+            </div>
+            <div class="grid grid-cols-[110px_1fr] items-center gap-1.5">
+              <label class="font-semibold text-slate-600 dark:text-slate-300">Pastki izoh:</label>
+              <input id="adFooter" type="text" value="" placeholder="Ish vaqti yoki qo‘shimcha ma’lumot" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850" />
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-studio-850/60 p-2 space-y-1.5">
+              <label class="flex items-center gap-2 font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="adShowQr" type="checkbox" class="w-3.5 h-3.5 rounded accent-rose-600" />
+                <span>E’londa QR kod ko‘rsatish</span>
+              </label>
+              <input id="adQrData" type="text" value="" placeholder="Bo‘sh bo‘lsa, telefondan avtomatik yaratiladi (tel:...)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 text-[11px]" />
+            </div>
+          </div>
+
           <!-- Script & Count Toggles -->
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <button id="btnInvScript" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition">🔄 Кириллча variant</button>
@@ -4253,6 +4979,8 @@ updatePreview();
           </div>
 
           <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btnInvDownloadPdf" type="button" class="uz-btn-glow px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white shadow-md active:scale-[0.98] transition">💾 PDF saqlash</button>
+            <button id="btnInvOpenPdf" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-[0.98] transition">👁 PDF ochish</button>
             <button id="btnInvDownloadPng" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition">PNG yuklash (300 DPI)</button>
             <button id="btnInvPrint" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white shadow-sm transition">Chop etish</button>
           </div>
@@ -4281,7 +5009,7 @@ updatePreview();
         </div>
       </button>
 
-      <div class="acc-body acc-grid grid-cols-1 sm:grid-cols-[265px_minmax(0,1fr)] gap-3 border-t border-slate-200 dark:border-slate-800 p-3 sm:p-3.5 items-stretch">
+      <div class="acc-body acc-grid grid-cols-1 lg:grid-cols-[258px_minmax(0,0.85fr)_minmax(0,1.25fr)] gap-3 border-t border-slate-200 dark:border-slate-800 p-3 sm:p-3.5 items-stretch">
         <!-- Left: Compact Modern Calculator Pad -->
         <div id="calcFocusBox" tabindex="0" class="outline-none rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-studio-950 p-2.5 space-y-2 shadow-inner focus:ring-2 focus:ring-cyan-500/40">
           <!-- Display -->
@@ -4342,6 +5070,53 @@ updatePreview();
           <div id="calcHistoryList" class="mt-2 space-y-1.5 max-h-[268px] overflow-y-auto pr-1 flex-1">
             <div class="text-center py-6 text-[11px] text-slate-400">Hozircha hisob-kitob tarixi bo‘sh</div>
           </div>
+        </div>
+
+        <!-- Right Panel: Separate Summary Table for = / Enter results -->
+        <div class="min-w-0 rounded-2xl border border-cyan-200/80 dark:border-cyan-500/30 bg-gradient-to-br from-cyan-50/50 via-white to-blue-50/40 dark:from-studio-950 dark:via-studio-900 dark:to-cyan-950/20 p-2.5 sm:p-3 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-cyan-200/70 dark:border-cyan-500/20">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <h3 class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">📊 Summalar</h3>
+              <span id="calcSumRowCount" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 shrink-0">0 qator</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 text-[10px]">
+              <button id="btnCalcSumTotalPill" type="button" class="uz-btn-glow px-2.5 py-1 rounded-lg font-black bg-gradient-to-r from-cyan-600 to-emerald-600 text-white shadow-sm tabular-nums transition" title="Umumiy summani nusxalash">Jami: <span id="calcSumTotalPillVal">0</span></button>
+              <button id="btnCalcSumCopyTotal" type="button" class="px-2 py-1 rounded-lg font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition" title="Jamini nusxalash">📋</button>
+              <button id="btnCalcSumClear" type="button" class="px-2 py-1 rounded-lg font-semibold bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 hover:bg-rose-600 hover:text-white transition" title="Jadvalni tozalash">🗑</button>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+            <input id="calcSumAutoAdd" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-600" />
+            <span>Har <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">=</kbd> / <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">Enter</kbd> da avto qo‘shish</span>
+          </label>
+
+          <div class="overflow-auto max-h-[250px] flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-studio-950">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100/90 dark:bg-studio-850 text-slate-600 dark:text-slate-300 text-[10px] uppercase tracking-wider">
+                  <th class="py-1.5 px-2 w-8 text-center">✓</th>
+                  <th class="py-1.5 px-2 w-9 text-center">№</th>
+                  <th class="py-1.5 px-2 text-left">Ifoda / Izoh</th>
+                  <th class="py-1.5 px-2 text-right w-36">Summa</th>
+                  <th class="py-1.5 px-2 w-10 text-center">×</th>
+                </tr>
+              </thead>
+              <tbody id="calcSumTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td colspan="5" class="py-5 text-center text-[11px] text-slate-400">Hozircha jadval bo‘sh — kalkulyatorda <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">=</kbd> yoki <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">Enter</kbd> bosing</td></tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-cyan-50/90 dark:bg-cyan-950/35 border-t-2 border-cyan-300 dark:border-cyan-500/40">
+                  <td colspan="3" class="py-2 px-3 text-right font-extrabold text-slate-700 dark:text-slate-200 text-xs sm:text-sm">UMUMIY SUMMA (JAMI):</td>
+                  <td id="calcSumTotalValue" class="py-2 px-2 text-right font-black text-cyan-700 dark:text-cyan-300 text-sm sm:text-base tabular-nums whitespace-nowrap">0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <button id="btnCalcBottomJami" type="button" class="uz-btn-glow w-full py-2 rounded-xl text-xs font-black tracking-wide bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-md tabular-nums transition flex items-center justify-center gap-1.5" title="Umumiy summani kalkulyator oynasiga chiqarish va nusxalash">
+            <span>JAMI:</span>
+            <span id="calcBottomJamiVal">0</span>
+          </button>
         </div>
       </div>
     </section>
@@ -6771,6 +7546,12 @@ updatePreview();
     function openAccordion(accId, shouldScroll = false) {
       const el = $(accId);
       if (!el) return;
+      ['accReceipt','accAvia','accEditor','accPhoto','accPrint','accInvite','accCalc'].forEach(otherId => {
+        if (otherId !== accId) {
+          const other = $(otherId);
+          if (other) other.classList.remove('acc-open');
+        }
+      });
       el.classList.add('acc-open');
       if (accId === 'accHits' && !hitsState.loadedOnce) {
         hitsState.loadedOnce = true;
@@ -7244,10 +8025,10 @@ updatePreview();
         const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery)}`;
 
         const card = document.createElement('div');
-        card.className = `flex items-center gap-3 p-2.5 rounded-2xl border transition ${
+        card.className = `hit-card-modern flex flex-col gap-2 p-2.5 rounded-2xl border transition ${
           isCurrent
             ? 'bg-indigo-50/90 dark:bg-indigo-500/15 border-indigo-300 dark:border-indigo-500/50'
-            : 'bg-slate-50/70 dark:bg-studio-850/70 border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40'
+            : 'bg-slate-50/80 dark:bg-studio-850/75 border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40'
         }`;
 
         const rankColor = item.rank <= 3
@@ -7260,16 +8041,18 @@ updatePreview();
 
         if (item.kind === 'video') {
           card.innerHTML = `
-            <span class="w-5 text-center text-xs shrink-0 ${rankColor}">${item.rank}</span>
-            <img src="${escapeHtml(item.art || getEmbeddedDefaultCover() || '')}" alt="" loading="lazy" class="w-14 h-10 rounded-lg object-cover shrink-0 bg-slate-200 dark:bg-studio-800 border border-slate-200/70 dark:border-slate-700" />
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.title)}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5">${escapeHtml(item.artist)} ${item.year ? '· ' + escapeHtml(item.year) : ''} ${metaBadge}</div>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 text-center text-xs shrink-0 ${rankColor}">${item.rank}</span>
+              <img src="${escapeHtml(item.art || getEmbeddedDefaultCover() || '')}" alt="" loading="lazy" class="w-16 h-11 rounded-lg object-cover shrink-0 bg-slate-200 dark:bg-studio-800 border border-slate-200/70 dark:border-slate-700" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5 mt-0.5">${escapeHtml(item.artist)} ${item.year ? '· ' + escapeHtml(item.year) : ''} ${metaBadge}</div>
+              </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-vid-play="${escapeHtml(item.id)}" title="Klipni ko'rish" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition">▶ Klip</button>
-              <a href="${ytUrl}" target="_blank" rel="noopener" title="YouTube'da to'liq klip" class="px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-rose-600 hover:bg-rose-500 text-white transition">YT</a>
-              <a href="https://www.google.com/search?q=${encodeURIComponent(ytQuery)}" target="_blank" rel="noopener" title="Google'da nomidan qidirish" class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-700 hover:text-white transition">G</a>
+            <div class="flex flex-wrap items-center gap-1.5 pl-7 pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60">
+              <button type="button" data-vid-play="${escapeHtml(item.id)}" title="Klipni ko'rish" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95">▶ Klipni ko‘rish</button>
+              <a href="${ytUrl}" target="_blank" rel="noopener" title="YouTube'da to'liq klip" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-600 hover:bg-rose-500 text-white transition active:scale-95">YouTube</a>
+              <a href="https://www.google.com/search?q=${encodeURIComponent(ytQuery)}" target="_blank" rel="noopener" title="Google'da nomidan qidirish" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-700 hover:text-white transition active:scale-95">Google</a>
             </div>
           `;
           card.querySelector('[data-vid-play]').addEventListener('click', () => {
@@ -7277,24 +8060,29 @@ updatePreview();
           });
         } else {
           card.innerHTML = `
-            <span class="w-5 text-center text-xs shrink-0 ${rankColor}">${item.rank}</span>
-            <img src="${escapeHtml(item.art || getEmbeddedDefaultCover() || '')}" alt="" loading="lazy" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-studio-800 border border-slate-200/70 dark:border-slate-700" />
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.title)}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5">${escapeHtml(item.artist)} ${metaBadge}</div>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 text-center text-xs shrink-0 ${rankColor}">${item.rank}</span>
+              <img src="${escapeHtml(item.art || getEmbeddedDefaultCover() || '')}" alt="" loading="lazy" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-studio-800 border border-slate-200/70 dark:border-slate-700" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5 mt-0.5">${escapeHtml(item.artist)} ${metaBadge}</div>
+              </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-hit-play="${escapeHtml(item.id)}" title="30s tinglash" class="p-1.5 rounded-lg ${isCurrent ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-studio-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white'} border border-slate-200/80 dark:border-slate-700 transition">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <div class="flex flex-wrap items-center gap-1.5 pl-7 pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60">
+              <button type="button" data-hit-play="${escapeHtml(item.id)}" title="30s tinglash" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isCurrent ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-studio-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white'} border border-slate-200/80 dark:border-slate-700 transition active:scale-95">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Tinglash</span>
               </button>
-              <a href="https://yoshlar.com/?s=${encodeURIComponent(item.artist + ' ' + item.title)}" target="_blank" rel="noopener noreferrer" title="Yoshlar.com da eshitish va to'liq yuklab olish" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 transition">Yoshlar</a>
-              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="YouTube'da to'liq tinglash" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200/70 dark:border-rose-500/30 transition">YT</a>
-<a href="https://www.google.com/search?q=${encodeURIComponent(item.artist + ' ' + item.title)}" target="_blank" rel="noopener" title="Google'da nomidan qidirish" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-700 hover:text-white transition">G</a>
-              <button type="button" data-hit-bind="${escapeHtml(item.id)}" title="O'zingizdagi to'liq MP3 faylga teg va standart muqova bog'lash" class="p-1.5 rounded-lg bg-white dark:bg-studio-800 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white border border-slate-200/80 dark:border-slate-700 transition">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              <a href="https://yoshlar.com/?s=${encodeURIComponent(item.artist + ' ' + item.title)}" target="_blank" rel="noopener noreferrer" title="Yoshlar.com da eshitish va to'liq yuklab olish" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 transition">Yoshlar</a>
+              <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" title="YouTube'da to'liq tinglash" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-500/15 dark:text-rose-300 border border-rose-200/70 dark:border-rose-500/30 transition">YT</a>
+              <a href="https://www.google.com/search?q=${encodeURIComponent(item.artist + ' ' + item.title)}" target="_blank" rel="noopener" title="Google'da nomidan qidirish" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-700 hover:text-white transition">G</a>
+              <button type="button" data-hit-bind="${escapeHtml(item.id)}" title="O'zingizdagi to'liq MP3 faylga teg va standart muqova bog'lash" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold bg-white dark:bg-studio-800 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white border border-slate-200/80 dark:border-slate-700 transition">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <span>Bog‘lash</span>
               </button>
-              <button type="button" data-hit-dl="${escapeHtml(item.id)}" title="Namuna MP3 ni standart muqova bilan yuklab olish" class="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <button type="button" data-hit-dl="${escapeHtml(item.id)}" title="Namuna MP3 ni standart muqova bilan yuklab olish" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition active:scale-95">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>MP3</span>
               </button>
             </div>
           `;
@@ -8213,10 +9001,22 @@ updatePreview();
     });
 
     document.addEventListener('paste', (e) => {
+      // If Zamonaviy chop etish is open, let its paste handler handle images exclusively
+      const printAccOpen = $('accPrint')?.classList.contains('acc-open');
       const files = e.clipboardData?.files;
-      if (!files || !files.length) return;
-      const f = files[0];
+      const items = e.clipboardData?.items;
+      let f = files && files[0];
+      if (!f && items) {
+        for (const it of items) {
+          if (it.type && (it.type.startsWith('image/') || it.type.startsWith('audio/'))) {
+            f = it.getAsFile();
+            break;
+          }
+        }
+      }
+      if (!f) return;
       if (f.type && f.type.startsWith('image/')) {
+        if (printAccOpen) return;
         handlePhotoUpload(f);
         openAccordion('accPhoto', true);
       } else if (f.type && f.type.startsWith('audio/')) {
@@ -8759,6 +9559,95 @@ Xarid cheki`;
       pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
 
       return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    // Pure-JS multi-page PDF builder (offline, no external libraries)
+    const PDF_PAGE_SIZES_PT = {
+      a4: { w: 595.28, h: 841.89 },
+      a5: { w: 419.53, h: 595.28 },
+      letter: { w: 612.00, h: 792.00 },
+      photo102: { w: 289.13, h: 430.87 }, // 102×152 mm
+      a6: { w: 297.64, h: 419.53 }        // 105×148 mm
+    };
+
+    function canvasToJpegBytes(canvas, quality = 0.90) {
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function buildMultiPagePdfBlob(pages) {
+      // pages: [{ jpegBytes: Uint8Array, imgW, imgH, pageW, pageH }]
+      const enc = new TextEncoder();
+      const chunks = [];
+      let offset = 0;
+      const offsets = [0];
+      const pushStr = (s) => { const b = enc.encode(s); chunks.push(b); offset += b.length; };
+      const pushBytes = (b) => { chunks.push(b); offset += b.length; };
+      const markObj = () => offsets.push(offset);
+
+      pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+      // Obj 1: Catalog, Obj 2: Pages
+      const pageObjNums = pages.map((_, i) => 3 + i * 3);
+      markObj();
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      markObj();
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjNums.map(n => n + ' 0 R').join(' ')}] /Count ${pages.length} >>\nendobj\n`);
+
+      pages.forEach((p, idx) => {
+        const pageObj = 3 + idx * 3;
+        const imgObj = pageObj + 1;
+        const contentObj = pageObj + 2;
+        const pw = Number(p.pageW.toFixed(2));
+        const ph = Number(p.pageH.toFixed(2));
+        markObj();
+        pushStr(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\nendobj\n`);
+        markObj();
+        pushStr(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.imgW} /Height ${p.imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpegBytes.length} >>\nstream\n`);
+        pushBytes(p.jpegBytes);
+        pushStr('\nendstream\nendobj\n');
+        const contentStr = `q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ\n`;
+        const contentBytes = enc.encode(contentStr);
+        markObj();
+        pushStr(`${contentObj} 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+        pushBytes(contentBytes);
+        pushStr('endstream\nendobj\n');
+      });
+
+      const xrefOffset = offset;
+      pushStr(`xref\n0 ${offsets.length}\n`);
+      pushStr('0000000000 65535 f \n');
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function downloadPdfBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    }
+
+    function openPdfBlob(blob, fallbackFilename) {
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, '_blank', 'noopener');
+      if (!win) {
+        downloadPdfBlob(blob, fallbackFilename);
+        if (typeof showToast === 'function') showToast('Brauzer yangi oynani blokladi — PDF yuklab olindi', 'info');
+      } else {
+        setTimeout(() => URL.revokeObjectURL(url), 120000);
+      }
     }
 
     function receiptFileDate() {
@@ -9695,10 +10584,395 @@ Xarid cheki`;
       ctx.restore();
     }
     function getInvitePageSpec(cnt) {
-      if (cnt === 'a4_2') return { pw: '210mm', ph: '297mm', W: 1654, H: 2339, perPage: 2, modeCls: 'print-invite-a4-portrait' };
-      if (cnt === 'a4_4') return { pw: '297mm', ph: '210mm', W: 2339, H: 1654, perPage: 4, modeCls: 'print-invite-a4-landscape' };
-      if (cnt === 1 || cnt === 4) return { pw: '152mm', ph: '102mm', W: 1795, H: 1205, perPage: cnt, modeCls: 'print-invite-landscape' };
-      return { pw: '102mm', ph: '152mm', W: 1205, H: 1795, perPage: cnt, modeCls: 'print-invite-portrait' };
+      if (invState.mode === 'ad') {
+        const ori = ($('adOrientation')?.value) || 'portrait';
+        if (ori === 'landscape') return { pw: '297mm', ph: '210mm', W: 2339, H: 1654, perPage: 1, modeCls: 'print-invite-a4-landscape', ptW: 841.89, ptH: 595.28 };
+        return { pw: '210mm', ph: '297mm', W: 1654, H: 2339, perPage: 1, modeCls: 'print-invite-a4-portrait', ptW: 595.28, ptH: 841.89 };
+      }
+      if (cnt === 'a4_2') return { pw: '210mm', ph: '297mm', W: 1654, H: 2339, perPage: 2, modeCls: 'print-invite-a4-portrait', ptW: 595.28, ptH: 841.89 };
+      if (cnt === 'a4_4') return { pw: '297mm', ph: '210mm', W: 2339, H: 1654, perPage: 4, modeCls: 'print-invite-a4-landscape', ptW: 841.89, ptH: 595.28 };
+      if (cnt === 1 || cnt === 4) return { pw: '152mm', ph: '102mm', W: 1795, H: 1205, perPage: cnt, modeCls: 'print-invite-landscape', ptW: 430.87, ptH: 289.13 };
+      return { pw: '102mm', ph: '152mm', W: 1205, H: 1795, perPage: cnt, modeCls: 'print-invite-portrait', ptW: 289.13, ptH: 430.87 };
+    }
+
+    const AD_THEMES = {
+      outline: { isOutline: true, bg1: '#ffffff', bg2: '#ffffff', bg3: '#ffffff', accent: '#1e293b', badgeBg: '#0f172a', badgeTxt: '#ffffff', footerBg: '#ffffff', cardBorder: '#0f172a', textColor: '#0f172a', subColor: '#334155', lineColor: '#0f172a' },
+      fire:    { bg1: '#dc2626', bg2: '#f97316', bg3: '#facc15', accent: '#fef08a', badgeBg: '#111827', badgeTxt: '#fde047', footerBg: '#7f1d1d', cardBorder: '#f59e0b' },
+      royal:   { bg1: '#1d4ed8', bg2: '#2563eb', bg3: '#06b6d4', accent: '#bae6fd', badgeBg: '#facc15', badgeTxt: '#0f172a', footerBg: '#0f172a', cardBorder: '#38bdf8' },
+      emerald: { bg1: '#047857', bg2: '#10b981', bg3: '#84cc16', accent: '#d9f99d', badgeBg: '#064e3b', badgeTxt: '#fde047', footerBg: '#022c22', cardBorder: '#34d399' },
+      neon:    { bg1: '#5b21b6', bg2: '#9333ea', bg3: '#ec4899', accent: '#f5d0fe', badgeBg: '#facc15', badgeTxt: '#3b0764', footerBg: '#1e1b4b', cardBorder: '#e879f9' },
+      sunset:  { bg1: '#ea580c', bg2: '#f59e0b', bg3: '#ef4444', accent: '#fef3c7', badgeBg: '#1f2937', badgeTxt: '#fef08a', footerBg: '#7c2d12', cardBorder: '#fbbf24' },
+      berry:   { bg1: '#be185d', bg2: '#ec4899', bg3: '#fb7185', accent: '#fce7f3', badgeBg: '#1e1b4b', badgeTxt: '#fef08a', footerBg: '#500724', cardBorder: '#f472b6' }
+    };
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = w;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    const adTypo = {
+      bold: true,
+      italic: false,
+      underline: false,
+      upper: false,
+      align: 'center'
+    };
+
+    function getAdFontStr(sizePx) {
+      const fam = $('adFont')?.value || "Inter, system-ui, sans-serif";
+      const st = adTypo.italic ? 'italic ' : '';
+      const wt = adTypo.bold ? '900 ' : '500 ';
+      return `${st}${wt}${Math.round(sizePx)}px ${fam}`;
+    }
+
+    function renderAdToCanvas(ctx, W, H) {
+      const thKey = $('adTheme')?.value || 'outline';
+      const th = AD_THEMES[thKey] || AD_THEMES.outline;
+      const isOutline = Boolean(th.isOutline);
+      const isLand = W > H;
+      const tr = (s) => {
+        let out = (invState.script === 'cyr' && typeof uzLatToCyr === 'function') ? uzLatToCyr(s) : s;
+        if (adTypo.upper) out = out.toUpperCase();
+        return out;
+      };
+
+      const title = tr(($('adTitle')?.value || '').trim());
+      const badge = tr(($('adBadge')?.value || '').trim());
+      const subtitle = tr(($('adSubtitle')?.value || '').trim());
+      const bodyRaw = tr($('adBody')?.value || '');
+      const bodyLines = bodyRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const phone = ($('adPhone')?.value || '').trim();
+      const address = tr(($('adAddress')?.value || '').trim());
+      const footer = tr(($('adFooter')?.value || '').trim());
+      const showQr = Boolean($('adShowQr')?.checked);
+      const qrCustom = ($('adQrData')?.value || '').trim();
+      const lineRatio = Number($('adLineH')?.value || 1.16);
+      const autoSize = $('adFontAuto') ? $('adFontAuto').checked : true;
+      const manualSize = Number($('adFontSize')?.value || 180);
+
+      // Background
+      if (isOutline) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, th.bg1);
+        grad.addColorStop(0.52, th.bg2);
+        grad.addColorStop(1, th.bg3);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.save();
+        ctx.fillStyle = 'rgba(255,255,255,0.10)';
+        ctx.beginPath(); ctx.arc(W * 0.92, H * 0.08, Math.min(W, H) * 0.30, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.beginPath(); ctx.arc(W * 0.06, H * 0.85, Math.min(W, H) * 0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      const pad = Math.round(Math.min(W, H) * 0.028);
+
+      // Crisp Double Frame (Outline) or Outer Border (Color)
+      ctx.save();
+      if (isOutline) {
+        ctx.strokeStyle = th.lineColor;
+        ctx.lineWidth = Math.max(14, Math.round(Math.min(W, H) * 0.010));
+        drawRoundedRectPath(ctx, pad, pad, W - pad * 2, H - pad * 2, 24);
+        ctx.stroke();
+        ctx.lineWidth = Math.max(4, Math.round(Math.min(W, H) * 0.003));
+        drawRoundedRectPath(ctx, pad + 24, pad + 24, W - (pad + 24) * 2, H - (pad + 24) * 2, 16);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = 'rgba(255,255,255,0.68)';
+        ctx.lineWidth = Math.max(10, Math.round(Math.min(W, H) * 0.009));
+        drawRoundedRectPath(ctx, pad * 0.75, pad * 0.75, W - pad * 1.5, H - pad * 1.5, 36);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const innerX = pad + 50;
+      const innerW = W - innerX * 2;
+      const hasFooter = Boolean(phone || address || footer || showQr);
+      const footerH = hasFooter ? (isLand ? 215 : 280) : 0;
+      const bottomLimit = H - pad - 44 - (hasFooter ? footerH + 22 : 0);
+
+      let cursorY = pad + 48;
+
+      // Optional logo
+      if ($('invShowLogo')?.checked) {
+        const logoImg = invState.customLogoImg || $('embeddedUznozLogo');
+        if (logoImg && logoImg.complete && logoImg.naturalWidth) {
+          const lh = isLand ? 105 : 130;
+          const lw = Math.round(lh * (logoImg.naturalWidth / logoImg.naturalHeight));
+          ctx.drawImage(logoImg, W / 2 - lw / 2, cursorY, lw, lh);
+          cursorY += lh + 22;
+        }
+      }
+
+      const isEmptyAll = !title && !subtitle && !badge && !bodyLines.length && !hasFooter;
+      if (isEmptyAll) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = isOutline ? '#94a3b8' : 'rgba(255,255,255,0.82)';
+        ctx.font = `700 ${isLand ? 58 : 64}px Inter, system-ui, sans-serif`;
+        ctx.fillText('Chap tarafdagi kataklarga e’lon matnini kiriting', W / 2, H / 2);
+        ctx.restore();
+        return;
+      }
+
+      // Headline
+      if (title) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        let titleSize = isLand ? (bodyLines.length ? 156 : 260) : (bodyLines.length ? 148 : 220);
+        ctx.font = getAdFontStr(titleSize);
+        while (ctx.measureText(title).width > innerW * 0.96 && titleSize > 52) {
+          titleSize -= 6;
+          ctx.font = getAdFontStr(titleSize);
+        }
+        if (!isOutline) {
+          ctx.shadowColor = 'rgba(0,0,0,0.34)';
+          ctx.shadowBlur = 20;
+          ctx.shadowOffsetY = 8;
+        }
+        ctx.fillStyle = isOutline ? th.textColor : '#ffffff';
+        ctx.fillText(title, W / 2, cursorY);
+        ctx.restore();
+        cursorY += titleSize + 20;
+      }
+
+      // Subtitle
+      if (subtitle) {
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        let subSize = isLand ? 62 : 66;
+        ctx.font = getAdFontStr(subSize);
+        while (ctx.measureText(subtitle).width > innerW * 0.95 && subSize > 28) {
+          subSize -= 4;
+          ctx.font = getAdFontStr(subSize);
+        }
+        ctx.fillStyle = isOutline ? th.subColor : th.accent;
+        ctx.fillText(subtitle, W / 2, cursorY);
+        ctx.restore();
+        cursorY += subSize + 22;
+      }
+
+      // Pill Badge
+      if (badge) {
+        ctx.save();
+        let bSize = isLand ? 74 : 80;
+        ctx.font = getAdFontStr(bSize);
+        while (ctx.measureText(badge).width > innerW * 0.86 && bSize > 32) {
+          bSize -= 4;
+          ctx.font = getAdFontStr(bSize);
+        }
+        const bw = ctx.measureText(badge).width + 110;
+        const bh = bSize + 44;
+        ctx.fillStyle = th.badgeBg;
+        drawRoundedRectPath(ctx, (W - bw) / 2, cursorY, bw, bh, bh / 2);
+        ctx.fill();
+        if (!isOutline) {
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+        ctx.fillStyle = th.badgeTxt;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badge, W / 2, cursorY + bh / 2 + 2);
+        ctx.restore();
+        cursorY += bh + 24;
+      }
+
+      // Main Body Block — FILLS FULL REMAINING SHEET EDGE-TO-EDGE
+      if (bodyLines.length) {
+        const cardX = innerX;
+        const cardW = innerW;
+        const cardY = cursorY;
+        const cardH = Math.max(220, bottomLimit - cardY);
+
+        if (!isOutline) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255,255,255,0.95)';
+          drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, 32);
+          ctx.fill();
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = th.cardBorder;
+          ctx.stroke();
+          ctx.restore();
+        } else if (title || subtitle || badge) {
+          ctx.save();
+          ctx.strokeStyle = th.lineColor;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(cardX + 30, cardY);
+          ctx.lineTo(cardX + cardW - 30, cardY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const availW = cardW - (isOutline ? 56 : 92);
+        const availH = cardH - 44;
+
+        let fSize = autoSize ? (isLand ? 440 : 400) : manualSize;
+        let wrapped = [];
+        let lineH = 0;
+        let totalH = 0;
+
+        if (autoSize) {
+          while (fSize >= 24) {
+            ctx.font = getAdFontStr(fSize);
+            lineH = Math.round(fSize * lineRatio);
+            wrapped = [];
+            let maxLineW = 0;
+            for (const bl of bodyLines) {
+              const segs = wrapCanvasLines(ctx, bl, availW);
+              segs.forEach(seg => {
+                wrapped.push(seg);
+                const lw = ctx.measureText(seg).width;
+                if (lw > maxLineW) maxLineW = lw;
+              });
+            }
+            totalH = wrapped.length * lineH;
+            if (totalH <= availH && maxLineW <= availW * 1.01) break;
+            fSize -= 6;
+          }
+          const lbl = $('valAdFontSize');
+          if (lbl) lbl.textContent = `Avto (${Math.round(fSize)})`;
+        } else {
+          ctx.font = getAdFontStr(fSize);
+          lineH = Math.round(fSize * lineRatio);
+          bodyLines.forEach(bl => wrapCanvasLines(ctx, bl, availW).forEach(seg => wrapped.push(seg)));
+          totalH = wrapped.length * lineH;
+          const lbl = $('valAdFontSize');
+          if (lbl) lbl.textContent = String(Math.round(fSize));
+        }
+
+        let ty = cardY + (cardH - totalH) / 2;
+        const align = adTypo.align || 'center';
+        const tx = align === 'left' ? cardX + (isOutline ? 28 : 46)
+                 : align === 'right' ? cardX + cardW - (isOutline ? 28 : 46)
+                 : W / 2;
+
+        ctx.save();
+        ctx.textAlign = align;
+        ctx.textBaseline = 'top';
+        ctx.font = getAdFontStr(fSize);
+        ctx.fillStyle = '#0f172a';
+        wrapped.forEach(line => {
+          ctx.fillText(line, tx, ty);
+          if (adTypo.underline) {
+            const mw = ctx.measureText(line).width;
+            const ux = align === 'center' ? tx - mw / 2 : align === 'right' ? tx - mw : tx;
+            ctx.fillRect(ux, ty + fSize * 1.02, mw, Math.max(4, Math.round(fSize * 0.055)));
+          }
+          ty += lineH;
+        });
+        ctx.restore();
+      }
+
+      // Centered Footer Bar
+      if (hasFooter) {
+        const footerY = H - pad - 38 - footerH;
+        ctx.save();
+        if (isOutline) {
+          ctx.strokeStyle = th.lineColor;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(innerX + 20, footerY);
+          ctx.lineTo(innerX + innerW - 20, footerY);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = th.footerBg;
+          drawRoundedRectPath(ctx, innerX, footerY, innerW, footerH, 30);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        let qrReserved = 0;
+        if (showQr && typeof UzQrGen !== 'undefined') {
+          const cleanTel = phone.replace(/[^\d+]/g, '');
+          const qrText = qrCustom || (cleanTel ? `tel:${cleanTel}` : address || 'https://t.me/uznoz');
+          try {
+            const qrSize = footerH - 36;
+            const qx = innerX + innerW - qrSize - 22;
+            const qy = footerY + 18;
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            drawRoundedRectPath(ctx, qx, qy, qrSize, qrSize, 18);
+            ctx.fill();
+            if (isOutline) {
+              ctx.strokeStyle = '#0f172a';
+              ctx.lineWidth = 4;
+              ctx.stroke();
+            }
+            const mat = UzQrGen.generate(qrText);
+            const n = mat.length;
+            const qPad = 12;
+            const cell = (qrSize - qPad * 2) / n;
+            ctx.fillStyle = '#0f172a';
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) {
+                if (mat[r][c]) ctx.fillRect(qx + qPad + c * cell, qy + qPad + r * cell, Math.ceil(cell), Math.ceil(cell));
+              }
+            }
+            ctx.restore();
+            qrReserved = qrSize + 40;
+          } catch (e) {}
+        }
+
+        const txCenter = innerX + (innerW - qrReserved) / 2;
+        const maxTxtW = innerW - qrReserved - 46;
+        const lines = [];
+        if (phone) lines.push({ text: '☎ ' + phone, size: isLand ? 88 : 98, color: isOutline ? '#0f172a' : th.accent, weight: 900 });
+        if (address) lines.push({ text: address, size: isLand ? 42 : 48, color: isOutline ? '#1e293b' : '#ffffff', weight: 700 });
+        if (footer) lines.push({ text: footer, size: isLand ? 32 : 36, color: isOutline ? '#475569' : 'rgba(255,255,255,0.85)', weight: 600 });
+
+        if (lines.length) {
+          const stepH = footerH / (lines.length + 0.55);
+          let fy = footerY + (footerH - stepH * lines.length) / 2 + stepH / 2;
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          lines.forEach(item => {
+            let sz = item.size;
+            ctx.font = `${item.weight} ${sz}px Inter, system-ui, sans-serif`;
+            while (ctx.measureText(item.text).width > maxTxtW && sz > 24) {
+              sz -= 3;
+              ctx.font = `${item.weight} ${sz}px Inter, system-ui, sans-serif`;
+            }
+            ctx.fillStyle = item.color;
+            ctx.fillText(item.text, txCenter, fy);
+            fy += stepH;
+          });
+          ctx.restore();
+        }
+      }
     }
     function isInviteLandscapeCount(cnt) {
       return cnt === 1 || cnt === 4 || cnt === 'a4_4';
@@ -9714,6 +10988,10 @@ Xarid cheki`;
       const ctx = cv.getContext('2d');
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
+      if (invState.mode === 'ad') {
+        renderAdToCanvas(ctx, W, H);
+        return;
+      }
       const getG = (idx) => Array.isArray(guestListOverride) ? (guestListOverride[idx] || '') : undefined;
 
       const cutLine = (x1, y1, x2, y2) => {
@@ -9993,28 +11271,97 @@ Xarid cheki`;
       });
     }
     if ($('btnInvModeInvite') && $('btnInvModeCard')) {
-      $('btnInvModeInvite').addEventListener('click', () => {
-        invState.mode = 'invite';
-        $('btnInvModeInvite').className = 'flex-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-sm';
-        $('btnInvModeCard').className = 'flex-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200';
-        if ($('invFormWrap')) $('invFormWrap').classList.remove('hidden');
-        if ($('cardFormWrap')) $('cardFormWrap').classList.add('hidden');
+      const idleTabCls = 'flex-1 px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition';
+      const setInvMode = (mode) => {
+        invState.mode = mode;
+        $('btnInvModeInvite').className = mode === 'invite' ? 'flex-1 px-2 py-1.5 rounded-xl text-[11px] font-bold bg-amber-600 text-white shadow-sm transition' : idleTabCls;
+        $('btnInvModeCard').className = mode === 'card' ? 'flex-1 px-2 py-1.5 rounded-xl text-[11px] font-bold bg-blue-700 text-white shadow-sm transition' : idleTabCls;
+        if ($('btnInvModeAd')) $('btnInvModeAd').className = mode === 'ad' ? 'flex-1 px-2 py-1.5 rounded-xl text-[11px] font-bold bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-sm transition' : idleTabCls;
+        if ($('invFormWrap')) $('invFormWrap').classList.toggle('hidden', mode !== 'invite');
+        if ($('cardFormWrap')) $('cardFormWrap').classList.toggle('hidden', mode !== 'card');
+        if ($('adFormWrap')) $('adFormWrap').classList.toggle('hidden', mode !== 'ad');
+        if ($('invTheme') && $('invTheme').parentElement) $('invTheme').parentElement.classList.toggle('hidden', mode === 'ad');
+        renderInviteCanvas();
+      };
+      $('btnInvModeInvite').addEventListener('click', () => setInvMode('invite'));
+      $('btnInvModeCard').addEventListener('click', () => setInvMode('card'));
+      if ($('btnInvModeAd')) $('btnInvModeAd').addEventListener('click', () => setInvMode('ad'));
+      const syncTypoBtn = (btn, active) => {
+        if (!btn) return;
+        btn.dataset.active = active ? '1' : '0';
+        btn.classList.toggle('bg-indigo-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-indigo-600', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:bg-studio-900', !active);
+        btn.classList.toggle('text-slate-700', !active);
+        btn.classList.toggle('dark:text-slate-200', !active);
+      };
+      if ($('btnAdBold')) $('btnAdBold').addEventListener('click', () => { adTypo.bold = !adTypo.bold; syncTypoBtn($('btnAdBold'), adTypo.bold); renderInviteCanvas(); });
+      if ($('btnAdItalic')) $('btnAdItalic').addEventListener('click', () => { adTypo.italic = !adTypo.italic; syncTypoBtn($('btnAdItalic'), adTypo.italic); renderInviteCanvas(); });
+      if ($('btnAdUnderline')) $('btnAdUnderline').addEventListener('click', () => { adTypo.underline = !adTypo.underline; syncTypoBtn($('btnAdUnderline'), adTypo.underline); renderInviteCanvas(); });
+      if ($('btnAdUpper')) $('btnAdUpper').addEventListener('click', () => { adTypo.upper = !adTypo.upper; syncTypoBtn($('btnAdUpper'), adTypo.upper); renderInviteCanvas(); });
+      document.querySelectorAll('[data-ad-align]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          adTypo.align = btn.dataset.adAlign;
+          document.querySelectorAll('[data-ad-align]').forEach(b => syncTypoBtn(b, b.dataset.adAlign === adTypo.align));
+          renderInviteCanvas();
+        });
+      });
+      if ($('adFontSize')) $('adFontSize').addEventListener('input', () => {
+        if ($('adFontAuto')) $('adFontAuto').checked = false;
+        if ($('valAdFontSize')) $('valAdFontSize').textContent = $('adFontSize').value;
         renderInviteCanvas();
       });
-      $('btnInvModeCard').addEventListener('click', () => {
-        invState.mode = 'card';
-        $('btnInvModeCard').className = 'flex-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white shadow-sm';
-        $('btnInvModeInvite').className = 'flex-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200';
-        if ($('invFormWrap')) $('invFormWrap').classList.add('hidden');
-        if ($('cardFormWrap')) $('cardFormWrap').classList.remove('hidden');
+      if ($('adLineH')) $('adLineH').addEventListener('input', () => {
+        if ($('valAdLineH')) $('valAdLineH').textContent = Number($('adLineH').value).toFixed(2);
         renderInviteCanvas();
+      });
+      ['adTheme','adOrientation','adTitle','adBadge','adSubtitle','adBody','adPhone','adAddress','adFooter','adShowQr','adQrData','adFont','adFontAuto'].forEach(id => {
+        const el = $(id);
+        if (el) {
+          el.addEventListener('input', renderInviteCanvas);
+          el.addEventListener('change', renderInviteCanvas);
+        }
+      });
+    }
+
+    function buildCurrentInvitePdfBlob() {
+      renderInviteCanvas();
+      const cv = $('inviteCanvas');
+      if (!cv) return null;
+      const spec = getInvitePageSpec(invState.count);
+      const jpegBytes = canvasToJpegBytes(cv, 0.92);
+      return buildMultiPagePdfBlob([{
+        jpegBytes,
+        imgW: cv.width,
+        imgH: cv.height,
+        pageW: spec.ptW || 595.28,
+        pageH: spec.ptH || 841.89
+      }]);
+    }
+    if ($('btnInvDownloadPdf')) {
+      $('btnInvDownloadPdf').addEventListener('click', () => {
+        const blob = buildCurrentInvitePdfBlob();
+        if (!blob) return;
+        const prefix = invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma';
+        downloadPdfBlob(blob, `${prefix}_${receiptFileDate()}.pdf`);
+        if (typeof showToast === 'function') showToast('PDF fayl saqlandi!', 'success');
+      });
+    }
+    if ($('btnInvOpenPdf')) {
+      $('btnInvOpenPdf').addEventListener('click', () => {
+        const blob = buildCurrentInvitePdfBlob();
+        if (!blob) return;
+        const prefix = invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma';
+        openPdfBlob(blob, `${prefix}_${receiptFileDate()}.pdf`);
       });
     }
     if ($('btnInvDownloadPng')) {
       $('btnInvDownloadPng').addEventListener('click', () => {
         renderInviteCanvas();
         const a = document.createElement('a');
-        a.download = (invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma') + '_102x152.png';
+        a.download = (invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka_102x152' : 'taklifnoma_102x152') + '.png';
         a.href = $('inviteCanvas').toDataURL('image/png');
         a.click();
       });
@@ -10082,10 +11429,81 @@ Xarid cheki`;
     // =========================================================================
     (function() {
       const CALC_HISTORY_KEY = 'uznoz_calc_history_v1';
+      const CALC_SUM_KEY = 'uznoz_calc_sum_table_v1';
       let expr = '';
       let justEvaluated = false;
       let history = [];
+      let sumRows = [];
       try { history = JSON.parse(localStorage.getItem(CALC_HISTORY_KEY) || '[]') || []; } catch (e) { history = []; }
+      try { sumRows = JSON.parse(localStorage.getItem(CALC_SUM_KEY) || '[]') || []; } catch (e) { sumRows = []; }
+
+      const elSumBody = $('calcSumTableBody');
+      const elSumTotal = $('calcSumTotalValue');
+      const elSumCount = $('calcSumRowCount');
+      const elSumAuto = $('calcSumAutoAdd');
+
+      function saveSumRows() {
+        try { localStorage.setItem(CALC_SUM_KEY, JSON.stringify(sumRows.slice(-200))); } catch (e) {}
+      }
+      function updateSumTotal() {
+        const total = sumRows.reduce((acc, r) => acc + (r.enabled !== false ? Number(r.amount || 0) : 0), 0);
+        const fv = fmtNum(total);
+        if (elSumTotal) elSumTotal.textContent = fv;
+        if ($('calcSumTotalPillVal')) $('calcSumTotalPillVal').textContent = fv;
+        if ($('calcBottomJamiVal')) $('calcBottomJamiVal').textContent = fv;
+        if (elSumCount) elSumCount.textContent = `${sumRows.length} qator`;
+      }
+      function renderSumTable() {
+        if (!elSumBody) return;
+        if (!sumRows.length) {
+          elSumBody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-[11px] text-slate-400">Hozircha jadval bo‘sh — kalkulyatorda <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">=</kbd> yoki <kbd class="px-1 rounded bg-slate-200 dark:bg-studio-800">Enter</kbd> bosing</td></tr>';
+          updateSumTotal();
+          return;
+        }
+        elSumBody.innerHTML = sumRows.map((r, i) => `
+          <tr class="${r.enabled === false ? 'opacity-45' : ''} hover:bg-slate-50/80 dark:hover:bg-studio-900/70 transition">
+            <td class="py-1.5 px-2 text-center">
+              <input type="checkbox" data-sum-toggle="${i}" ${r.enabled !== false ? 'checked' : ''} class="w-3.5 h-3.5 rounded accent-cyan-600 cursor-pointer" />
+            </td>
+            <td class="py-1.5 px-2 text-center font-semibold text-slate-500 tabular-nums">${i + 1}</td>
+            <td class="py-1.5 px-2">
+              <input type="text" data-sum-note="${i}" value="${escapeHtml(r.note || '')}" placeholder="Izoh..." class="w-full bg-transparent border-b border-transparent focus:border-cyan-400 outline-none text-xs text-slate-700 dark:text-slate-200 py-0.5" />
+            </td>
+            <td class="py-1.5 px-2 text-right font-extrabold text-slate-900 dark:text-white tabular-nums whitespace-nowrap">${fmtNum(Number(r.amount || 0))}</td>
+            <td class="py-1.5 px-2 text-center">
+              <button type="button" data-sum-del="${i}" class="w-6 h-6 rounded-md text-rose-500 hover:bg-rose-500 hover:text-white font-bold transition">×</button>
+            </td>
+          </tr>
+        `).join('');
+        elSumBody.querySelectorAll('[data-sum-toggle]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const idx = Number(cb.dataset.sumToggle);
+            if (sumRows[idx]) { sumRows[idx].enabled = cb.checked; saveSumRows(); renderSumTable(); }
+          });
+        });
+        elSumBody.querySelectorAll('[data-sum-note]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const idx = Number(inp.dataset.sumNote);
+            if (sumRows[idx]) { sumRows[idx].note = inp.value; saveSumRows(); }
+          });
+        });
+        elSumBody.querySelectorAll('[data-sum-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.sumDel);
+            sumRows.splice(idx, 1);
+            saveSumRows();
+            renderSumTable();
+          });
+        });
+        updateSumTotal();
+      }
+      function pushToSumTable(amount, noteText) {
+        if (!Number.isFinite(amount)) return;
+        sumRows.push({ amount: Math.round(amount * 1e6) / 1e6, note: String(noteText || ''), enabled: true });
+        if (sumRows.length > 200) sumRows = sumRows.slice(-200);
+        saveSumRows();
+        renderSumTable();
+      }
 
       const elExpr = $('calcExprDisplay');
       const elMain = $('calcMainDisplay');
@@ -10210,6 +11628,9 @@ Xarid cheki`;
         if (history.length > 60) history = history.slice(-60);
         saveHist();
         renderHist();
+        if (!elSumAuto || elSumAuto.checked) {
+          pushToSumTable(val, prettyExpr(oldExpr));
+        }
         if (elExpr) elExpr.textContent = prettyExpr(oldExpr) + ' =';
         expr = String(Math.round(val * 1e10) / 1e10);
         justEvaluated = true;
@@ -10230,6 +11651,9 @@ Xarid cheki`;
             history.push({ expr: `${expr}+3%`, result: withFee, time: ts });
             if (history.length > 60) history = history.slice(-60);
             saveHist(); renderHist();
+            if (!elSumAuto || elSumAuto.checked) {
+              pushToSumTable(withFee, `${fmtNum(val)} + 3%`);
+            }
             if (elExpr) elExpr.textContent = `${fmtNum(val)} + 3% =`;
             expr = String(withFee); justEvaluated = true;
             if (elMain) elMain.textContent = fmtNum(withFee);
@@ -10276,12 +11700,1606 @@ Xarid cheki`;
         else if (e.key === 'Escape' || e.key === 'Delete') { e.preventDefault(); doAction('clear'); }
         else if (e.key === '%') { e.preventDefault(); doAction('percent'); }
       });
+      if ($('btnCalcSumAddCurrent')) {
+        $('btnCalcSumAddCurrent').addEventListener('click', () => {
+          const val = safeEval(expr);
+          if (val === null) return;
+          pushToSumTable(val, prettyExpr(expr));
+          if (typeof showToast === 'function') showToast('Jadvalga qo‘shildi', 'success');
+        });
+      }
+      const copySumGrandTotal = () => {
+        const total = sumRows.reduce((acc, r) => acc + (r.enabled !== false ? Number(r.amount || 0) : 0), 0);
+        const clean = String(Math.round(total * 1e6) / 1e6);
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(clean).catch(() => {});
+        if (typeof showToast === 'function') showToast(`Jami nusxalandi: ${fmtNum(total)}`, 'success');
+      };
+      if ($('btnCalcSumTotalPill')) $('btnCalcSumTotalPill').addEventListener('click', copySumGrandTotal);
+      if ($('btnCalcBottomJami')) $('btnCalcBottomJami').addEventListener('click', () => {
+        const total = sumRows.reduce((acc, r) => acc + (r.enabled !== false ? Number(r.amount || 0) : 0), 0);
+        const clean = Math.round(total * 1e6) / 1e6;
+        expr = String(clean);
+        justEvaluated = true;
+        if (elExpr) elExpr.textContent = 'UMUMIY JAMI =';
+        if (elMain) { const fv = fmtNum(total); elMain.textContent = fv; elMain.style.fontSize = fv.length > 18 ? '1.0rem' : fv.length > 13 ? '1.2rem' : ''; }
+        if (elPrev) elPrev.innerHTML = '&nbsp;';
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(String(clean)).catch(() => {});
+        if (typeof showToast === 'function') showToast(`Jami: ${fmtNum(total)} (nusxalandi)`, 'success');
+      });
+      if ($('btnCalcSumCopyTotal')) {
+        $('btnCalcSumCopyTotal').addEventListener('click', () => {
+          const total = sumRows.reduce((acc, r) => acc + (r.enabled !== false ? Number(r.amount || 0) : 0), 0);
+          const clean = String(Math.round(total * 1e6) / 1e6);
+          if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(clean).catch(() => {});
+          }
+          if (typeof showToast === 'function') showToast(`Jami nusxalandi: ${fmtNum(total)}`, 'success');
+        });
+      }
+      if ($('btnCalcSumClear')) {
+        $('btnCalcSumClear').addEventListener('click', () => {
+          sumRows = [];
+          saveSumRows();
+          renderSumTable();
+        });
+      }
       renderHist();
+      renderSumTable();
       updateDisplay();
+    })();
+
+
+    // =========================================================================
+    // 12. ZAMONAVIY CHOP ETISH (Skaner, Avto Kesish, Kontrast, A4 Tepa-Past, PDF)
+    // =========================================================================
+    (function() {
+      const state = {
+        items: [], // { id, name, rawCanvas, workCanvas, filter, bright, contrast, sat, thresh, rotation }
+        selectedId: null,
+        currentSheet: 0,
+        nextId: 1
+      };
+
+      const PAPER_MM = {
+        a4: { w: 210, h: 297, ptW: 595.28, ptH: 841.89, label: 'A4' },
+        a5: { w: 148, h: 210, ptW: 419.53, ptH: 595.28, label: 'A5' },
+        letter: { w: 215.9, h: 279.4, ptW: 612.0, ptH: 792.0, label: 'Letter' }
+      };
+
+      const cropState = {
+        active: false,
+        itemId: null,
+        corners: [], // 4 normalized [{x,y}] in 0..1 of rawCanvas
+        dragIdx: -1,
+        drawRect: { x: 0, y: 0, w: 1, h: 1 }
+      };
+
+      function getSelected() {
+        return state.items.find(it => it.id === state.selectedId) || state.items[0] || null;
+      }
+
+      function cloneCanvas(src, maxSide = 2200) {
+        let w = src.width || src.naturalWidth || 1;
+        let h = src.height || src.naturalHeight || 1;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(src, 0, 0, w, h);
+        return cv;
+      }
+
+      // Fast edge/paper auto-detection returning 4 corners [{x,y}] normalized 0..1
+      function autoDetectDocCorners(srcCanvas) {
+        const tw = 240;
+        const scale = tw / Math.max(1, srcCanvas.width);
+        const th = Math.max(60, Math.round(srcCanvas.height * scale));
+        const tmp = document.createElement('canvas');
+        tmp.width = tw; tmp.height = th;
+        const ctx = tmp.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(srcCanvas, 0, 0, tw, th);
+        const img = ctx.getImageData(0, 0, tw, th).data;
+
+        // Compute luminance & border median background brightness
+        const lum = new Uint8Array(tw * th);
+        let borderSamples = [];
+        for (let y = 0; y < th; y++) {
+          for (let x = 0; x < tw; x++) {
+            const idx = (y * tw + x) * 4;
+            const v = Math.round(0.299 * img[idx] + 0.587 * img[idx + 1] + 0.114 * img[idx + 2]);
+            lum[y * tw + x] = v;
+            if (x < 4 || y < 4 || x >= tw - 4 || y >= th - 4) borderSamples.push(v);
+          }
+        }
+        borderSamples.sort((a, b) => a - b);
+        const bgLum = borderSamples[Math.floor(borderSamples.length * 0.5)] || 0;
+
+        // Detect bright paper mask relative to background
+        const thresh = bgLum < 150 ? Math.min(220, bgLum + 38) : Math.max(40, bgLum - 35);
+        const isPaper = (x, y) => bgLum < 150 ? lum[y * tw + x] >= thresh : lum[y * tw + x] <= thresh;
+
+        // Find extreme corners using (x+y), (x-y), (-x+y), (-x-y) scores on paper pixels
+        let tl = { s: Infinity, x: tw * 0.06, y: th * 0.06 };
+        let tr = { s: -Infinity, x: tw * 0.94, y: th * 0.06 };
+        let br = { s: -Infinity, x: tw * 0.94, y: th * 0.94 };
+        let bl = { s: Infinity, x: tw * 0.06, y: th * 0.94 };
+        let count = 0;
+
+        for (let y = 2; y < th - 2; y++) {
+          for (let x = 2; x < tw - 2; x++) {
+            if (!isPaper(x, y)) continue;
+            // Quick 4-neighbor noise filter
+            if (!(isPaper(x - 1, y) || isPaper(x + 1, y)) || !(isPaper(x, y - 1) || isPaper(x, y + 1))) continue;
+            count++;
+            const s1 = x + y;
+            const s2 = x - y;
+            if (s1 < tl.s) tl = { s: s1, x, y };
+            if (s2 > tr.s) tr = { s: s2, x, y };
+            if (s1 > br.s) br = { s: s1, x, y };
+            if (s2 < bl.s) bl = { s: s2, x, y };
+          }
+        }
+
+        const total = tw * th;
+        const areaRatio = count / total;
+        if (areaRatio < 0.08 || areaRatio > 0.95) {
+          return [{ x: 0.04, y: 0.04 }, { x: 0.96, y: 0.04 }, { x: 0.96, y: 0.96 }, { x: 0.04, y: 0.96 }];
+        }
+        return [
+          { x: Math.max(0, Math.min(1, tl.x / tw)), y: Math.max(0, Math.min(1, tl.y / th)) },
+          { x: Math.max(0, Math.min(1, tr.x / tw)), y: Math.max(0, Math.min(1, tr.y / th)) },
+          { x: Math.max(0, Math.min(1, br.x / tw)), y: Math.max(0, Math.min(1, br.y / th)) },
+          { x: Math.max(0, Math.min(1, bl.x / tw)), y: Math.max(0, Math.min(1, bl.y / th)) }
+        ];
+      }
+
+      // Solve 8x8 linear system (Gaussian elimination) for homography
+      function solveHomography(srcPts, dstPts) {
+        const A = [];
+        const b = [];
+        for (let i = 0; i < 4; i++) {
+          const sx = srcPts[i].x, sy = srcPts[i].y;
+          const dx = dstPts[i].x, dy = dstPts[i].y;
+          A.push([dx, dy, 1, 0, 0, 0, -dx * sx, -dy * sx]); b.push(sx);
+          A.push([0, 0, 0, dx, dy, 1, -dx * sy, -dy * sy]); b.push(sy);
+        }
+        const n = 8;
+        for (let i = 0; i < n; i++) {
+          let maxRow = i;
+          for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[maxRow][i])) maxRow = k;
+          [A[i], A[maxRow]] = [A[maxRow], A[i]];
+          [b[i], b[maxRow]] = [b[maxRow], b[i]];
+          const piv = A[i][i] || 1e-12;
+          for (let k = i + 1; k < n; k++) {
+            const c = -A[k][i] / piv;
+            for (let j = i; j < n; j++) A[k][j] += c * A[i][j];
+            b[k] += c * b[i];
+          }
+        }
+        const h = new Array(8).fill(0);
+        for (let i = n - 1; i >= 0; i--) {
+          let sum = b[i];
+          for (let j = i + 1; j < n; j++) sum -= A[i][j] * h[j];
+          h[i] = sum / (A[i][i] || 1e-12);
+        }
+        return h;
+      }
+
+      function warpPerspective(srcCanvas, normCorners) {
+        const sw = srcCanvas.width, sh = srcCanvas.height;
+        const pts = normCorners.map(p => ({ x: p.x * sw, y: p.y * sh }));
+        const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+        let outW = Math.round(Math.max(dist(pts[0], pts[1]), dist(pts[3], pts[2])));
+        let outH = Math.round(Math.max(dist(pts[0], pts[3]), dist(pts[1], pts[2])));
+        const cap = 1900;
+        const s = Math.min(1, cap / Math.max(outW, outH));
+        outW = Math.max(64, Math.round(outW * s));
+        outH = Math.max(64, Math.round(outH * s));
+
+        const dstPts = [{ x: 0, y: 0 }, { x: outW, y: 0 }, { x: outW, y: outH }, { x: 0, y: outH }];
+        const H = solveHomography(pts, dstPts);
+
+        const sCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+        const sData = sCtx.getImageData(0, 0, sw, sh).data;
+        const out = document.createElement('canvas');
+        out.width = outW; out.height = outH;
+        const oCtx = out.getContext('2d');
+        const oImg = oCtx.createImageData(outW, outH);
+        const oData = oImg.data;
+
+        for (let y = 0; y < outH; y++) {
+          for (let x = 0; x < outW; x++) {
+            const denom = H[6] * x + H[7] * y + 1;
+            const sx = (H[0] * x + H[1] * y + H[2]) / denom;
+            const sy = (H[3] * x + H[4] * y + H[5]) / denom;
+            const ix = Math.round(sx);
+            const iy = Math.round(sy);
+            const oi = (y * outW + x) * 4;
+            if (ix >= 0 && ix < sw && iy >= 0 && iy < sh) {
+              const si = (iy * sw + ix) * 4;
+              oData[oi] = sData[si];
+              oData[oi + 1] = sData[si + 1];
+              oData[oi + 2] = sData[si + 2];
+              oData[oi + 3] = 255;
+            } else {
+              oData[oi] = 255; oData[oi + 1] = 255; oData[oi + 2] = 255; oData[oi + 3] = 255;
+            }
+          }
+        }
+        oCtx.putImageData(oImg, 0, 0);
+        return out;
+      }
+
+      // Apply filter + brightness + contrast + saturation + rotation to produce rendered canvas
+      function renderProcessedItem(item) {
+        const src = item.workCanvas || item.rawCanvas;
+        const rot = ((item.rotation || 0) % 360 + 360) % 360;
+        const swap = rot === 90 || rot === 270;
+        const w = swap ? src.height : src.width;
+        const h = swap ? src.width : src.height;
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate((rot * Math.PI) / 180);
+        ctx.drawImage(src, -src.width / 2, -src.height / 2);
+        ctx.restore();
+
+        if (item.flipH || item.flipV) {
+          const fCv = document.createElement('canvas');
+          fCv.width = w; fCv.height = h;
+          const fCtx = fCv.getContext('2d');
+          fCtx.translate(item.flipH ? w : 0, item.flipV ? h : 0);
+          fCtx.scale(item.flipH ? -1 : 1, item.flipV ? -1 : 1);
+          fCtx.drawImage(cv, 0, 0);
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(fCv, 0, 0);
+        }
+
+        const mode = item.filter || 'magic';
+        const bright = Number(item.bright || 0);
+        const contrast = Number(item.contrast || 0);
+        const sat = Number(item.sat || 0);
+        const thresh = Number(item.thresh || 158);
+        const invert = Boolean(item.invert);
+        if (mode === 'original' && bright === 0 && contrast === 0 && sat === 0 && !invert) return cv;
+
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+
+        // Histogram stretch for magic/auto color
+        let minL = 0, maxL = 255;
+        if (mode === 'magic' || mode === 'vivid') {
+          const hist = new Uint32Array(256);
+          const step = Math.max(1, Math.floor((d.length / 4) / 25000));
+          let total = 0;
+          for (let i = 0; i < d.length; i += 4 * step) {
+            const l = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
+            hist[l]++; total++;
+          }
+          let acc = 0;
+          for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= total * 0.015) { minL = v; break; } }
+          acc = 0;
+          for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= total * 0.025) { maxL = v; break; } }
+          if (maxL - minL < 25) { minL = 0; maxL = 255; }
+        }
+        const span = Math.max(1, maxL - minL);
+        const cFactor = (259 * (contrast + 255)) / (255 * (259 - contrast));
+        const sFactor = 1 + sat / 100;
+
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+          if (mode === 'magic' || mode === 'vivid') {
+            r = ((r - minL) * 255) / span;
+            g = ((g - minL) * 255) / span;
+            b = ((b - minL) * 255) / span;
+            if (mode === 'magic') {
+              // Subtle paper brightening
+              const l = 0.299 * r + 0.587 * g + 0.114 * b;
+              if (l > 168) {
+                const lift = (l - 168) * 0.45;
+                r += lift; g += lift; b += lift;
+              }
+            }
+          }
+          if (bright !== 0) {
+            r += bright * 1.15; g += bright * 1.15; b += bright * 1.15;
+          }
+          if (contrast !== 0 || mode === 'vivid') {
+            const cf = mode === 'vivid' ? cFactor * 1.16 : cFactor;
+            r = cf * (r - 128) + 128;
+            g = cf * (g - 128) + 128;
+            b = cf * (b - 128) + 128;
+          }
+          if (mode === 'gray') {
+            const l = 0.299 * r + 0.587 * g + 0.114 * b;
+            r = g = b = l;
+          } else if (mode === 'bw') {
+            const l = 0.299 * r + 0.587 * g + 0.114 * b;
+            const bw = l >= thresh ? 255 : 0;
+            r = g = b = bw;
+          } else if (sat !== 0 || mode === 'vivid') {
+            const l = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sf = mode === 'vivid' ? sFactor * 1.2 : sFactor;
+            r = l + (r - l) * sf;
+            g = l + (g - l) * sf;
+            b = l + (b - l) * sf;
+          }
+          let rr = Math.max(0, Math.min(255, r));
+          let gg = Math.max(0, Math.min(255, g));
+          let bb = Math.max(0, Math.min(255, b));
+          if (invert) { rr = 255 - rr; gg = 255 - gg; bb = 255 - bb; }
+          d[i] = rr; d[i + 1] = gg; d[i + 2] = bb;
+        }
+        ctx.putImageData(img, 0, 0);
+        return cv;
+      }
+
+      function getSettings() {
+        const paperKey = $('printPaperSize')?.value || 'a4';
+        const p = PAPER_MM[paperKey] || PAPER_MM.a4;
+        const ori = $('printOrientation')?.value || 'portrait';
+        const isLand = ori === 'landscape';
+        const mmW = isLand ? p.h : p.w;
+        const mmH = isLand ? p.w : p.h;
+        const ptW = isLand ? p.ptH : p.ptW;
+        const ptH = isLand ? p.ptW : p.ptH;
+        const layout = Number($('printLayout')?.value || 1);
+        const bgColor = $('printBgColor')?.value || '#ffffff';
+        const pdfQuality = Number($('printPdfQuality')?.value || 0.80);
+        const pdfName = ($('printPdfName')?.value || 'uznoz_hujjat').trim().replace(/[\\/:*?"<>|]+/g, '_') || 'uznoz_hujjat';
+        const pageRange = ($('printPageRange')?.value || '').trim();
+        const marginMm = Number($('printMarginMm')?.value || 6);
+        const gapMm = Number($('printGapMm')?.value || 6);
+        const fit = $('printFitMode')?.value || 'contain';
+        const headerText = ($('printHeaderText')?.value || '').trim();
+        const watermarkText = ($('printWatermarkText')?.value || '').trim();
+        const cutLines = Boolean($('printCutLines')?.checked);
+        const pageNumbers = Boolean($('printPageNumbers')?.checked);
+        const borderFrame = Boolean($('printBorderFrame')?.checked);
+        return { paperKey, label: p.label, ori, isLand, mmW, mmH, ptW, ptH, layout, marginMm, gapMm, fit, headerText, watermarkText, cutLines, pageNumbers, borderFrame, bgColor, pdfQuality, pdfName, pageRange };
+      }
+
+      function getSheetCount() {
+        const s = getSettings();
+        return Math.max(1, Math.ceil(state.items.length / s.layout));
+      }
+
+      function renderSheetToCanvas(sheetIdx, targetCanvas, pxPerMm = 7.2) {
+        const s = getSettings();
+        const W = Math.round(s.mmW * pxPerMm);
+        const H = Math.round(s.mmH * pxPerMm);
+        targetCanvas.width = W;
+        targetCanvas.height = H;
+        const ctx = targetCanvas.getContext('2d');
+        ctx.fillStyle = s.bgColor || '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const margin = s.marginMm * pxPerMm;
+        const gap = s.gapMm * pxPerMm;
+        const topExtra = s.headerText ? 8 * pxPerMm : 0;
+        const botExtra = s.pageNumbers ? 7 * pxPerMm : 0;
+
+        const areaX = margin;
+        const areaY = margin + topExtra;
+        const areaW = Math.max(40, W - margin * 2);
+        const areaH = Math.max(40, H - margin * 2 - topExtra - botExtra);
+
+        if (s.headerText) {
+          ctx.save();
+          ctx.font = `700 ${Math.round(3.6 * pxPerMm)}px Inter, system-ui, sans-serif`;
+          ctx.fillStyle = '#334155';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(s.headerText, W / 2, margin + topExtra * 0.45);
+          ctx.restore();
+        }
+
+        const start = sheetIdx * s.layout;
+        const slice = state.items.slice(start, start + s.layout);
+        const cols = s.layout === 4 ? 2 : 1;
+        const rows = s.layout === 1 ? 1 : 2;
+        const cellW = (areaW - gap * (cols - 1)) / cols;
+        const cellH = (areaH - gap * (rows - 1)) / rows;
+
+        // Draw empty guide when queue is empty
+        if (!state.items.length) {
+          ctx.save();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.setLineDash([12, 10]);
+          ctx.lineWidth = Math.max(2, pxPerMm * 0.35);
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const cx = areaX + c * (cellW + gap);
+              const cy = areaY + r * (cellH + gap);
+              ctx.strokeRect(cx, cy, cellW, cellH);
+              ctx.fillStyle = '#94a3b8';
+              ctx.font = `600 ${Math.round(4.4 * pxPerMm)}px Inter, system-ui, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              const slotNum = r * cols + c + 1;
+              const label = s.layout === 2 ? (slotNum === 1 ? 'Tepa qism (1-surat)' : 'Past qism (2-surat)') : `${slotNum}-joy`;
+              ctx.fillText(label, cx + cellW / 2, cy + cellH / 2);
+            }
+          }
+          ctx.restore();
+        } else {
+          slice.forEach((item, i) => {
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            const cx = areaX + c * (cellW + gap);
+            const cy = areaY + r * (cellH + gap);
+            const imgCv = renderProcessedItem(item);
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(cx, cy, cellW, cellH);
+            ctx.clip();
+
+            const iw = imgCv.width, ih = imgCv.height;
+            const scale = s.fit === 'cover'
+              ? Math.max(cellW / iw, cellH / ih)
+              : Math.min(cellW / iw, cellH / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            const dx = cx + (cellW - dw) / 2;
+            const dy = cy + (cellH - dh) / 2;
+            ctx.drawImage(imgCv, dx, dy, dw, dh);
+            ctx.restore();
+
+            if (s.borderFrame) {
+              ctx.save();
+              ctx.strokeStyle = '#64748b';
+              ctx.lineWidth = Math.max(1.5, pxPerMm * 0.25);
+              ctx.strokeRect(cx, cy, cellW, cellH);
+              ctx.restore();
+            }
+          });
+        }
+
+        // Cut lines between slots
+        if (s.cutLines && s.layout > 1) {
+          ctx.save();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.setLineDash([12, 9]);
+          ctx.lineWidth = Math.max(1.5, pxPerMm * 0.28);
+          if (rows === 2) {
+            const midY = areaY + cellH + gap / 2;
+            ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(W, midY); ctx.stroke();
+          }
+          if (cols === 2) {
+            const midX = areaX + cellW + gap / 2;
+            ctx.beginPath(); ctx.moveTo(midX, 0); ctx.lineTo(midX, H); ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Optional diagonal watermark
+        if (s.watermarkText) {
+          ctx.save();
+          ctx.translate(W / 2, H / 2);
+          ctx.rotate(-Math.PI / 5);
+          ctx.font = `900 ${Math.round(14 * pxPerMm)}px Inter, system-ui, sans-serif`;
+          ctx.fillStyle = 'rgba(100, 116, 139, 0.14)';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(s.watermarkText.toUpperCase(), 0, 0);
+          ctx.restore();
+        }
+
+        // Optional page number
+        if (s.pageNumbers) {
+          const totalSheets = getSheetCount();
+          ctx.save();
+          ctx.font = `600 ${Math.round(3.1 * pxPerMm)}px Inter, system-ui, sans-serif`;
+          ctx.fillStyle = '#475569';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${sheetIdx + 1} / ${totalSheets}`, W / 2, H - margin * 0.6 - botExtra * 0.35);
+          ctx.restore();
+        }
+      }
+
+      function syncControlsFromSelected() {
+        const it = getSelected();
+        const b = it ? it.bright : 0;
+        const c = it ? it.contrast : 0;
+        const s = it ? it.sat : 0;
+        const t = it ? it.thresh : 158;
+        const f = it ? it.filter : 'magic';
+        if ($('printBright')) $('printBright').value = b;
+        if ($('valPrintBright')) $('valPrintBright').textContent = String(b);
+        if ($('printContrast')) $('printContrast').value = c;
+        if ($('valPrintContrast')) $('valPrintContrast').textContent = String(c);
+        if ($('printSat')) $('printSat').value = s;
+        if ($('valPrintSat')) $('valPrintSat').textContent = String(s);
+        if ($('printThresh')) $('printThresh').value = t;
+        if ($('valPrintThresh')) $('valPrintThresh').textContent = String(t);
+        if ($('printInvert')) $('printInvert').checked = Boolean(it?.invert);
+        document.querySelectorAll('[data-print-filter]').forEach(btn => {
+          const act = btn.dataset.printFilter === f;
+          btn.className = act
+            ? 'px-1.5 py-1 rounded-lg text-[10px] font-bold bg-violet-600 text-white transition'
+            : 'px-1.5 py-1 rounded-lg text-[10px] font-semibold bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition';
+        });
+      }
+
+      function renderQueue() {
+        const list = $('printQueueList');
+        const cnt = $('printQueueCount');
+        if (cnt) cnt.textContent = String(state.items.length);
+        if (!list) return;
+        if (!state.items.length) {
+          list.innerHTML = '<div class="text-center py-4 text-[11px] text-slate-400">Hozircha rasm yuklanmagan</div>';
+          return;
+        }
+        list.innerHTML = '';
+        state.items.forEach((it, idx) => {
+          const isSel = it.id === state.selectedId;
+          const row = document.createElement('div');
+          row.className = `flex items-center gap-2 p-1.5 rounded-xl border transition cursor-pointer ${
+            isSel ? 'bg-violet-50/90 dark:bg-violet-500/15 border-violet-400' : 'bg-white dark:bg-studio-900 border-slate-200 dark:border-slate-700 hover:border-violet-300'
+          }`;
+          const thumbUrl = (it.workCanvas || it.rawCanvas).toDataURL('image/jpeg', 0.45);
+          row.innerHTML = `
+            <span class="w-4 text-center text-[10px] font-bold text-slate-400 shrink-0">${idx + 1}</span>
+            <img src="${thumbUrl}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0 border border-slate-200 dark:border-slate-700 bg-white" />
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold truncate text-slate-800 dark:text-slate-100">${escapeHtml(it.name)}</div>
+              <div class="text-[9px] text-slate-500 dark:text-slate-400">${it.filter} · ${it.rotation}°</div>
+            </div>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" data-pq-act="up" title="Yuqoriga" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">▲</button>
+              <button type="button" data-pq-act="down" title="Pastga" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">▼</button>
+              <button type="button" data-pq-act="crop" title="Shu sahifani kesish va tekislash" class="p-1 rounded bg-violet-100/80 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white text-[10px] font-bold">✂</button>
+              <button type="button" data-pq-act="rot" title="90° aylantirish" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">↻</button>
+              <button type="button" data-pq-act="dup" title="Nusxa" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">+</button>
+              <button type="button" data-pq-act="del" title="O'chirish" class="p-1 rounded hover:bg-rose-500 hover:text-white text-rose-500 text-[10px] font-bold">×</button>
+            </div>
+          `;
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('[data-pq-act]')) return;
+            state.selectedId = it.id;
+            const s = getSettings();
+            state.currentSheet = Math.floor(idx / s.layout);
+            syncControlsFromSelected();
+            renderQueue();
+            renderPreview();
+          });
+          row.querySelectorAll('[data-pq-act]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const act = btn.dataset.pqAct;
+              if (act === 'up' && idx > 0) {
+                [state.items[idx - 1], state.items[idx]] = [state.items[idx], state.items[idx - 1]];
+              } else if (act === 'down' && idx < state.items.length - 1) {
+                [state.items[idx + 1], state.items[idx]] = [state.items[idx], state.items[idx + 1]];
+              } else if (act === 'crop') {
+                state.selectedId = it.id;
+                openCropModal(false);
+                return;
+              } else if (act === 'rot') {
+                it.rotation = (it.rotation + 90) % 360;
+              } else if (act === 'dup') {
+                const copy = { ...it, id: state.nextId++, name: it.name + ' (nusxa)' };
+                state.items.splice(idx + 1, 0, copy);
+                state.selectedId = copy.id;
+              } else if (act === 'del') {
+                state.items.splice(idx, 1);
+                if (state.selectedId === it.id) state.selectedId = state.items[Math.max(0, idx - 1)]?.id || null;
+              }
+              syncControlsFromSelected();
+              renderQueue();
+              renderPreview();
+            });
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderPreview() {
+        const cv = $('printPreviewCanvas');
+        if (!cv) return;
+        const s = getSettings();
+        const total = getSheetCount();
+        if (state.currentSheet >= total) state.currentSheet = total - 1;
+        if (state.currentSheet < 0) state.currentSheet = 0;
+        if ($('printPageIndicator')) $('printPageIndicator').textContent = `${state.currentSheet + 1} / ${total}`;
+        if ($('printSheetMeta')) $('printSheetMeta').textContent = `${s.label} ${s.isLand ? 'Gorizontal' : 'Vertikal'} · ${s.layout} ta / sahifa`;
+        if ($('valPrintMargin')) $('valPrintMargin').textContent = String(s.marginMm);
+        if ($('valPrintGap')) $('valPrintGap').textContent = String(s.gapMm);
+        renderSheetToCanvas(state.currentSheet, cv, 5.8);
+      }
+
+      let pdfJsPromise = null;
+      function loadPdfJs() {
+        if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+        if (pdfJsPromise) return pdfJsPromise;
+        pdfJsPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          s.onload = () => {
+            if (window.pdfjsLib) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              resolve(window.pdfjsLib);
+            } else reject(new Error('pdfjsLib topilmadi'));
+          };
+          s.onerror = () => { pdfJsPromise = null; reject(new Error('PDF kutubxonasini yuklab bo‘lmadi (internetni tekshiring)')); };
+          document.head.appendChild(s);
+        });
+        return pdfJsPromise;
+      }
+
+      async function addPdfFile(file) {
+        if (typeof showToast === 'function') showToast(`PDF ochilmoqda: ${file.name}...`, 'info');
+        const pdfjsLib = await loadPdfJs();
+        const buf = await file.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: buf }).promise;
+        const baseName = (file.name || 'hujjat.pdf').replace(/\.pdf$/i, '');
+        let added = 0;
+        for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
+          const page = await doc.getPage(pageNum);
+          const vp = page.getViewport({ scale: 2.0 });
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(vp.width);
+          cv.height = Math.round(vp.height);
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          const item = {
+            id: state.nextId++,
+            name: `${baseName} (${pageNum}/${doc.numPages})`,
+            rawCanvas: cv,
+            workCanvas: cv,
+            filter: 'original',
+            bright: 0, contrast: 0, sat: 0, thresh: 158, rotation: 0,
+            invert: false, flipH: false, flipV: false
+          };
+          state.items.push(item);
+          state.selectedId = item.id;
+          added++;
+        }
+        return added;
+      }
+
+      async function addImageFiles(fileList) {
+        const allFiles = Array.from(fileList || []).filter(Boolean);
+        const pdfFiles = allFiles.filter(f => (f.type === 'application/pdf') || /\.pdf$/i.test(f.name || ''));
+        const files = allFiles.filter(f => f.type && f.type.startsWith('image/'));
+        let pdfAdded = 0;
+        for (const pf of pdfFiles) {
+          try {
+            pdfAdded += await addPdfFile(pf);
+          } catch (err) {
+            if (typeof showToast === 'function') showToast(`PDF ochishda xatolik: ${err.message || err}`, 'error');
+          }
+        }
+        if (pdfAdded) {
+          const s = getSettings();
+          state.currentSheet = Math.max(0, Math.ceil(state.items.length / s.layout) - 1);
+          syncControlsFromSelected();
+          renderQueue();
+          renderPreview();
+          if (typeof showToast === 'function') showToast(`PDFdan ${pdfAdded} ta sahifa yuklandi — tahrirlashga tayyor!`, 'success');
+        }
+        if (!files.length) return;
+        const autoOn = Boolean($('printAutoOnUpload')?.checked);
+        let added = 0;
+        for (const f of files) {
+          const url = URL.createObjectURL(f);
+          try {
+            const img = await new Promise((res, rej) => {
+              const im = new Image();
+              im.onload = () => res(im);
+              im.onerror = rej;
+              im.src = url;
+            });
+            const rawCanvas = cloneCanvas(img, 2000);
+            let workCanvas = rawCanvas;
+            if (autoOn) {
+              const corners = autoDetectDocCorners(rawCanvas);
+              workCanvas = warpPerspective(rawCanvas, corners);
+            }
+            const item = {
+              id: state.nextId++,
+              name: f.name || `Hujjat ${state.nextId}`,
+              rawCanvas,
+              workCanvas,
+              filter: autoOn ? 'magic' : 'original',
+              bright: autoOn ? 8 : 0,
+              contrast: autoOn ? 14 : 0,
+              sat: 0,
+              thresh: 158,
+              rotation: 0
+            };
+            state.items.push(item);
+            state.selectedId = item.id;
+            added++;
+          } catch (e) {}
+          URL.revokeObjectURL(url);
+        }
+        if (added) {
+          const s = getSettings();
+          state.currentSheet = Math.max(0, Math.ceil(state.items.length / s.layout) - 1);
+          syncControlsFromSelected();
+          renderQueue();
+          renderPreview();
+          if (typeof showToast === 'function') showToast(`${added} ta surat qo‘shildi${autoOn ? ' va avto yaxshilandi' : ''}`, 'success');
+        }
+      }
+
+      // Interactive 4-corner perspective crop modal
+      function drawCropOverlay() {
+        const cv = $('printCropCanvas');
+        const it = state.items.find(x => x.id === cropState.itemId);
+        if (!cv || !it) return;
+        const src = it.rawCanvas;
+        const maxW = 900, maxH = 560;
+        const scale = Math.min(1, maxW / src.width, maxH / src.height);
+        cv.width = Math.round(src.width * scale);
+        cv.height = Math.round(src.height * scale);
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(src, 0, 0, cv.width, cv.height);
+
+        const pts = cropState.corners.map(p => ({ x: p.x * cv.width, y: p.y * cv.height }));
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+        ctx.beginPath();
+        ctx.rect(0, 0, cv.width, cv.height);
+        ctx.moveTo(pts[0].x, pts[0].y);
+        pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fill('evenodd');
+
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.stroke();
+
+        pts.forEach((p, idx) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
+          ctx.fillStyle = cropState.dragIdx === idx ? '#f59e0b' : '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#7c3aed';
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function updateCropWizardUi() {
+        const st = $('printCropWizardStatus');
+        const applyBtn = $('btnPrintCropApply');
+        if (!st || !applyBtn) return;
+        if (cropState.wizard) {
+          st.classList.remove('hidden');
+          st.textContent = `Sahifa ${cropState.wizardIdx + 1} / ${state.items.length}`;
+          applyBtn.textContent = (cropState.wizardIdx < state.items.length - 1) ? '✂ Kesib keyingisi →' : '✂ Kesib yakunlash';
+        } else {
+          st.classList.add('hidden');
+          applyBtn.textContent = '✂ Kesib tekislash';
+        }
+      }
+      function openCropModal(wizardMode = false, idxOverride = -1) {
+        if (!state.items.length) {
+          if (typeof showToast === 'function') showToast('Avval surat yuklang yoki skanerlang', 'info');
+          return;
+        }
+        cropState.wizard = Boolean(wizardMode);
+        if (cropState.wizard) {
+          cropState.wizardIdx = idxOverride >= 0 ? idxOverride : 0;
+          const wizIt = state.items[cropState.wizardIdx];
+          if (wizIt) state.selectedId = wizIt.id;
+        }
+        const it = getSelected();
+        if (!it) return;
+        cropState.active = true;
+        cropState.itemId = it.id;
+        cropState.corners = autoDetectDocCorners(it.rawCanvas);
+        updateCropWizardUi();
+        $('printCropModal')?.classList.remove('hidden');
+        drawCropOverlay();
+      }
+      function closeCropModal() {
+        cropState.active = false;
+        cropState.dragIdx = -1;
+        cropState.wizard = false;
+        $('printCropModal')?.classList.add('hidden');
+      }
+
+      const cropCanvas = $('printCropCanvas');
+      if (cropCanvas) {
+        const getNorm = (e) => {
+          const rect = cropCanvas.getBoundingClientRect();
+          const pt = e.touches?.[0] || e;
+          return {
+            x: Math.max(0, Math.min(1, (pt.clientX - rect.left) / rect.width)),
+            y: Math.max(0, Math.min(1, (pt.clientY - rect.top) / rect.height))
+          };
+        };
+        const onStart = (e) => {
+          const p = getNorm(e);
+          let best = -1, bestD = 0.08;
+          cropState.corners.forEach((c, i) => {
+            const d = Math.hypot(c.x - p.x, c.y - p.y);
+            if (d < bestD) { bestD = d; best = i; }
+          });
+          cropState.dragIdx = best;
+          if (best !== -1) e.preventDefault();
+        };
+        const onMove = (e) => {
+          if (cropState.dragIdx === -1) return;
+          e.preventDefault();
+          cropState.corners[cropState.dragIdx] = getNorm(e);
+          drawCropOverlay();
+        };
+        const onEnd = () => { cropState.dragIdx = -1; };
+        cropCanvas.addEventListener('mousedown', onStart);
+        cropCanvas.addEventListener('touchstart', onStart, { passive: false });
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('touchmove', onMove, { passive: false });
+        window.addEventListener('mouseup', onEnd);
+        window.addEventListener('touchend', onEnd);
+      }
+
+      if ($('btnPrintOpenCrop')) $('btnPrintOpenCrop').addEventListener('click', () => openCropModal(false));
+      if ($('btnPrintCropWizard')) $('btnPrintCropWizard').addEventListener('click', () => openCropModal(true, 0));
+      if ($('btnClosePrintCrop')) $('btnClosePrintCrop').addEventListener('click', closeCropModal);
+      if ($('btnPrintCropCancel')) $('btnPrintCropCancel').addEventListener('click', closeCropModal);
+      if ($('btnPrintCropAuto')) $('btnPrintCropAuto').addEventListener('click', () => {
+        const it = state.items.find(x => x.id === cropState.itemId);
+        if (!it) return;
+        cropState.corners = autoDetectDocCorners(it.rawCanvas);
+        drawCropOverlay();
+      });
+      if ($('btnPrintCropFull')) $('btnPrintCropFull').addEventListener('click', () => {
+        cropState.corners = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }];
+        drawCropOverlay();
+      });
+      if ($('btnPrintCropApply')) $('btnPrintCropApply').addEventListener('click', () => {
+        const it = state.items.find(x => x.id === cropState.itemId);
+        if (!it) return;
+        it.workCanvas = warpPerspective(it.rawCanvas, cropState.corners);
+        renderQueue();
+        renderPreview();
+        if (cropState.wizard && cropState.wizardIdx < state.items.length - 1) {
+          openCropModal(true, cropState.wizardIdx + 1);
+          return;
+        }
+        const wasWizard = cropState.wizard;
+        closeCropModal();
+        if (typeof showToast === 'function') showToast(wasWizard ? 'Barcha sahifalar kesilib yig‘ildi!' : 'Hujjat kesildi va tekislandi!', 'success');
+      });
+
+      // Live Camera Document Scanner
+      let liveStream = null;
+      let liveFacing = 'environment';
+      let liveSessionCount = 0;
+
+      function stopLiveCamera() {
+        if (liveStream) {
+          liveStream.getTracks().forEach(t => t.stop());
+          liveStream = null;
+        }
+        const v = $('liveScanVideo');
+        if (v) v.srcObject = null;
+      }
+      function updateLiveBadge() {
+        const b = $('liveScanCountBadge');
+        if (b) b.textContent = `Yig‘ilgan: ${state.items.length} bet`;
+      }
+      async function startLiveCamera() {
+        stopLiveCamera();
+        const statusEl = $('liveScanStatusMsg');
+        if (statusEl) { statusEl.classList.add('hidden'); statusEl.textContent = ''; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (statusEl) {
+            statusEl.textContent = 'Brauzerda jonli kamera qo‘llab-quvvatlanmaydi — Kamera/Fayl tugmasidan foydalaning.';
+            statusEl.classList.remove('hidden');
+          }
+          return;
+        }
+        try {
+          liveStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: liveFacing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+            audio: false
+          });
+          const v = $('liveScanVideo');
+          if (v) { v.srcObject = liveStream; await v.play().catch(() => {}); }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = 'Kameraga ruxsat berilmadi yoki kamera band. Oddiy «Kamera» tugmasidan foydalanishingiz mumkin.';
+            statusEl.classList.remove('hidden');
+          }
+        }
+      }
+      function openLiveScanner() {
+        updateLiveBadge();
+        $('printLiveScanModal')?.classList.remove('hidden');
+        startLiveCamera();
+      }
+      function closeLiveScanner() {
+        stopLiveCamera();
+        $('printLiveScanModal')?.classList.add('hidden');
+      }
+
+      if ($('btnPrintLiveScan')) $('btnPrintLiveScan').addEventListener('click', openLiveScanner);
+      if ($('btnCloseLiveScan')) $('btnCloseLiveScan').addEventListener('click', closeLiveScanner);
+      if ($('btnLiveScanDone')) $('btnLiveScanDone').addEventListener('click', () => {
+        closeLiveScanner();
+        if (state.items.length && typeof showToast === 'function') {
+          showToast(`Jami ${state.items.length} bet yig‘ildi — PDF saqlash yoki chop etishga tayyor!`, 'success');
+        }
+      });
+      if ($('btnLiveScanFlip')) $('btnLiveScanFlip').addEventListener('click', () => {
+        liveFacing = liveFacing === 'environment' ? 'user' : 'environment';
+        startLiveCamera();
+      });
+      if ($('btnLiveScanSnap')) $('btnLiveScanSnap').addEventListener('click', () => {
+        const v = $('liveScanVideo');
+        if (!v || !v.videoWidth || !v.videoHeight) {
+          if (typeof showToast === 'function') showToast('Kamera hali tayyor emas', 'info');
+          return;
+        }
+        const snap = document.createElement('canvas');
+        snap.width = v.videoWidth;
+        snap.height = v.videoHeight;
+        snap.getContext('2d').drawImage(v, 0, 0, snap.width, snap.height);
+        liveSessionCount++;
+        const rawCanvas = cloneCanvas(snap, 2000);
+        const corners = autoDetectDocCorners(rawCanvas);
+        const workCanvas = warpPerspective(rawCanvas, corners);
+        const item = {
+          id: state.nextId++,
+          name: `Skan ${state.items.length + 1}`,
+          rawCanvas,
+          workCanvas,
+          filter: 'magic',
+          bright: 10,
+          contrast: 16,
+          sat: 0,
+          thresh: 158,
+          rotation: 0
+        };
+        state.items.push(item);
+        state.selectedId = item.id;
+        const s = getSettings();
+        state.currentSheet = Math.max(0, Math.ceil(state.items.length / s.layout) - 1);
+        syncControlsFromSelected();
+        renderQueue();
+        renderPreview();
+        updateLiveBadge();
+        if (typeof showToast === 'function') showToast(`Skan ${state.items.length}-bet qo‘shildi!`, 'success');
+        if ($('liveScanCropAfter')?.checked) {
+          openCropModal(false);
+        }
+      });
+
+      // Build multi-page PDF from prepared sheets
+      function parsePageRange(rangeStr, total) {
+        if (!rangeStr) return Array.from({ length: total }, (_, i) => i);
+        const set = new Set();
+        rangeStr.split(',').forEach(part => {
+          const p = part.trim();
+          const m = p.match(/^(\d+)\s*-\s*(\d+)$/);
+          if (m) {
+            const a = Math.max(1, Number(m[1]));
+            const b = Math.min(total, Number(m[2]));
+            for (let k = Math.min(a, b); k <= Math.max(a, b); k++) set.add(k - 1);
+          } else if (/^\d+$/.test(p)) {
+            const n = Number(p);
+            if (n >= 1 && n <= total) set.add(n - 1);
+          }
+        });
+        return set.size ? Array.from(set).sort((a, b) => a - b) : Array.from({ length: total }, (_, i) => i);
+      }
+      function buildPreparedPdfBlob() {
+        if (!state.items.length) {
+          if (typeof showToast === 'function') showToast('Avval kamida bitta surat yuklang', 'info');
+          return null;
+        }
+        const s = getSettings();
+        const total = getSheetCount();
+        const indices = parsePageRange(s.pageRange, total);
+        const tmp = document.createElement('canvas');
+        const pages = [];
+        for (const i of indices) {
+          renderSheetToCanvas(i, tmp, 8.2);
+          pages.push({
+            jpegBytes: canvasToJpegBytes(tmp, s.pdfQuality || 0.80),
+            imgW: tmp.width,
+            imgH: tmp.height,
+            pageW: s.ptW,
+            pageH: s.ptH
+          });
+        }
+        return buildMultiPagePdfBlob(pages);
+      }
+
+      // Wire events
+      ['printFileInput', 'printCameraInput'].forEach(id => {
+        const inp = $(id);
+        if (inp) inp.addEventListener('change', (e) => { addImageFiles(e.target.files); e.target.value = ''; });
+      });
+
+      const dropZone = $('printDropZone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drop-active'); }));
+        ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drop-active'); }));
+        dropZone.addEventListener('drop', (e) => addImageFiles(e.dataTransfer?.files));
+      }
+
+      document.addEventListener('paste', (e) => {
+        const acc = $('accPrint');
+        if (!acc || !acc.classList.contains('acc-open')) return;
+        const files = [];
+        for (const it of (e.clipboardData?.items || [])) {
+          if (it.type && it.type.startsWith('image/')) {
+            const f = it.getAsFile();
+            if (f) files.push(f);
+          }
+        }
+        if (files.length) addImageFiles(files);
+      });
+
+      if ($('btnPrintPaste')) {
+        $('btnPrintPaste').addEventListener('click', async () => {
+          if (!navigator.clipboard?.read) {
+            if (typeof showToast === 'function') showToast('Rasmni nusxalab Ctrl+V bosing', 'info');
+            return;
+          }
+          try {
+            const items = await navigator.clipboard.read();
+            const files = [];
+            for (const item of items) {
+              const type = item.types.find(t => t.startsWith('image/'));
+              if (type) {
+                const blob = await item.getType(type);
+                files.push(new File([blob], 'skrinshot.png', { type }));
+              }
+            }
+            if (files.length) addImageFiles(files);
+            else if (typeof showToast === 'function') showToast('Buferda rasm topilmadi', 'info');
+          } catch (err) {
+            if (typeof showToast === 'function') showToast('Ctrl+V orqali qo‘ying', 'info');
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-print-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const it = getSelected();
+          if (!it) return;
+          it.filter = btn.dataset.printFilter;
+          syncControlsFromSelected();
+          renderQueue();
+          renderPreview();
+        });
+      });
+
+      [['printBright', 'bright', 'valPrintBright'], ['printContrast', 'contrast', 'valPrintContrast'], ['printSat', 'sat', 'valPrintSat'], ['printThresh', 'thresh', 'valPrintThresh']].forEach(([id, key, valId]) => {
+        const el = $(id);
+        if (el) el.addEventListener('input', () => {
+          if ($(valId)) $(valId).textContent = el.value;
+          const it = getSelected();
+          if (it) { it[key] = Number(el.value); renderPreview(); }
+        });
+      });
+
+      if ($('btnPrintAutoEnhanceOne')) $('btnPrintAutoEnhanceOne').addEventListener('click', () => {
+        const it = getSelected();
+        if (!it) return;
+        it.filter = 'magic'; it.bright = 10; it.contrast = 18; it.sat = 5;
+        syncControlsFromSelected(); renderQueue(); renderPreview();
+        if (typeof showToast === 'function') showToast('Avto yorqinlik qo‘llandi', 'success');
+      });
+      if ($('btnPrintAutoEnhanceAll')) $('btnPrintAutoEnhanceAll').addEventListener('click', () => {
+        state.items.forEach(it => { it.filter = 'magic'; it.bright = 10; it.contrast = 18; it.sat = 5; });
+        syncControlsFromSelected(); renderQueue(); renderPreview();
+        if (typeof showToast === 'function') showToast('Barcha rasmlar yorqinlashtirildi', 'success');
+      });
+      if ($('btnPrintApplyAll')) $('btnPrintApplyAll').addEventListener('click', () => {
+        const sel = getSelected();
+        if (!sel) return;
+        state.items.forEach(it => {
+          it.filter = sel.filter; it.bright = sel.bright; it.contrast = sel.contrast; it.sat = sel.sat; it.thresh = sel.thresh; it.invert = Boolean(sel.invert);
+        });
+        renderQueue(); renderPreview();
+        if (typeof showToast === 'function') showToast('Sozlamalar barcha sahifalarga qo‘llandi', 'success');
+      });
+      if ($('btnPrintResetAdj')) $('btnPrintResetAdj').addEventListener('click', () => {
+        const it = getSelected();
+        if (!it) return;
+        it.filter = 'original'; it.bright = 0; it.contrast = 0; it.sat = 0; it.thresh = 158; it.rotation = 0; it.invert = false; it.flipH = false; it.flipV = false;
+        it.workCanvas = it.rawCanvas;
+        syncControlsFromSelected(); renderQueue(); renderPreview();
+      });
+      if ($('btnPrintClearQueue')) $('btnPrintClearQueue').addEventListener('click', () => {
+        state.items = []; state.selectedId = null; state.currentSheet = 0;
+        renderQueue(); renderPreview();
+      });
+
+      ['printLayout','printPaperSize','printOrientation','printFitMode','printMarginMm','printGapMm','printHeaderText','printWatermarkText','printCutLines','printPageNumbers','printBorderFrame'].forEach(id => {
+        const el = $(id);
+        if (el) { el.addEventListener('input', renderPreview); el.addEventListener('change', renderPreview); }
+      });
+
+      if ($('btnPrintPrevPage')) $('btnPrintPrevPage').addEventListener('click', () => { state.currentSheet--; renderPreview(); });
+      if ($('btnPrintNextPage')) $('btnPrintNextPage').addEventListener('click', () => { state.currentSheet++; renderPreview(); });
+
+      if ($('btnPrintSavePdf')) $('btnPrintSavePdf').addEventListener('click', () => {
+        const blob = buildPreparedPdfBlob();
+        if (!blob) return;
+        downloadPdfBlob(blob, `${getSettings().pdfName}_${receiptFileDate()}.pdf`);
+        if (typeof showToast === 'function') showToast('PDF muvaffaqiyatli saqlandi!', 'success');
+      });
+      if ($('btnPrintOpenPdf')) $('btnPrintOpenPdf').addEventListener('click', () => {
+        const blob = buildPreparedPdfBlob();
+        if (!blob) return;
+        openPdfBlob(blob, `uznoz_chop_etish_${receiptFileDate()}.pdf`);
+      });
+      if ($('btnPrintSavePng')) $('btnPrintSavePng').addEventListener('click', () => {
+        const cv = $('printPreviewCanvas');
+        if (!cv) return;
+        const a = document.createElement('a');
+        a.download = `uznoz_sahifa_${state.currentSheet + 1}.png`;
+        a.href = cv.toDataURL('image/png');
+        a.click();
+      });
+      if ($('btnPrintDirect')) $('btnPrintDirect').addEventListener('click', () => {
+        if (!state.items.length) {
+          if (typeof showToast === 'function') showToast('Avval kamida bitta surat yuklang', 'info');
+          return;
+        }
+        const s = getSettings();
+        const host = $('docPrintHost');
+        if (!host) { window.print(); return; }
+        setDynamicPrintPage(`@page { size: ${s.mmW}mm ${s.mmH}mm; margin: 0; }`);
+        host.innerHTML = '';
+        const tmp = document.createElement('canvas');
+        const total = getSheetCount();
+        for (let i = 0; i < total; i++) {
+          renderSheetToCanvas(i, tmp, 7.6);
+          const im = document.createElement('img');
+          im.src = tmp.toDataURL('image/jpeg', 0.92);
+          host.appendChild(im);
+        }
+        document.documentElement.classList.add('print-doc-html');
+        document.body.classList.add('print-doc-mode');
+        const cleanup = () => {
+          document.documentElement.classList.remove('print-doc-html');
+          document.body.classList.remove('print-doc-mode');
+          host.innerHTML = '';
+          window.removeEventListener('afterprint', cleanup);
+        };
+        window.addEventListener('afterprint', cleanup);
+        setTimeout(() => window.print(), 160);
+        setTimeout(cleanup, 7000);
+      });
+
+      if ($('printInvert')) $('printInvert').addEventListener('change', () => {
+        const it = getSelected();
+        if (!it) return;
+        it.invert = $('printInvert').checked;
+        renderQueue(); renderPreview();
+      });
+      if ($('btnPrintFlipH')) $('btnPrintFlipH').addEventListener('click', () => {
+        const it = getSelected();
+        if (!it) return;
+        it.flipH = !it.flipH;
+        renderPreview();
+      });
+      if ($('btnPrintFlipV')) $('btnPrintFlipV').addEventListener('click', () => {
+        const it = getSelected();
+        if (!it) return;
+        it.flipV = !it.flipV;
+        renderPreview();
+      });
+      if ($('btnPrintReverse')) $('btnPrintReverse').addEventListener('click', () => {
+        if (state.items.length < 2) return;
+        state.items.reverse();
+        renderQueue(); renderPreview();
+        if (typeof showToast === 'function') showToast('Sahifalar tartibi teskari qilindi', 'success');
+      });
+      if ($('btnPrintAddBlank')) $('btnPrintAddBlank').addEventListener('click', () => {
+        const blank = document.createElement('canvas');
+        blank.width = 1240; blank.height = 1754;
+        const bctx = blank.getContext('2d');
+        bctx.fillStyle = '#ffffff';
+        bctx.fillRect(0, 0, blank.width, blank.height);
+        const item = {
+          id: state.nextId++,
+          name: `Bo‘sh bet ${state.items.length + 1}`,
+          rawCanvas: blank,
+          workCanvas: blank,
+          filter: 'original',
+          bright: 0, contrast: 0, sat: 0, thresh: 158, rotation: 0,
+          invert: false, flipH: false, flipV: false
+        };
+        state.items.push(item);
+        state.selectedId = item.id;
+        syncControlsFromSelected();
+        renderQueue(); renderPreview();
+        if (typeof showToast === 'function') showToast('Bo‘sh sahifa qo‘shildi', 'success');
+      });
+      if ($('printBgColor')) $('printBgColor').addEventListener('input', renderPreview);
+
+      renderPreview();
+    })();
+
+    // =========================================================================
+    // 13. MODERN UX — Scroll Progress, Ripple Effect, Scroll-to-Top & Nav Glow
+    // =========================================================================
+    (function() {
+      const btnTop = $('btnScrollTop');
+      const progBar = $('uzScrollProgress');
+      const onScroll = () => {
+        const y = window.scrollY;
+        if (btnTop) btnTop.classList.toggle('show', y > 280);
+        if (progBar) {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          progBar.style.width = Math.min(100, (y / max) * 100) + '%';
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      if (btnTop) btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      document.querySelectorAll('nav button[data-jump-acc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('nav button[data-jump-acc]').forEach(b => b.classList.remove('jump-active'));
+          btn.classList.add('jump-active');
+        });
+      });
+
+      // Tactile ripple feedback on accordion headers and glowing primary buttons
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target.closest('button[data-acc-toggle], .uz-btn-glow, nav button[data-jump-acc]');
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        const dot = document.createElement('span');
+        dot.className = 'uz-ripple-dot';
+        dot.style.left = (e.clientX - rect.left) + 'px';
+        dot.style.top = (e.clientY - rect.top) + 'px';
+        if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
+        if (getComputedStyle(target).overflow === 'visible') target.style.overflow = 'hidden';
+        target.appendChild(dot);
+        setTimeout(() => dot.remove(), 600);
+      });
+
+      // Web Audio API Sound Effects (offline, zero external files)
+      const SOUND_KEY = 'uznoz_sound_v1';
+      let soundEnabled = true;
+      try { const sv = localStorage.getItem(SOUND_KEY); if (sv === '0') soundEnabled = false; } catch (e) {}
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      function playSfx(kind = 'click') {
+        if (!soundEnabled) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (kind === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.09);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (kind === 'open') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now); osc.stop(now + 0.13);
+        } else if (kind === 'calc') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          gain.gain.setValueAtTime(0.032, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+          osc.start(now); osc.stop(now + 0.06);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.055);
+          gain.gain.setValueAtTime(0.038, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+          osc.start(now); osc.stop(now + 0.07);
+        }
+      }
+      window.uzPlaySfx = playSfx;
+
+      const btnSnd = $('btnSoundToggle');
+      const syncSoundUi = () => { if (btnSnd) btnSnd.textContent = soundEnabled ? '🔊' : '🔇'; };
+      syncSoundUi();
+      if (btnSnd) btnSnd.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+        syncSoundUi();
+        if (soundEnabled) playSfx('success');
+      });
+
+      // Global tactile bounce + sound on every button click
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        btn.classList.remove('uz-click-pop');
+        void btn.offsetWidth;
+        btn.classList.add('uz-click-pop');
+        if (btn.id === 'btnSoundToggle') return;
+        if (btn.hasAttribute('data-acc-toggle')) playSfx('open');
+        else if (btn.hasAttribute('data-calc-key') || btn.hasAttribute('data-calc-action')) playSfx('calc');
+        else if (/Pdf|Apply|Save|Snap/i.test(btn.id || '')) playSfx('success');
+        else playSfx('click');
+      });
+
+      // UZ / RU Language Switcher
+      const LANG_KEY = 'uznoz_lang_v1';
+      let curLang = 'uz';
+      try { curLang = localStorage.getItem(LANG_KEY) === 'ru' ? 'ru' : 'uz'; } catch (e) {}
+
+      const I18N_MAP = [
+        ['nav button[data-jump-acc="accReceipt"]', '🧾 Chek', '🧾 Чек'],
+        ['nav button[data-jump-acc="accAvia"]', '✈️ Aviakassa', '✈️ Авиакасса'],
+        ['nav button[data-jump-acc="accEditor"]', '🎵 MP3 & Xitlar', '🎵 MP3 и Хиты'],
+        ['nav button[data-jump-acc="accPhoto"]', '🖼️ Foto', '🖼️ Фото'],
+        ['nav button[data-jump-acc="accPrint"]', '🖨 Chop etish', '🖨 Печать'],
+        ['nav button[data-jump-acc="accInvite"]', '💌 Taklifnoma', '💌 Приглашения'],
+        ['nav button[data-jump-acc="accCalc"]', '🧮 Kalkulyator', '🧮 Калькулятор'],
+        ['#accReceipt h2', 'Kvitansiya / Chek chiqarish (A6)', 'Квитанция / Чек (A6)'],
+        ['#accPrint h2', 'Zamonaviy chop etish (Skaner & PDF tayyorlash)', 'Современная печать (Сканер и PDF)'],
+        ['#accInvite h2', 'Taklifnoma & Vizitka tayyorlovchi (102×152 mm)', 'Приглашения, Визитки и Объявления A4'],
+        ['#accCalc h2', 'Kalkulyator (Hisob tarixi bilan)', 'Калькулятор (с историей и суммой)'],
+        ['#btnPrintSavePdf', '💾 PDF saqlash', '💾 Сохранить PDF'],
+        ['#btnPrintOpenPdf', '👁 PDF ochish', '👁 Открыть PDF'],
+        ['#btnPrintDirect', '🖨 Chop etish', '🖨 Печать'],
+        ['#btnPrintSavePng', '🖼 Joriy PNG', '🖼 Текущий PNG'],
+        ['#btnPrintLiveScan', '📸 Jonli skaner', '📸 Живой сканер'],
+        ['#btnPrintPaste', '📋 Qo‘yish', '📋 Вставить'],
+        ['#btnPrintAddBlank', '+ Bo‘sh bet', '+ Пустой лист'],
+        ['#btnInvDownloadPdf', '💾 PDF saqlash', '💾 Сохранить PDF'],
+        ['#btnInvOpenPdf', '👁 PDF ochish', '👁 Открыть PDF'],
+        ['#btnInvPrint', 'Chop etish', 'Печать'],
+        ['#btnInvModeAd', '📢 A4 E’lon', '📢 Объявление A4'],
+        ['#btnInvModeInvite', '💌 Taklifnoma', '💌 Приглашение'],
+        ['#btnInvModeCard', '🪪 Vizitka (UZNOZ)', '🪪 Визитка (UZNOZ)'],
+        ['#btnCalcSumCopyTotal', '📋 Jamini nusxa', '📋 Копировать сумму'],
+        ['#btnCalcSumClear', '🗑 Tozalash', '🗑 Очистить']
+      ];
+
+      function applyLanguage(lang) {
+        curLang = lang === 'ru' ? 'ru' : 'uz';
+        document.documentElement.lang = curLang;
+        const btnL = $('btnLangToggle');
+        if (btnL) btnL.textContent = curLang.toUpperCase();
+        I18N_MAP.forEach(([sel, uz, ru]) => {
+          const el = document.querySelector(sel);
+          if (el) el.textContent = curLang === 'ru' ? ru : uz;
+        });
+      }
+      applyLanguage(curLang);
+      // Compact Weather Widget (Today & Tomorrow via keyless Open-Meteo)
+      (function() {
+        const CITIES = {
+          namangan:  { name: 'Namangan',  lat: 41.0011, lon: 71.6683 },
+          kosonsoy:  { name: 'Kosonsoy',  lat: 41.2506, lon: 71.5508 },
+          toshkent:  { name: 'Toshkent',  lat: 41.2995, lon: 69.2401 },
+          fargona:   { name: 'Farg‘ona',  lat: 40.3842, lon: 71.7843 },
+          andijon:   { name: 'Andijon',   lat: 40.7821, lon: 72.3442 },
+          samarqand: { name: 'Samarqand', lat: 39.6542, lon: 66.9597 },
+          buxoro:    { name: 'Buxoro',    lat: 39.7747, lon: 64.4286 }
+        };
+        const W_KEY = 'uznoz_weather_city_v1';
+        let cityKey = 'namangan';
+        try { const saved = localStorage.getItem(W_KEY); if (saved && CITIES[saved]) cityKey = saved; } catch (e) {}
+
+        const btn = $('btnWeatherToggle');
+        const pop = $('weatherPopover');
+        const sel = $('weatherCitySelect');
+        if (sel) sel.value = cityKey;
+
+        function wmoInfo(code) {
+          if (code === 0) return { icon: '☀️', label: 'Ochiq quyoshli' };
+          if (code <= 2) return { icon: '🌤', label: 'Qisman bulutli' };
+          if (code === 3) return { icon: '☁️', label: 'Bulutli' };
+          if (code <= 48) return { icon: '🌫', label: 'Tuman' };
+          if (code <= 67) return { icon: '🌧', label: 'Yomg‘ir' };
+          if (code <= 77) return { icon: '❄️', label: 'Qor' };
+          if (code <= 82) return { icon: '🌦', label: 'Jala / yomg‘ir' };
+          if (code <= 86) return { icon: '🌨', label: 'Qor yog‘ishi' };
+          return { icon: '⛈', label: 'Momaqaldiroq' };
+        }
+        const fmtT = (n) => (n > 0 ? '+' : '') + Math.round(n) + '°';
+
+        async function loadWeather() {
+          const c = CITIES[cityKey] || CITIES.namangan;
+          const bIcon = $('weatherBtnIcon');
+          const bTxt = $('weatherBtnText');
+          const wrap = $('weatherCardsWrap');
+          const note = $('weatherUpdatedNote');
+          try {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&current=temperature_2m,weather_code&timezone=auto&forecast_days=2`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            const cur = data.current || {};
+            const d = data.daily || {};
+            const cInfo = wmoInfo(cur.weather_code ?? d.weather_code?.[0] ?? 0);
+            const tInfo = wmoInfo(d.weather_code?.[0] ?? 0);
+            const nInfo = wmoInfo(d.weather_code?.[1] ?? 0);
+
+            if (bIcon) bIcon.textContent = cInfo.icon;
+            if (bTxt) bTxt.textContent = `${fmtT(d.temperature_2m_max?.[0] ?? cur.temperature_2m ?? 0)} / ${fmtT(d.temperature_2m_max?.[1] ?? 0)}`;
+
+            if (wrap) {
+              wrap.innerHTML = `
+                <div class="rounded-xl border border-sky-200/70 dark:border-sky-500/25 bg-sky-50/70 dark:bg-sky-950/30 p-2.5 space-y-1">
+                  <div class="text-[10px] font-bold uppercase text-sky-700 dark:text-sky-300">Bugun</div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-2xl leading-none">${tInfo.icon}</span>
+                    <div>
+                      <div class="text-sm font-black tabular-nums">${fmtT(d.temperature_2m_max?.[0] ?? 0)}</div>
+                      <div class="text-[10px] text-slate-500 tabular-nums">tun ${fmtT(d.temperature_2m_min?.[0] ?? 0)}</div>
+                    </div>
+                  </div>
+                  <div class="text-[10px] font-semibold text-slate-700 dark:text-slate-200">${tInfo.label}</div>
+                  <div class="text-[9px] text-slate-500">💧 ${d.precipitation_probability_max?.[0] ?? 0}% · 💨 ${Math.round(d.wind_speed_10m_max?.[0] ?? 0)} km/s</div>
+                </div>
+                <div class="rounded-xl border border-indigo-200/70 dark:border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/30 p-2.5 space-y-1">
+                  <div class="text-[10px] font-bold uppercase text-indigo-700 dark:text-indigo-300">Ertaga</div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-2xl leading-none">${nInfo.icon}</span>
+                    <div>
+                      <div class="text-sm font-black tabular-nums">${fmtT(d.temperature_2m_max?.[1] ?? 0)}</div>
+                      <div class="text-[10px] text-slate-500 tabular-nums">tun ${fmtT(d.temperature_2m_min?.[1] ?? 0)}</div>
+                    </div>
+                  </div>
+                  <div class="text-[10px] font-semibold text-slate-700 dark:text-slate-200">${nInfo.label}</div>
+                  <div class="text-[9px] text-slate-500">💧 ${d.precipitation_probability_max?.[1] ?? 0}% · 💨 ${Math.round(d.wind_speed_10m_max?.[1] ?? 0)} km/s</div>
+                </div>
+              `;
+            }
+            if (note) {
+              const now = new Date();
+              note.textContent = `${c.name} · ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} da yangilandi`;
+            }
+          } catch (err) {
+            if (bTxt) bTxt.textContent = 'Ob-havo';
+            if (wrap) wrap.innerHTML = '<div class="col-span-2 text-center py-3 text-[11px] text-slate-400">Internet aloqasi yo‘q yoki ob-havo serveri javob bermadi.</div>';
+          }
+        }
+
+        if (btn && pop) {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pop.classList.toggle('hidden');
+          });
+          document.addEventListener('click', (e) => {
+            if (!pop.contains(e.target) && !btn.contains(e.target)) pop.classList.add('hidden');
+          });
+        }
+        if (sel) {
+          sel.addEventListener('change', () => {
+            cityKey = sel.value;
+            try { localStorage.setItem(W_KEY, cityKey); } catch (e) {}
+            loadWeather();
+          });
+        }
+        if ($('btnWeatherRefresh')) $('btnWeatherRefresh').addEventListener('click', loadWeather);
+        loadWeather();
+      })();
+
+      if ($('btnLangToggle')) {
+        $('btnLangToggle').addEventListener('click', () => {
+          const next = curLang === 'uz' ? 'ru' : 'uz';
+          try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+          applyLanguage(next);
+          if (typeof showToast === 'function') showToast(next === 'ru' ? 'Язык переключён на русский' : 'Til o‘zbekchaga o‘tkazildi', 'info');
+        });
+      }
     })();
 
   </script>
 
+  <!-- Print Document Perspective Crop Modal -->
+  <div id="printCropModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[94vh] animate-in">
+      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold">Hujjatni avtomatik aniqlash va kesish</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">4 ta burchak nuqtasini sudrab hujjat chegarasiga moslang — avtomatik tekislanadi</p>
+        </div>
+        <button id="btnClosePrintCrop" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-studio-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="p-3 bg-slate-950 flex-1 flex items-center justify-center overflow-hidden min-h-[280px]">
+        <canvas id="printCropCanvas" class="max-w-full max-h-[62vh] rounded cursor-crosshair touch-none"></canvas>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="btnPrintCropAuto" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-white transition">✨ Avto aniqlash</button>
+          <button id="btnPrintCropFull" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition">To‘liq rasm</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="printCropWizardStatus" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 tabular-nums">1 / 1</span>
+          <button id="btnPrintCropCancel" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Bekor qilish</button>
+          <button id="btnPrintCropApply" type="button" class="uz-btn-glow px-4 py-1.5 rounded-xl text-xs font-extrabold bg-violet-600 hover:bg-violet-500 text-white shadow-sm transition">✂ Kesib tekislash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Camera Document Scanner Modal -->
+  <div id="printLiveScanModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="bg-white dark:bg-studio-900 border border-cyan-500/40 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[95vh] animate-in">
+      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-cyan-600/10 to-violet-600/10">
+        <div>
+          <h3 class="text-sm font-extrabold flex items-center gap-2">📸 Jonli hujjat skaneri <span id="liveScanCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">Yig‘ilgan: 0 bet</span></h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Hujjatni ramka ichiga keltirib suratga oling — barcha sahifalar bitta PDFga yig‘iladi</p>
+        </div>
+        <button id="btnCloseLiveScan" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-studio-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="relative bg-black flex-1 flex items-center justify-center min-h-[290px] max-h-[60vh] overflow-hidden">
+        <video id="liveScanVideo" autoplay playsinline muted class="w-full h-full object-contain"></video>
+        <!-- Scanning Viewfinder Frame -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-6">
+          <div class="relative w-full h-full max-w-[86%] max-h-[86%] border-2 border-cyan-400/75 rounded-2xl shadow-[0_0_0_999px_rgba(0,0,0,0.32)]">
+            <div class="absolute -top-1 -left-1 w-7 h-7 border-t-4 border-l-4 border-cyan-300 rounded-tl-xl"></div>
+            <div class="absolute -top-1 -right-1 w-7 h-7 border-t-4 border-r-4 border-cyan-300 rounded-tr-xl"></div>
+            <div class="absolute -bottom-1 -left-1 w-7 h-7 border-b-4 border-l-4 border-cyan-300 rounded-bl-xl"></div>
+            <div class="absolute -bottom-1 -right-1 w-7 h-7 border-b-4 border-r-4 border-cyan-300 rounded-br-xl"></div>
+            <div class="uz-scan-laser"></div>
+          </div>
+        </div>
+        <div id="liveScanStatusMsg" class="hidden absolute bottom-3 left-3 right-3 text-center text-xs font-semibold px-3 py-2 rounded-xl bg-rose-600/90 text-white"></div>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
+        <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="liveScanCropAfter" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-600" />
+          <span>Olgandan keyin kesish oynasi</span>
+        </label>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnLiveScanFlip" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition" title="Kamerani almashtirish">🔄</button>
+          <button id="btnLiveScanSnap" type="button" class="uz-btn-glow px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-violet-600 text-white shadow-lg transition active:scale-95">📸 Suratga olish</button>
+          <button id="btnLiveScanDone" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">✓ Tugatish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Reading Scroll Progress Bar -->
+  <div id="uzScrollProgress"></div>
+
+  <!-- Floating Scroll to Top Button -->
+  <button id="btnScrollTop" type="button" title="Yuqoriga qaytish" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <div id="docPrintHost" style="display:none;"></div>
   <div id="invitePrintHost" style="display:none;"><img id="invitePrintImg" alt="Taklifnoma" /></div>
 </body>
 </html>
