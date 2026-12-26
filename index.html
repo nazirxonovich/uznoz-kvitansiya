@@ -4321,10 +4321,6 @@ updatePreview();
               <input id="printCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
               <button id="btnPrintPaste" type="button" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-studio-800 border border-slate-300 dark:border-slate-700 hover:border-violet-400 font-semibold transition">📋 Qo‘yish</button>
             </div>
-            <label class="inline-flex items-center gap-1.5 mt-2 text-[10px] font-medium text-slate-600 dark:text-slate-300 cursor-pointer">
-              <input id="printAutoOnUpload" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-violet-600" />
-              <span>Yuklanganda avtomatik hujjatni kesish va yorqinlashtirish</span>
-            </label>
           </div>
 
           <!-- Queue List -->
@@ -12389,7 +12385,6 @@ Xarid cheki`;
           if (typeof showToast === 'function') showToast(`PDFdan ${pdfAdded} ta sahifa yuklandi — tahrirlashga tayyor!`, 'success');
         }
         if (!files.length) return;
-        const autoOn = Boolean($('printAutoOnUpload')?.checked);
         let added = 0;
         for (const f of files) {
           const url = URL.createObjectURL(f);
@@ -12401,19 +12396,15 @@ Xarid cheki`;
               im.src = url;
             });
             const rawCanvas = cloneCanvas(img, 2000);
-            let workCanvas = rawCanvas;
-            if (autoOn) {
-              const corners = autoDetectDocCorners(rawCanvas);
-              workCanvas = warpPerspective(rawCanvas, corners);
-            }
+            const workCanvas = rawCanvas;
             const item = {
               id: state.nextId++,
               name: f.name || `Hujjat ${state.nextId}`,
               rawCanvas,
               workCanvas,
-              filter: autoOn ? 'magic' : 'original',
-              bright: autoOn ? 8 : 0,
-              contrast: autoOn ? 14 : 0,
+              filter: 'original',
+              bright: 0,
+              contrast: 0,
               sat: 0,
               thresh: 158,
               rotation: 0
@@ -12430,7 +12421,7 @@ Xarid cheki`;
           syncControlsFromSelected();
           renderQueue();
           renderPreview();
-          if (typeof showToast === 'function') showToast(`${added} ta surat qo‘shildi${autoOn ? ' va avto yaxshilandi' : ''}`, 'success');
+          if (typeof showToast === 'function') showToast(`${added} ta surat qo‘shildi`, 'success');
         }
       }
 
