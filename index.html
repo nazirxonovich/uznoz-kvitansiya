@@ -443,7 +443,7 @@
     }
     .receipt-stamp {
       position: absolute;
-      z-index: 0;
+      z-index: 10;
       pointer-events: none;
       mix-blend-mode: multiply;
       user-select: none;
@@ -1080,7 +1080,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="text-[10.5px] font-extrabold tracking-tight text-slate-900" id="rcpHeaderTitle">TO'LOV KVITANSIYASI</div>
                   <div class="text-[7.5px] text-slate-600 leading-tight">Manzil: Namangan viloyati, Kosonsoy tumani, Tergachi, Soy bo'yi bekati</div>
-                  <div class="text-[7.5px] font-bold text-slate-800"><a href="tel:+998934094440" class="hover:underline">Tel: +998 93 409 44 40</a> · <a href="https://t.me/uznoz" target="_blank" rel="noopener" class="text-sky-700 hover:underline">TG: @uznoz</a> · <a href="https://instagram.com/nazirxonovich" target="_blank" rel="noopener" class="text-pink-700 hover:underline">IG: @nazirxonovich</a></div>
+                  <div class="text-[7.5px] font-bold text-slate-800 flex flex-wrap items-center gap-x-1.5 gap-y-0.5"><a href="tel:+998934094440" class="hover:underline">Tel: +998 93 409 44 40</a><span>·</span><a href="https://t.me/uznoz" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-slate-900 hover:underline"><svg class="w-2.5 h-2.5 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.6 10.2c-.9.3-.9 1.6.1 1.9l4.5 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.7.5 1.6.1 1.8-.7L21.9 4.6zM8.5 12.9l9.7-6.1-7.8 7.5-.3 3.2-1.6-4.6z"/></svg>@uznoz</a><span>·</span><a href="https://instagram.com/nazirxonovich" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-slate-900 hover:underline"><svg class="w-2.5 h-2.5 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@nazirxonovich</a></div>
                 </div>
               </div>
 
@@ -1115,16 +1115,7 @@
                 <div>• Sudlanmaganlik va DXM ma'lumotlari</div>
                 <div>• Hujjatlarni apostil qilish</div>
               </div>
-              <div class="mt-1.5 pt-1 border-t border-dotted border-slate-300 flex items-center justify-end gap-2.5">
-                <div class="flex items-center gap-1">
-                  <canvas id="rcpQrTg" width="38" height="38" class="w-9 h-9 rounded border border-slate-200 bg-white"></canvas>
-                  <div class="text-[5.5px] leading-tight text-slate-700 font-bold">Telegram<br><span class="text-sky-700">@uznoz</span></div>
-                </div>
-                <div class="flex items-center gap-1">
-                  <canvas id="rcpQrIg" width="38" height="38" class="w-9 h-9 rounded border border-slate-200 bg-white"></canvas>
-                  <div class="text-[5.5px] leading-tight text-slate-700 font-bold">Instagram<br><span class="text-pink-700">@nazirxonovich</span></div>
-                </div>
-              </div>
+
             </div>
           </div>
           <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400 text-center">
@@ -3551,36 +3542,6 @@ function renderReceiptFor(t, legList, scale = 3) {
   fitText(ctx, &#x27;Yo‘lovchi tashish shartlari&#x27;, 28, 498, 738, { max: 10, min: 8, weight: 700, color: C.navy });
   drawWrapped(ctx, CONDITIONS_UZ, 28, 512, 738, { max: 8.5, min: 7, lines: 3, lh: 1.3, color: C.mute });
 
-  try {
-    const qrGen = window.parent &amp;&amp; window.parent.UzQrGen;
-    if (qrGen &amp;&amp; qrGen.draw) {
-      const qs = 48, qy = H - qs - 10;
-      const igUrl = ig ? `https://instagram.com/${ig}` : &#x27;https://instagram.com/nazirxonovich&#x27;;
-      const tgUrl = tg ? `https://t.me/${tg}` : &#x27;https://t.me/uznoz&#x27;;
-      const igX = W - 28 - qs, tgX = igX - qs - 14;
-      ctx.save();
-      ctx.fillStyle = &#x27;#ffffff&#x27;;
-      ctx.strokeStyle = &#x27;#cbd5e1&#x27;;
-      ctx.lineWidth = 0.8;
-      ctx.fillRect(tgX, qy, qs, qs); ctx.strokeRect(tgX, qy, qs, qs);
-      qrGen.draw(ctx, tgUrl, tgX + 2.5, qy + 2.5, qs - 5);
-      ctx.fillRect(igX, qy, qs, qs); ctx.strokeRect(igX, qy, qs, qs);
-      qrGen.draw(ctx, igUrl, igX + 2.5, qy + 2.5, qs - 5);
-      ctx.restore();
-      ctx.save();
-      ctx.font = &#x27;700 6.5px Arial, sans-serif&#x27;;
-      ctx.textAlign = &#x27;center&#x27;;
-      ctx.fillStyle = &#x27;#0369a1&#x27;;
-      ctx.fillText(&#x27;TG&#x27;, tgX + qs / 2, qy - 4);
-      ctx.fillStyle = &#x27;#be185d&#x27;;
-      ctx.fillText(&#x27;IG&#x27;, igX + qs / 2, qy - 4);
-      ctx.restore();
-      if (LINKS) {
-        LINKS.push({ x: tgX, y: qy, w: qs, h: qs, url: tgUrl });
-        LINKS.push({ x: igX, y: qy, w: qs, h: qs, url: igUrl });
-      }
-    }
-  } catch (e) {}
   const result = { canvas, ops: OPS, links: LINKS };
   OPS = null;
   LINKS = null;
@@ -4558,24 +4519,28 @@ updatePreview();
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-sm shrink-0">🖨</div>
           <div class="min-w-0">
-            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Zamonaviy chop etish (Skaner &amp; PDF tayyorlash)</h2>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Avto hujjat aniqlash · Perspektiva kesish · Kontrast/yorug‘lik · A4 tepa-past · Ko‘p sahifali PDF</p>
+            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Zamonaviy chop etish &amp; Foto terish (A4 / 102×152 mm)</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Skaner · Perspektiva kesish · Ko‘p sahifali PDF · 3×4, 35×45, 5×6 foto terish</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span class="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/25">A4 / PDF</span>
+          <span id="studioPrintBadge" class="hidden sm:inline-flex text-[10px] font-semibold px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/25">A4 / PDF</span>
+          <span id="photoSheetSummary" class="hidden px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border border-sky-200/70 dark:border-sky-500/30">
+            152 × 102 mm · 8 dona (4×2)
+          </span>
           <svg class="acc-chevron w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </div>
       </button>
 
-      <div class="acc-body acc-grid grid-cols-1 lg:grid-cols-12 gap-4 border-t border-slate-200 dark:border-slate-800 p-4 sm:p-5">
-        <!-- Clean Liquid Glass Mode Switcher -->
-        <div class="lg:col-span-full flex items-center justify-center">
+      <div class="acc-body border-t border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-4">
+        <!-- Unified Liquid Glass Mode Switcher -->
+        <div class="flex items-center justify-center">
           <div class="inline-flex items-center p-1 rounded-2xl bg-slate-200/65 dark:bg-studio-800/75 border border-white/60 dark:border-white/10 shadow-inner backdrop-blur-md">
-            <button type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm cursor-default" aria-current="page">🖨 Chop etish / PDF (A4)</button>
-            <button type="button" onclick="openAccordion('accPhoto', true);" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🖼️ Foto terish (102×152)</button>
+            <button id="btnStudioTabPrint" type="button" onclick="window.uzSwitchPrintPhotoTab('print')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm transition" aria-current="page">🖨 Chop etish / PDF (A4)</button>
+            <button id="btnStudioTabPhoto" type="button" onclick="window.uzSwitchPrintPhotoTab('photo')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🖼️ Foto terish (102×152)</button>
           </div>
         </div>
+        <div id="studioPanePrint" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Left controls -->
         <div class="lg:col-span-5 min-w-0 space-y-3 text-xs">
           <!-- Upload Dropzone -->
@@ -4817,43 +4782,8 @@ updatePreview();
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Accordion 4: ID Photo Sheet Studio (102 × 152 mm photo paper, CLOSED by default) -->
-    <section id="accPhoto" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-studio-900 shadow-sm overflow-hidden">
-      <button type="button" data-acc-toggle="accPhoto" class="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/70 dark:hover:bg-studio-850/50 transition">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-500 flex items-center justify-center text-white shadow-sm shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="7.5" y1="3" x2="7.5" y2="21"></line>
-              <line x1="12" y1="3" x2="12" y2="21"></line>
-              <line x1="16.5" y1="3" x2="16.5" y2="21"></line>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Fotosurat terish studiyasi (102 × 152 mm)</h2>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">1 ta suratdan 3×4 sm (8 dona), 35×45 mm (8 dona), 5×6 sm (4 dona), 9×12 sm (1 dona)</p>
-          </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="photoSheetSummary" class="hidden sm:inline-flex px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 border border-sky-200/70 dark:border-sky-500/30">
-            152 × 102 mm · 8 dona (4×2)
-          </span>
-          <svg class="acc-chevron w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </div>
-      </button>
-
-      <div id="photoSheetSection" class="acc-body acc-grid border-t border-slate-100 dark:border-slate-800 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Clean Liquid Glass Mode Switcher -->
-        <div class="lg:col-span-full flex items-center justify-center">
-          <div class="inline-flex items-center p-1 rounded-2xl bg-slate-200/65 dark:bg-studio-800/75 border border-white/60 dark:border-white/10 shadow-inner backdrop-blur-md">
-            <button type="button" onclick="openAccordion('accPrint', true);" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🖨 Chop etish / PDF (A4)</button>
-            <button type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-sm cursor-default" aria-current="page">🖼️ Foto terish (102×152)</button>
-          </div>
-        </div>
+        <div id="photoSheetSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Controls -->
         <div class="lg:col-span-5 xl:col-span-4 space-y-4">
           <input id="photoFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
@@ -4996,6 +4926,7 @@ updatePreview();
           <div class="text-[11px] text-slate-500 dark:text-slate-400 text-center" id="photoMetaFooter">
             Qog'oz: 152 × 102 mm · Har surat: 30 × 40 mm · 8 dona (4×2) · 300 DPI (1795 × 1205 px)
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -7955,21 +7886,67 @@ updatePreview();
       }
     }
 
+    window._uzPrintPhotoTab = 'print';
+    window.uzSwitchPrintPhotoTab = function(mode) {
+      const m = mode === 'photo' ? 'photo' : 'print';
+      window._uzPrintPhotoTab = m;
+      const panePrint = $('studioPanePrint');
+      const panePhoto = $('photoSheetSection');
+      const btnPrint = $('btnStudioTabPrint');
+      const btnPhoto = $('btnStudioTabPhoto');
+      const badgePrint = $('studioPrintBadge');
+      const badgePhoto = $('photoSheetSummary');
+      if (panePrint) panePrint.classList.toggle('hidden', m !== 'print');
+      if (panePhoto) panePhoto.classList.toggle('hidden', m !== 'photo');
+      if (badgePrint) {
+        badgePrint.classList.toggle('hidden', m !== 'print');
+        badgePrint.classList.toggle('sm:inline-flex', m === 'print');
+      }
+      if (badgePhoto) {
+        badgePhoto.classList.toggle('hidden', m !== 'photo');
+        badgePhoto.classList.toggle('sm:inline-flex', m === 'photo');
+      }
+      const activePrintCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm transition';
+      const activePhotoCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-cyan-500 text-white shadow-sm transition';
+      const idlePrintCls = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition';
+      const idlePhotoCls = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition';
+      if (btnPrint) {
+        btnPrint.className = m === 'print' ? activePrintCls : idlePrintCls;
+        if (m === 'print') btnPrint.setAttribute('aria-current', 'page');
+        else btnPrint.removeAttribute('aria-current');
+      }
+      if (btnPhoto) {
+        btnPhoto.className = m === 'photo' ? activePhotoCls : idlePhotoCls;
+        if (m === 'photo') btnPhoto.setAttribute('aria-current', 'page');
+        else btnPhoto.removeAttribute('aria-current');
+      }
+      if (m === 'photo' && typeof renderPhotoSheet === 'function') {
+        renderPhotoSheet();
+      }
+    };
+
     function openAccordion(accId, shouldScroll = false) {
-      const el = $(accId);
+      let targetId = accId;
+      if (accId === 'accPhoto') {
+        targetId = 'accPrint';
+        window.uzSwitchPrintPhotoTab('photo');
+      } else if (accId === 'accPrint' && shouldScroll) {
+        window.uzSwitchPrintPhotoTab('print');
+      }
+      const el = $(targetId);
       if (!el) return;
-      ['accReceipt','accAvia','accEditor','accPhoto','accPrint','accInvite','accCalc'].forEach(otherId => {
-        if (otherId !== accId) {
+      ['accReceipt','accAvia','accEditor','accPrint','accInvite','accCalc'].forEach(otherId => {
+        if (otherId !== targetId) {
           const other = $(otherId);
           if (other) other.classList.remove('acc-open');
         }
       });
       el.classList.add('acc-open');
-      if (accId === 'accHits' && !hitsState.loadedOnce) {
+      if (targetId === 'accHits' && !hitsState.loadedOnce) {
         hitsState.loadedOnce = true;
         loadTopHits(hitsState.activeCat, false);
       }
-      if (accId === 'accPhoto') {
+      if (accId === 'accPhoto' && typeof renderPhotoSheet === 'function') {
         renderPhotoSheet();
       }
       if (shouldScroll) {
@@ -9449,9 +9426,10 @@ updatePreview();
       const { imgs, audios } = extractClipboardMedia(e.clipboardData);
       if (!imgs.length && !audios.length) return;
       const printAccOpen = $('accPrint')?.classList.contains('acc-open') || Boolean(e.target?.closest?.('#accPrint'));
+      const photoTabActive = !$('photoSheetSection')?.classList.contains('hidden');
       if (imgs.length) {
         e.preventDefault();
-        if (printAccOpen) {
+        if (printAccOpen && !photoTabActive) {
           if (typeof window.uzPrintAddFiles === 'function') {
             window.uzPrintAddFiles(imgs);
           } else if (typeof showToast === 'function') {
@@ -9668,11 +9646,7 @@ Xarid cheki`;
       if (logoEl && logoEl.src) {
         $('rcpMiniLogo').src = logoEl.src;
       }
-      if (typeof UzQrGen !== 'undefined' && UzQrGen && UzQrGen.draw) {
-        const cTg = $('rcpQrTg'), cIg = $('rcpQrIg');
-        if (cTg) { const x = cTg.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cTg.width,cTg.height); UzQrGen.draw(x, 'https://t.me/uznoz', 2, 2, cTg.width - 4); }
-        if (cIg) { const x = cIg.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cIg.width,cIg.height); UzQrGen.draw(x, 'https://instagram.com/nazirxonovich', 2, 2, cIg.width - 4); }
-      }
+      // QR codes removed per user request (monochrome logos used instead)
       const parsed = parseReceiptText($('receiptRawInput').value || '');
       $('rcpHeaderTitle').textContent = parsed.title;
 
@@ -9827,10 +9801,75 @@ Xarid cheki`;
         hy += 25;
       });
 
-      ctx.fillStyle = '#1e293b';
-      ctx.font = '700 22px Inter, Arial, sans-serif';
-      ctx.fillText('Tel: +998 93 409 44 40 · TG: @uznoz · IG: @nazirxonovich', textX, hy + 2, textW);
-      hy += 20;
+      function drawMonoTgIcon(c, x, y, sz, color) {
+        c.save();
+        c.fillStyle = color || '#1e293b';
+        c.beginPath();
+        c.moveTo(x + sz * 0.94, y + sz * 0.14);
+        c.lineTo(x + sz * 0.06, y + sz * 0.48);
+        c.lineTo(x + sz * 0.34, y + sz * 0.58);
+        c.lineTo(x + sz * 0.43, y + sz * 0.87);
+        c.lineTo(x + sz * 0.58, y + sz * 0.72);
+        c.lineTo(x + sz * 0.80, y + sz * 0.88);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = Math.max(1.2, sz * 0.07);
+        c.beginPath();
+        c.moveTo(x + sz * 0.76, y + sz * 0.28);
+        c.lineTo(x + sz * 0.37, y + sz * 0.58);
+        c.lineTo(x + sz * 0.43, y + sz * 0.80);
+        c.stroke();
+        c.restore();
+      }
+      function drawMonoIgIcon(c, x, y, sz, color) {
+        c.save();
+        c.strokeStyle = color || '#1e293b';
+        c.fillStyle = color || '#1e293b';
+        const lw = Math.max(1.5, sz * 0.11);
+        c.lineWidth = lw;
+        const r = sz * 0.26;
+        const padI = lw * 0.6;
+        const wI = sz - padI * 2;
+        c.beginPath();
+        if (c.roundRect) {
+          c.roundRect(x + padI, y + padI, wI, wI, r);
+        } else {
+          c.rect(x + padI, y + padI, wI, wI);
+        }
+        c.stroke();
+        c.beginPath();
+        c.arc(x + sz * 0.5, y + sz * 0.5, sz * 0.21, 0, Math.PI * 2);
+        c.stroke();
+        c.beginPath();
+        c.arc(x + sz * 0.74, y + sz * 0.26, sz * 0.065, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+      {
+        ctx.save();
+        ctx.fillStyle = '#1e293b';
+        ctx.font = '700 21px Inter, Arial, sans-serif';
+        ctx.textBaseline = 'middle';
+        const rowCY = hy + 2;
+        let rx = textX;
+        const telTxt = 'Tel: +998 93 409 44 40';
+        ctx.fillText(telTxt, rx, rowCY);
+        rx += ctx.measureText(telTxt).width + 10;
+        ctx.fillText('·', rx, rowCY);
+        rx += ctx.measureText('·').width + 10;
+        drawMonoTgIcon(ctx, rx, rowCY - 11, 22, '#1e293b');
+        rx += 26;
+        ctx.fillText('@uznoz', rx, rowCY);
+        rx += ctx.measureText('@uznoz').width + 10;
+        ctx.fillText('·', rx, rowCY);
+        rx += ctx.measureText('·').width + 10;
+        drawMonoIgIcon(ctx, rx, rowCY - 10, 20, '#1e293b');
+        rx += 25;
+        ctx.fillText('@nazirxonovich', rx, rowCY);
+        ctx.restore();
+      }
+      hy += 22;
 
       y = Math.max(hy, y + miniSize + 6) + 8;
       ctx.fillStyle = '#1e3a8a';
@@ -9935,7 +9974,10 @@ Xarid cheki`;
         ctx.restore();
       }
 
-      // Purple ink rubber stamp (muhr.webp) placed UNDER text and tables
+      // Draw text & tables FIRST, then stamp ON TOP of the table (multiply blend)
+      baseCtx.drawImage(canvas, 0, 0);
+
+      // Purple ink rubber stamp (muhr.webp) placed ON TOP of table and text
       if (showStamp && stampEl && stampEl.complete && stampEl.naturalWidth > 0) {
         baseCtx.save();
         baseCtx.globalAlpha = op;
@@ -9947,33 +9989,6 @@ Xarid cheki`;
         baseCtx.drawImage(stampEl, -stampDrawSize / 2, -stampDrawSize / 2, stampDrawSize, stampDrawSize);
         baseCtx.restore();
       }
-      // Telegram & Instagram QR codes in bottom corner of Receipt
-      if (typeof UzQrGen !== 'undefined' && UzQrGen && UzQrGen.draw) {
-        const qrS = 112;
-        const qrY = Math.min(H - qrS - 38, Math.max(y + 18, H - qrS - 44));
-        const igX = W - pad - qrS;
-        const tgX = igX - qrS - 140;
-        ctx.save();
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#cbd5e1';
-        ctx.lineWidth = 2;
-        // Telegram QR
-        ctx.fillRect(tgX, qrY, qrS, qrS); ctx.strokeRect(tgX, qrY, qrS, qrS);
-        UzQrGen.draw(ctx, 'https://t.me/uznoz', tgX + 6, qrY + 6, qrS - 12);
-        ctx.fillStyle = '#0369a1'; ctx.font = '800 17px Inter, Arial, sans-serif';
-        ctx.fillText('Telegram', tgX + qrS + 8, qrY + 46);
-        ctx.fillStyle = '#0f172a'; ctx.font = '700 16px Inter, Arial, sans-serif';
-        ctx.fillText('@uznoz', tgX + qrS + 8, qrY + 68);
-        // Instagram QR
-        ctx.fillRect(igX, qrY, qrS, qrS); ctx.strokeRect(igX, qrY, qrS, qrS);
-        UzQrGen.draw(ctx, 'https://instagram.com/nazirxonovich', igX + 6, qrY + 6, qrS - 12);
-        ctx.fillStyle = '#be185d'; ctx.font = '800 16px Inter, Arial, sans-serif';
-        ctx.fillText('Instagram', igX - 114, qrY + 46);
-        ctx.fillStyle = '#0f172a'; ctx.font = '700 13.5px Inter, Arial, sans-serif';
-        ctx.fillText('@nazirxonovich', igX - 118, qrY + 68);
-        ctx.restore();
-      }
-      baseCtx.drawImage(canvas, 0, 0);
 
       return baseCanvas;
     }
@@ -13986,7 +14001,7 @@ Xarid cheki`;
         ['nav button[data-jump-acc="accInvite"]', '💌 Taklifnoma', '💌 Приглашения'],
         ['nav button[data-jump-acc="accCalc"]', '🧮 Kalkulyator', '🧮 Калькулятор'],
         ['#accReceipt h2', 'Kvitansiya / Chek chiqarish (A6)', 'Квитанция / Чек (A6)'],
-        ['#accPrint h2', 'Zamonaviy chop etish (Skaner & PDF tayyorlash)', 'Современная печать (Сканер и PDF)'],
+        ['#accPrint h2', 'Zamonaviy chop etish & Foto terish (A4 / 102×152 mm)', 'Современная печать и Фото (A4 / 102×152 мм)'],
         ['#accInvite h2', 'Taklifnoma & Vizitka tayyorlovchi (102×152 mm)', 'Приглашения, Визитки и Объявления A4'],
         ['#accCalc h2', 'Kalkulyator (Hisob tarixi bilan)', 'Калькулятор (с историей и суммой)'],
         ['#btnPrintSavePdf', '👁 PDF ochish', '👁 Открыть PDF'],
