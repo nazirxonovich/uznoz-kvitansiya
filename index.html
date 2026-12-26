@@ -5379,6 +5379,86 @@ updatePreview();
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
+  <!-- Print Document Perspective Crop Modal -->
+  <div id="printCropModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[94vh] animate-in">
+      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold">Hujjatni avtomatik aniqlash va kesish</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">4 ta burchak nuqtasini sudrab hujjat chegarasiga moslang — avtomatik tekislanadi</p>
+        </div>
+        <button id="btnClosePrintCrop" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-studio-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="p-3 bg-slate-950 flex-1 flex items-center justify-center overflow-hidden min-h-[280px]">
+        <canvas id="printCropCanvas" class="max-w-full max-h-[62vh] rounded cursor-crosshair touch-none"></canvas>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button id="btnPrintCropAuto" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-white transition">✨ Avto aniqlash</button>
+          <button id="btnPrintCropFull" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition">To‘liq rasm</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="printCropWizardStatus" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 tabular-nums">1 / 1</span>
+          <button id="btnPrintCropCancel" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Bekor qilish</button>
+          <button id="btnPrintCropApply" type="button" class="uz-btn-glow px-4 py-1.5 rounded-xl text-xs font-extrabold bg-violet-600 hover:bg-violet-500 text-white shadow-sm transition">✂ Kesib tekislash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Camera Document Scanner Modal -->
+  <div id="printLiveScanModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md">
+    <div class="bg-white dark:bg-studio-900 border border-cyan-500/40 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[95vh] animate-in">
+      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-cyan-600/10 to-violet-600/10">
+        <div>
+          <h3 class="text-sm font-extrabold flex items-center gap-2">📸 Jonli hujjat skaneri <span id="liveScanCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">Yig‘ilgan: 0 bet</span></h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Hujjatni ramka ichiga keltirib suratga oling — barcha sahifalar bitta PDFga yig‘iladi</p>
+        </div>
+        <button id="btnCloseLiveScan" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-studio-800 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="relative bg-black flex-1 flex items-center justify-center min-h-[290px] max-h-[60vh] overflow-hidden">
+        <video id="liveScanVideo" autoplay playsinline muted class="w-full h-full object-contain"></video>
+        <!-- Scanning Viewfinder Frame -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-6">
+          <div class="relative w-full h-full max-w-[86%] max-h-[86%] border-2 border-cyan-400/75 rounded-2xl shadow-[0_0_0_999px_rgba(0,0,0,0.32)]">
+            <div class="absolute -top-1 -left-1 w-7 h-7 border-t-4 border-l-4 border-cyan-300 rounded-tl-xl"></div>
+            <div class="absolute -top-1 -right-1 w-7 h-7 border-t-4 border-r-4 border-cyan-300 rounded-tr-xl"></div>
+            <div class="absolute -bottom-1 -left-1 w-7 h-7 border-b-4 border-l-4 border-cyan-300 rounded-bl-xl"></div>
+            <div class="absolute -bottom-1 -right-1 w-7 h-7 border-b-4 border-r-4 border-cyan-300 rounded-br-xl"></div>
+            <div class="uz-scan-laser"></div>
+          </div>
+        </div>
+        <div id="liveScanStatusMsg" class="hidden absolute bottom-3 left-3 right-3 text-center text-xs font-semibold px-3 py-2 rounded-xl bg-rose-600/90 text-white"></div>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
+        <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="liveScanCropAfter" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-600" />
+          <span>Olgandan keyin kesish oynasi</span>
+        </label>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnLiveScanFlip" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition" title="Kamerani almashtirish">🔄</button>
+          <button id="btnLiveScanSnap" type="button" class="uz-btn-glow px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-violet-600 text-white shadow-lg transition active:scale-95">📸 Suratga olish</button>
+          <button id="btnLiveScanDone" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">✓ Tugatish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Reading Scroll Progress Bar -->
+  <div id="uzScrollProgress"></div>
+
+  <!-- Floating Scroll to Top Button -->
+  <button id="btnScrollTop" type="button" title="Yuqoriga qaytish" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <div id="docPrintHost" style="display:none;"></div>
+  <div id="invitePrintHost" style="display:none;"><img id="invitePrintImg" alt="Taklifnoma" /></div>
+
   <script>
     // =========================================================================
     // 1. PURE-JS ID3v2.3 / ID3v2.4 PARSER & WRITER (UTF-16 & UTF-8 SAFE)
@@ -12513,34 +12593,65 @@ Xarid cheki`;
         const getNorm = (e) => {
           const rect = cropCanvas.getBoundingClientRect();
           const pt = e.touches?.[0] || e;
+          if (!rect.width || !rect.height) return { x: 0, y: 0 };
           return {
             x: Math.max(0, Math.min(1, (pt.clientX - rect.left) / rect.width)),
             y: Math.max(0, Math.min(1, (pt.clientY - rect.top) / rect.height))
           };
         };
-        const onStart = (e) => {
-          const p = getNorm(e);
-          let best = -1, bestD = 0.08;
+        const pickCorner = (e) => {
+          const rect = cropCanvas.getBoundingClientRect();
+          const pt = e.touches?.[0] || e;
+          const hitRadiusPx = 38;
+          let best = -1, bestD = hitRadiusPx;
           cropState.corners.forEach((c, i) => {
-            const d = Math.hypot(c.x - p.x, c.y - p.y);
+            const cx = rect.left + c.x * rect.width;
+            const cy = rect.top + c.y * rect.height;
+            const d = Math.hypot(cx - pt.clientX, cy - pt.clientY);
             if (d < bestD) { bestD = d; best = i; }
           });
+          return best;
+        };
+        const onStart = (e) => {
+          const best = pickCorner(e);
+          if (best === -1) return;
           cropState.dragIdx = best;
-          if (best !== -1) e.preventDefault();
+          e.preventDefault();
+          try { if (e.pointerId != null && cropCanvas.setPointerCapture) cropCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+          drawCropOverlay();
         };
         const onMove = (e) => {
-          if (cropState.dragIdx === -1) return;
+          if (cropState.dragIdx === -1) {
+            const hover = pickCorner(e);
+            cropCanvas.style.cursor = hover !== -1 ? 'grab' : 'crosshair';
+            return;
+          }
           e.preventDefault();
+          cropCanvas.style.cursor = 'grabbing';
           cropState.corners[cropState.dragIdx] = getNorm(e);
           drawCropOverlay();
         };
-        const onEnd = () => { cropState.dragIdx = -1; };
-        cropCanvas.addEventListener('mousedown', onStart);
-        cropCanvas.addEventListener('touchstart', onStart, { passive: false });
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('touchmove', onMove, { passive: false });
-        window.addEventListener('mouseup', onEnd);
-        window.addEventListener('touchend', onEnd);
+        const onEnd = (e) => {
+          if (cropState.dragIdx !== -1) {
+            try { if (e?.pointerId != null && cropCanvas.releasePointerCapture) cropCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+            cropState.dragIdx = -1;
+            cropCanvas.style.cursor = 'crosshair';
+            drawCropOverlay();
+          }
+        };
+        if ('PointerEvent' in window) {
+          cropCanvas.addEventListener('pointerdown', onStart);
+          cropCanvas.addEventListener('pointermove', onMove);
+          cropCanvas.addEventListener('pointerup', onEnd);
+          cropCanvas.addEventListener('pointercancel', onEnd);
+        } else {
+          cropCanvas.addEventListener('mousedown', onStart);
+          cropCanvas.addEventListener('touchstart', onStart, { passive: false });
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('touchmove', onMove, { passive: false });
+          window.addEventListener('mouseup', onEnd);
+          window.addEventListener('touchend', onEnd);
+        }
       }
 
       if ($('btnPrintOpenCrop')) $('btnPrintOpenCrop').addEventListener('click', () => openCropModal(false));
@@ -13213,84 +13324,5 @@ Xarid cheki`;
 
   </script>
 
-  <!-- Print Document Perspective Crop Modal -->
-  <div id="printCropModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm">
-    <div class="bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[94vh] animate-in">
-      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-        <div>
-          <h3 class="text-sm font-bold">Hujjatni avtomatik aniqlash va kesish</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">4 ta burchak nuqtasini sudrab hujjat chegarasiga moslang — avtomatik tekislanadi</p>
-        </div>
-        <button id="btnClosePrintCrop" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-studio-800 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div class="p-3 bg-slate-950 flex-1 flex items-center justify-center overflow-hidden min-h-[280px]">
-        <canvas id="printCropCanvas" class="max-w-full max-h-[62vh] rounded cursor-crosshair touch-none"></canvas>
-      </div>
-      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <button id="btnPrintCropAuto" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-white transition">✨ Avto aniqlash</button>
-          <button id="btnPrintCropFull" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition">To‘liq rasm</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span id="printCropWizardStatus" class="hidden px-2 py-1 rounded-lg text-[11px] font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 tabular-nums">1 / 1</span>
-          <button id="btnPrintCropCancel" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 transition">Bekor qilish</button>
-          <button id="btnPrintCropApply" type="button" class="uz-btn-glow px-4 py-1.5 rounded-xl text-xs font-extrabold bg-violet-600 hover:bg-violet-500 text-white shadow-sm transition">✂ Kesib tekislash</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Live Camera Document Scanner Modal -->
-  <div id="printLiveScanModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/85 backdrop-blur-md">
-    <div class="bg-white dark:bg-studio-900 border border-cyan-500/40 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[95vh] animate-in">
-      <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 bg-gradient-to-r from-cyan-600/10 to-violet-600/10">
-        <div>
-          <h3 class="text-sm font-extrabold flex items-center gap-2">📸 Jonli hujjat skaneri <span id="liveScanCountBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300">Yig‘ilgan: 0 bet</span></h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Hujjatni ramka ichiga keltirib suratga oling — barcha sahifalar bitta PDFga yig‘iladi</p>
-        </div>
-        <button id="btnCloseLiveScan" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-studio-800 transition">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div class="relative bg-black flex-1 flex items-center justify-center min-h-[290px] max-h-[60vh] overflow-hidden">
-        <video id="liveScanVideo" autoplay playsinline muted class="w-full h-full object-contain"></video>
-        <!-- Scanning Viewfinder Frame -->
-        <div class="absolute inset-0 pointer-events-none flex items-center justify-center p-6">
-          <div class="relative w-full h-full max-w-[86%] max-h-[86%] border-2 border-cyan-400/75 rounded-2xl shadow-[0_0_0_999px_rgba(0,0,0,0.32)]">
-            <div class="absolute -top-1 -left-1 w-7 h-7 border-t-4 border-l-4 border-cyan-300 rounded-tl-xl"></div>
-            <div class="absolute -top-1 -right-1 w-7 h-7 border-t-4 border-r-4 border-cyan-300 rounded-tr-xl"></div>
-            <div class="absolute -bottom-1 -left-1 w-7 h-7 border-b-4 border-l-4 border-cyan-300 rounded-bl-xl"></div>
-            <div class="absolute -bottom-1 -right-1 w-7 h-7 border-b-4 border-r-4 border-cyan-300 rounded-br-xl"></div>
-            <div class="uz-scan-laser"></div>
-          </div>
-        </div>
-        <div id="liveScanStatusMsg" class="hidden absolute bottom-3 left-3 right-3 text-center text-xs font-semibold px-3 py-2 rounded-xl bg-rose-600/90 text-white"></div>
-      </div>
-      <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
-        <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
-          <input id="liveScanCropAfter" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-600" />
-          <span>Olgandan keyin kesish oynasi</span>
-        </label>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button id="btnLiveScanFlip" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition" title="Kamerani almashtirish">🔄</button>
-          <button id="btnLiveScanSnap" type="button" class="uz-btn-glow px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-violet-600 text-white shadow-lg transition active:scale-95">📸 Suratga olish</button>
-          <button id="btnLiveScanDone" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">✓ Tugatish</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Top Reading Scroll Progress Bar -->
-  <div id="uzScrollProgress"></div>
-
-  <!-- Floating Scroll to Top Button -->
-  <button id="btnScrollTop" type="button" title="Yuqoriga qaytish" class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">
-    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
-  </button>
-
-  <div id="docPrintHost" style="display:none;"></div>
-  <div id="invitePrintHost" style="display:none;"><img id="invitePrintImg" alt="Taklifnoma" /></div>
 </body>
 </html>
