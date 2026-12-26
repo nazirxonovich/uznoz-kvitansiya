@@ -698,6 +698,149 @@
     .prayer-title-anim {
       animation: prayerTitleFlash 0.55s ease-out;
     }
+    /* Full-window scaling & animated floating preview dock */
+    @keyframes uzDockSlideIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes uzDockBtnPop {
+      0% { opacity: 0; transform: translateY(6px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes uzStageExpand {
+      0% { opacity: 0.72; transform: scale(0.975); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .uz-stage-dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      animation: uzDockSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      z-index: 25;
+      max-width: 100%;
+    }
+    .dark .uz-stage-dock {
+      background: rgba(15, 23, 42, 0.78);
+      border-color: rgba(148, 163, 184, 0.24);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .uz-stage-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      color: #1e293b;
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      animation: uzDockBtnPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dark .uz-stage-btn {
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.82);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+    .uz-stage-btn:hover {
+      transform: translateY(-1.5px) scale(1.03);
+      background: #7c3aed;
+      color: #fff;
+      border-color: #7c3aed;
+      box-shadow: 0 6px 14px -4px rgba(124, 58, 237, 0.45);
+    }
+    .uz-stage-btn:active {
+      transform: translateY(0) scale(0.95);
+    }
+    .uz-stage-btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #c026d3);
+      color: #fff !important;
+      border-color: transparent;
+      box-shadow: 0 4px 12px -3px rgba(124, 58, 237, 0.45);
+    }
+    .uz-stage-btn-primary:hover {
+      background: linear-gradient(135deg, #6d28d9, #a21caf);
+      box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.6);
+    }
+    .uz-stage-btn-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .dark .uz-stage-btn-emerald {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.18);
+    }
+    .uz-stage-btn-emerald:hover {
+      background: #059669;
+      color: #fff;
+      border-color: #059669;
+    }
+    .uz-stage-btn-active {
+      background: #0f172a;
+      color: #fff !important;
+      border-color: #0f172a;
+    }
+    .dark .uz-stage-btn-active {
+      background: #f8fafc;
+      color: #0f172a !important;
+      border-color: #f8fafc;
+    }
+    .uz-stage-dock .uz-stage-btn:nth-child(2) { animation-delay: 0.03s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(3) { animation-delay: 0.06s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(4) { animation-delay: 0.09s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(5) { animation-delay: 0.12s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(6) { animation-delay: 0.15s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(7) { animation-delay: 0.18s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(8) { animation-delay: 0.21s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(9) { animation-delay: 0.24s; }
+    .uz-stage-dock .uz-stage-btn:nth-child(10) { animation-delay: 0.27s; }
+    .uz-stage-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(148, 163, 184, 0.35);
+      margin: 0 2px;
+    }
+    .uz-stage-expanded {
+      position: fixed !important;
+      inset: 10px !important;
+      z-index: 60 !important;
+      margin: 0 !important;
+      max-height: none !important;
+      height: calc(100vh - 20px) !important;
+      width: calc(100vw - 20px) !important;
+      box-shadow: 0 25px 75px -12px rgba(0, 0, 0, 0.55) !important;
+      animation: uzStageExpand 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: hidden;
+    }
+    .uz-stage-expanded canvas {
+      max-height: calc(100vh - 150px) !important;
+      max-width: calc(100vw - 60px) !important;
+    }
+    .uz-stage-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    @media print {
+      .uz-stage-dock, .uz-stage-backdrop { display: none !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-studio-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30">
@@ -716,7 +859,7 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-studio-900/85 glass">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2">
+    <div class="max-w-none w-full mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <img id="mainHeaderLogo" src="" alt="UZNOZ" class="w-9 h-9 rounded-xl object-contain bg-white/95 p-0.5 shadow-lg shrink-0 border border-amber-400/40" />
         <div class="min-w-0">
@@ -825,7 +968,7 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5">
+  <main class="max-w-none w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4 sm:space-y-5">
 
     <!-- Quick Jump Navigation Bar -->
     <nav class="sticky top-12 z-20 -mx-3 sm:-mx-5 px-3 sm:px-5 py-1.5 bg-slate-100/90 dark:bg-studio-950/90 glass border-b border-slate-200/70 dark:border-slate-800/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
@@ -4597,12 +4740,16 @@ updatePreview();
             </div>
           </details>
 
-          <!-- PDF Size Estimate & 1-Click Compression -->
+          <!-- PDF Size Estimate & 1-Click / Custom Compression -->
           <div class="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-studio-950/70 border border-slate-200 dark:border-slate-700/80 text-[10px]">
             <span class="font-bold text-slate-600 dark:text-slate-300">PDF hajmi: <b id="printPdfSizeEst" class="text-violet-700 dark:text-violet-300 tabular-nums">—</b></span>
-            <div class="flex items-center gap-1">
+            <div class="flex flex-wrap items-center gap-1">
               <button id="btnPrintComp1M" type="button" class="px-2 py-0.5 rounded-lg font-bold bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-200 hover:bg-sky-600 hover:text-white transition" title="PDF hajmini 1 MB gacha siqish">≤ 1 MB</button>
               <button id="btnPrintComp500K" type="button" class="px-2 py-0.5 rounded-lg font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 hover:bg-amber-600 hover:text-white transition" title="PDF hajmini 500 KB gacha siqish">≤ 500 KB</button>
+              <div class="inline-flex items-center rounded-lg border border-violet-300 dark:border-violet-500/40 bg-white dark:bg-studio-900 overflow-hidden">
+                <input id="printCompCustomKb" type="number" min="20" max="50000" step="10" placeholder="KB" title="Kerakli PDF hajmini KB da kiriting (masalan: 300)" class="w-12 px-1.5 py-0.5 text-[10px] font-bold tabular-nums bg-transparent outline-none text-slate-800 dark:text-slate-100" />
+                <button id="btnPrintCompCustom" type="button" class="px-2 py-0.5 font-bold bg-violet-600 hover:bg-violet-500 text-white transition" title="Kiritilgan hajmgacha siqib ochish">Siqish</button>
+              </div>
             </div>
           </div>
 
@@ -4616,17 +4763,58 @@ updatePreview();
         </div>
 
         <!-- Right A4 Preview -->
-        <div class="lg:col-span-7 min-w-0 flex flex-col items-center justify-between gap-2.5 rounded-2xl bg-slate-200/80 dark:bg-studio-950/90 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
-          <div class="w-full flex items-center justify-between gap-2 text-[11px]">
-            <span id="printSheetMeta" class="font-semibold text-slate-600 dark:text-slate-300">A4 Vertikal · 2 ta / sahifa</span>
-            <div class="flex items-center gap-1.5">
+        <div id="printPreviewStage" class="lg:col-span-7 min-w-0 relative flex flex-col items-center justify-between gap-2.5 rounded-2xl bg-slate-200/80 dark:bg-studio-950/90 border border-slate-200 dark:border-slate-800 p-3 sm:p-4 transition-shadow duration-200">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="printSheetMeta" class="font-semibold text-slate-600 dark:text-slate-300 truncate">A4 Vertikal · 2 ta / sahifa</span>
+              <div class="inline-flex items-center p-0.5 rounded-xl bg-white/90 dark:bg-studio-850 border border-slate-300 dark:border-slate-700 shadow-sm shrink-0" role="group" aria-label="Qog‘oz yo‘nalishi">
+                <button id="btnPrintOriPortrait" type="button" data-print-ori="portrait" class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-violet-600 text-white transition">↕ Vertikal</button>
+                <button id="btnPrintOriLandscape" type="button" data-print-ori="landscape" class="px-2 py-0.5 rounded-lg text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-studio-800 transition">↔ Albom</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
               <button id="btnPrintPrevPage" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-studio-800 border border-slate-300 dark:border-slate-700 font-bold hover:border-violet-400 transition">◀</button>
               <span id="printPageIndicator" class="font-bold tabular-nums px-1">1 / 1</span>
               <button id="btnPrintNextPage" type="button" class="px-2 py-1 rounded-lg bg-white dark:bg-studio-800 border border-slate-300 dark:border-slate-700 font-bold hover:border-violet-400 transition">▶</button>
             </div>
           </div>
-          <div class="flex-1 w-full flex items-center justify-center min-h-[340px]">
-            <canvas id="printPreviewCanvas" width="1240" height="1754" class="max-w-full max-h-[560px] w-auto h-auto object-contain rounded-lg shadow-2xl border border-slate-300 dark:border-slate-700 bg-white"></canvas>
+          <div class="flex-1 w-full flex flex-col items-center justify-center gap-2.5 min-h-[360px] overflow-auto">
+            <canvas id="printPreviewCanvas" width="1240" height="1754" class="max-w-full max-h-[calc(100vh-285px)] w-auto h-auto object-contain rounded-lg shadow-2xl border border-slate-300 dark:border-slate-700 bg-white transition-shadow duration-200 cursor-grab active:cursor-grabbing touch-none"></canvas>
+          </div>
+          <!-- Animated Floating Quick-Action Dock inside Preview -->
+          <div id="printStageDock" class="uz-stage-dock flex-col !gap-1.5" role="toolbar" aria-label="Tezkor tahrirlash paneli">
+            <div class="flex flex-wrap items-center justify-center gap-1">
+              <button type="button" class="uz-stage-btn uz-stage-btn-primary" data-stage-trigger="btnPrintOpenCrop" title="Kesish / Avto burchak">✂ Kesish</button>
+              <button type="button" class="uz-stage-btn uz-stage-btn-emerald" data-stage-trigger="btnPrintAutoEnhanceOne" title="Avto sifatini oshirish">✨ Avto</button>
+              <span class="uz-stage-sep" aria-hidden="true"></span>
+              <button type="button" id="btnPrintRotLeft" class="uz-stage-btn" title="Chapga 90° aylantirish">↺ 90°</button>
+              <button type="button" id="btnPrintRotRight" class="uz-stage-btn" title="O‘ngga 90° aylantirish">↻ 90°</button>
+              <button type="button" id="btnPrintZoomOut" class="uz-stage-btn !px-2" title="Kichraytirish">−</button>
+              <span id="printZoomBadge" class="text-[10.5px] font-extrabold tabular-nums px-1 text-slate-700 dark:text-slate-200 select-none">100%</span>
+              <button type="button" id="btnPrintZoomIn" class="uz-stage-btn !px-2" title="Kattalashtirish">+</button>
+              <button type="button" id="btnPrintResetTransform" class="uz-stage-btn" title="Joyini, masshtabni va burchakni tiklash">⌖ Markaz</button>
+              <span class="uz-stage-sep" aria-hidden="true"></span>
+              <button type="button" class="uz-stage-btn" data-stage-filter="original" title="Asl ko‘rinish">Asl</button>
+              <button type="button" class="uz-stage-btn" data-stage-filter="magic" title="Avto rang">Rang</button>
+              <button type="button" class="uz-stage-btn" data-stage-filter="bw" title="Oq-qora">Oq-qora</button>
+              <span class="uz-stage-sep" aria-hidden="true"></span>
+              <button type="button" class="uz-stage-btn" data-stage-trigger="btnPrintFlipH" title="Gorizontal aks ettirish">⇄ Aks</button>
+              <button type="button" class="uz-stage-btn" data-stage-trigger="btnPrintFlipV" title="Vertikal aks ettirish">⇅ Aks</button>
+              <button type="button" class="uz-stage-btn" data-stage-invert="printInvert" title="Inversiya (ranglar aksi)">🔄 Invers</button>
+              <button type="button" class="uz-stage-btn" data-stage-trigger="btnPrintPaste" title="Buferdan rasm qo‘yish (Ctrl+V)">📋 Bufer</button>
+              <span class="uz-stage-sep" aria-hidden="true"></span>
+              <button type="button" id="btnPrintStageExpand" class="uz-stage-btn" data-stage-expand="printPreviewStage" title="To‘liq oyna / Kichraytirish">⛶ Katta</button>
+            </div>
+            <div class="w-full flex flex-wrap items-center justify-center gap-2 pt-1 border-t border-slate-300/50 dark:border-slate-700/60 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+              <span class="select-none">✋ Surish: qog‘ozdagi rasmni ushlab siljiting</span>
+              <span class="uz-stage-sep !h-3.5" aria-hidden="true"></span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Burchak:</span>
+                <input id="printFineAngle" type="range" min="-180" max="180" step="1" value="0" class="w-24 sm:w-32 h-1.5 accent-violet-600 cursor-pointer" title="Erkin aylantirish (ikki marta bosib 0° ga qaytaring)" />
+                <span id="valPrintFineAngle" class="w-9 text-right font-extrabold tabular-nums text-violet-700 dark:text-violet-300">0°</span>
+              </label>
+              <span class="hidden sm:inline text-slate-400">· G‘ildirak: Zoom · Shift+g‘ildirak: Burish</span>
+            </div>
           </div>
         </div>
       </div>
@@ -4790,11 +4978,22 @@ updatePreview();
         </div>
 
         <!-- Live Preview Canvas -->
-        <div class="lg:col-span-7 xl:col-span-8 flex flex-col items-center justify-center rounded-2xl bg-slate-200/70 dark:bg-studio-950/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 min-h-[280px]">
-          <div id="photoCanvasWrap" class="w-full max-w-[680px] flex items-center justify-center">
-            <canvas id="photoSheetCanvas" class="rounded-md shadow-2xl bg-white cursor-grab active:cursor-grabbing"></canvas>
+        <div id="photoPreviewStage" class="lg:col-span-7 xl:col-span-8 relative flex flex-col items-center justify-between gap-3 rounded-2xl bg-slate-200/70 dark:bg-studio-950/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 min-h-[320px] transition-shadow duration-200">
+          <div id="photoCanvasWrap" class="flex-1 w-full max-w-full flex items-center justify-center overflow-auto">
+            <canvas id="photoSheetCanvas" class="max-w-full max-h-[calc(100vh-250px)] w-auto h-auto object-contain rounded-md shadow-2xl bg-white cursor-grab active:cursor-grabbing transition-all duration-200"></canvas>
           </div>
-          <div class="mt-3 text-[11px] text-slate-500 dark:text-slate-400 text-center" id="photoMetaFooter">
+          <!-- Animated Floating Quick-Action Dock inside Photo Preview -->
+          <div id="photoStageDock" class="uz-stage-dock" role="toolbar" aria-label="Surat tezkor boshqaruv paneli">
+            <button type="button" class="uz-stage-btn uz-stage-btn-primary" data-stage-trigger="btnOpenPhotoCrop" title="Suratni kesish">✂ Kesish</button>
+            <button type="button" class="uz-stage-btn uz-stage-btn-emerald" data-stage-trigger="btnAutoFaceAlign" title="Yuzni avtomatik joylash">✨ Avto yuz</button>
+            <button type="button" class="uz-stage-btn" data-stage-trigger="btnPhotoResetCrop" title="Kesishni tiklash">↺ Tiklash</button>
+            <span class="uz-stage-sep" aria-hidden="true"></span>
+            <button type="button" class="uz-stage-btn" data-stage-trigger="btnPastePhoto" title="Buferdan surat qo‘yish">📋 Bufer</button>
+            <button type="button" class="uz-stage-btn" data-stage-trigger="btnPrintPhotoSheet" title="Chop etish">🖨 Chop</button>
+            <span class="uz-stage-sep" aria-hidden="true"></span>
+            <button type="button" id="btnPhotoStageExpand" class="uz-stage-btn" data-stage-expand="photoPreviewStage" title="To‘liq oyna / Kichraytirish">⛶ Katta</button>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 text-center" id="photoMetaFooter">
             Qog'oz: 152 × 102 mm · Har surat: 30 × 40 mm · 8 dona (4×2) · 300 DPI (1795 × 1205 px)
           </div>
         </div>
@@ -9249,11 +9448,15 @@ updatePreview();
     document.addEventListener('paste', (e) => {
       const { imgs, audios } = extractClipboardMedia(e.clipboardData);
       if (!imgs.length && !audios.length) return;
-      const printAccOpen = $('accPrint')?.classList.contains('acc-open');
+      const printAccOpen = $('accPrint')?.classList.contains('acc-open') || Boolean(e.target?.closest?.('#accPrint'));
       if (imgs.length) {
         e.preventDefault();
-        if (printAccOpen && typeof window.uzPrintAddFiles === 'function') {
-          window.uzPrintAddFiles(imgs);
+        if (printAccOpen) {
+          if (typeof window.uzPrintAddFiles === 'function') {
+            window.uzPrintAddFiles(imgs);
+          } else if (typeof showToast === 'function') {
+            showToast('Chop etish moduli yuklanmoqda, biroz kuting', 'warning');
+          }
           return;
         }
         handlePhotoUpload(imgs[0]);
@@ -9465,7 +9668,7 @@ Xarid cheki`;
       if (logoEl && logoEl.src) {
         $('rcpMiniLogo').src = logoEl.src;
       }
-      if (typeof UzQrGen !== 'undefined' && UzQrGen.draw) {
+      if (typeof UzQrGen !== 'undefined' && UzQrGen && UzQrGen.draw) {
         const cTg = $('rcpQrTg'), cIg = $('rcpQrIg');
         if (cTg) { const x = cTg.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cTg.width,cTg.height); UzQrGen.draw(x, 'https://t.me/uznoz', 2, 2, cTg.width - 4); }
         if (cIg) { const x = cIg.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cIg.width,cIg.height); UzQrGen.draw(x, 'https://instagram.com/nazirxonovich', 2, 2, cIg.width - 4); }
@@ -9745,7 +9948,7 @@ Xarid cheki`;
         baseCtx.restore();
       }
       // Telegram & Instagram QR codes in bottom corner of Receipt
-      if (typeof UzQrGen !== 'undefined' && UzQrGen.draw) {
+      if (typeof UzQrGen !== 'undefined' && UzQrGen && UzQrGen.draw) {
         const qrS = 112;
         const qrY = Math.min(H - qrS - 38, Math.max(y + 18, H - qrS - 44));
         const igX = W - pad - qrS;
@@ -10219,7 +10422,7 @@ Xarid cheki`;
     // TAKLIFNOMA & VIZITKA TAYYORLOVCHI (102×152 mm, Lotin/Кирилл)
     // =========================================================
     // Compact offline QR code generator (Byte mode, EC-L, Versions 1-10)
-    const UzQrGen = (function() {
+    var UzQrGen = (function() {
       const EXP = new Array(256), LOG = new Array(256);
       let x = 1;
       for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
@@ -10437,6 +10640,9 @@ Xarid cheki`;
       }
       return { create, draw };
     })();
+    window.UzQrGen = UzQrGen;
+    if (typeof renderReceiptPreview === 'function') { try { renderReceiptPreview(); } catch (e) {} }
+
 
     const invState = { mode: 'invite', script: 'lat', count: 1, customLogoImg: null };
     const INV_LOGO_STORAGE_KEY = 'uznoz_invite_logo_v1';
@@ -12365,7 +12571,9 @@ Xarid cheki`;
         return Math.max(1, Math.ceil(state.items.length / s.layout));
       }
 
-      function renderSheetToCanvas(sheetIdx, targetCanvas, pxPerMm = 7.2) {
+      function renderSheetToCanvas(sheetIdx, targetCanvas, pxPerMm = 7.2, opts = {}) {
+        const interactive = Boolean(opts && opts.interactive);
+        const slotRects = interactive ? [] : null;
         const s = getSettings();
         const W = Math.round(s.mmW * pxPerMm);
         const H = Math.round(s.mmH * pxPerMm);
@@ -12437,21 +12645,53 @@ Xarid cheki`;
             ctx.clip();
 
             const iw = imgCv.width, ih = imgCv.height;
-            const scale = s.fit === 'cover'
+            const baseScale = s.fit === 'cover'
               ? Math.max(cellW / iw, cellH / ih)
               : Math.min(cellW / iw, cellH / ih);
-            const dw = iw * scale;
-            const dh = ih * scale;
-            const dx = cx + (cellW - dw) / 2;
-            const dy = cy + (cellH - dh) / 2;
-            ctx.drawImage(imgCv, dx, dy, dw, dh);
+            const userZoom = Math.max(0.2, Math.min(4, Number(item.zoom || 1)));
+            const offX = Number(item.offsetX || 0) * cellW;
+            const offY = Number(item.offsetY || 0) * cellH;
+            const fineRad = (Number(item.fineAngle || 0) * Math.PI) / 180;
+            const dw = iw * baseScale * userZoom;
+            const dh = ih * baseScale * userZoom;
+            const centerX = cx + cellW / 2 + offX;
+            const centerY = cy + cellH / 2 + offY;
+
+            ctx.translate(centerX, centerY);
+            if (fineRad !== 0) ctx.rotate(fineRad);
+            ctx.drawImage(imgCv, -dw / 2, -dh / 2, dw, dh);
             ctx.restore();
+
+            if (slotRects) {
+              slotRects.push({ item, cx, cy, cellW, cellH, index: start + i });
+            }
 
             if (s.borderFrame) {
               ctx.save();
               ctx.strokeStyle = '#64748b';
               ctx.lineWidth = Math.max(1.5, pxPerMm * 0.25);
               ctx.strokeRect(cx, cy, cellW, cellH);
+              ctx.restore();
+            }
+
+            // Live preview selection outline & center snap guides (never printed/exported)
+            if (interactive && item.id === state.selectedId) {
+              ctx.save();
+              ctx.strokeStyle = 'rgba(124, 58, 237, 0.85)';
+              ctx.lineWidth = Math.max(2, pxPerMm * 0.36);
+              ctx.setLineDash([10, 6]);
+              ctx.strokeRect(cx + 1.5, cy + 1.5, cellW - 3, cellH - 3);
+              if (opts.draggingId === item.id) {
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+                ctx.lineWidth = Math.max(1.5, pxPerMm * 0.25);
+                ctx.setLineDash([6, 6]);
+                if (Math.abs(Number(item.offsetX || 0)) < 0.015) {
+                  ctx.beginPath(); ctx.moveTo(cx + cellW / 2, cy); ctx.lineTo(cx + cellW / 2, cy + cellH); ctx.stroke();
+                }
+                if (Math.abs(Number(item.offsetY || 0)) < 0.015) {
+                  ctx.beginPath(); ctx.moveTo(cx, cy + cellH / 2); ctx.lineTo(cx + cellW, cy + cellH / 2); ctx.stroke();
+                }
+              }
               ctx.restore();
             }
           });
@@ -12498,6 +12738,7 @@ Xarid cheki`;
           ctx.fillText(`${sheetIdx + 1} / ${totalSheets}`, W / 2, H - margin * 0.6 - botExtra * 0.35);
           ctx.restore();
         }
+        return slotRects;
       }
 
       function syncControlsFromSelected() {
@@ -12516,6 +12757,11 @@ Xarid cheki`;
         if ($('printThresh')) $('printThresh').value = t;
         if ($('valPrintThresh')) $('valPrintThresh').textContent = String(t);
         if ($('printInvert')) $('printInvert').checked = Boolean(it?.invert);
+        const zPct = Math.round((Number(it?.zoom || 1)) * 100);
+        if ($('printZoomBadge')) $('printZoomBadge').textContent = `${zPct}%`;
+        const fa = Math.round(Number(it?.fineAngle || 0));
+        if ($('printFineAngle')) $('printFineAngle').value = String(fa);
+        if ($('valPrintFineAngle')) $('valPrintFineAngle').textContent = `${fa}°`;
         document.querySelectorAll('[data-print-filter]').forEach(btn => {
           const act = btn.dataset.printFilter === f;
           btn.className = act
@@ -12602,6 +12848,9 @@ Xarid cheki`;
         });
       }
 
+      let lastPreviewSlots = [];
+      let activeDrag = null;
+
       function renderPreview() {
         const cv = $('printPreviewCanvas');
         if (!cv) return;
@@ -12613,8 +12862,167 @@ Xarid cheki`;
         if ($('printSheetMeta')) $('printSheetMeta').textContent = `${s.label} ${s.isLand ? 'Gorizontal' : 'Vertikal'} · ${s.layoutMode === '2h' ? '2 ta yonma-yon' : s.layout + ' ta / sahifa'}`;
         if ($('valPrintMargin')) $('valPrintMargin').textContent = String(s.marginMm);
         if ($('valPrintGap')) $('valPrintGap').textContent = String(s.gapMm);
-        renderSheetToCanvas(state.currentSheet, cv, 5.8);
+        lastPreviewSlots = renderSheetToCanvas(state.currentSheet, cv, 5.8, {
+          interactive: true,
+          draggingId: activeDrag ? activeDrag.item.id : null
+        }) || [];
+        const sel = getSelected();
+        if ($('printZoomBadge')) $('printZoomBadge').textContent = `${Math.round(Number(sel?.zoom || 1) * 100)}%`;
+        if ($('printFineAngle')) $('printFineAngle').value = String(Math.round(Number(sel?.fineAngle || 0)));
+        if ($('valPrintFineAngle')) $('valPrintFineAngle').textContent = `${Math.round(Number(sel?.fineAngle || 0))}°`;
       }
+
+      // Direct move (drag), wheel zoom, Shift+wheel rotate right on the A4 preview canvas
+      (function bindPreviewDirectTransform() {
+        const cv = $('printPreviewCanvas');
+        if (!cv) return;
+
+        function getCanvasCoords(e) {
+          const rect = cv.getBoundingClientRect();
+          if (!rect.width || !rect.height) return { x: 0, y: 0 };
+          return {
+            x: (e.clientX - rect.left) * (cv.width / rect.width),
+            y: (e.clientY - rect.top) * (cv.height / rect.height)
+          };
+        }
+
+        function hitSlot(pt) {
+          for (let i = lastPreviewSlots.length - 1; i >= 0; i--) {
+            const sl = lastPreviewSlots[i];
+            if (pt.x >= sl.cx && pt.x <= sl.cx + sl.cellW && pt.y >= sl.cy && pt.y <= sl.cy + sl.cellH) {
+              return sl;
+            }
+          }
+          return null;
+        }
+
+        cv.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 || !state.items.length) return;
+          const pt = getCanvasCoords(e);
+          const sl = hitSlot(pt);
+          if (!sl) return;
+          if (state.selectedId !== sl.item.id) {
+            state.selectedId = sl.item.id;
+            syncControlsFromSelected();
+            renderQueue();
+          }
+          activeDrag = {
+            item: sl.item,
+            pointerId: e.pointerId,
+            startX: pt.x,
+            startY: pt.y,
+            origOffX: Number(sl.item.offsetX || 0),
+            origOffY: Number(sl.item.offsetY || 0),
+            cellW: sl.cellW,
+            cellH: sl.cellH
+          };
+          try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+          renderPreview();
+        });
+
+        cv.addEventListener('pointermove', (e) => {
+          if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+          const pt = getCanvasCoords(e);
+          let nextX = activeDrag.origOffX + (pt.x - activeDrag.startX) / activeDrag.cellW;
+          let nextY = activeDrag.origOffY + (pt.y - activeDrag.startY) / activeDrag.cellH;
+          if (Math.abs(nextX) < 0.014) nextX = 0;
+          if (Math.abs(nextY) < 0.014) nextY = 0;
+          activeDrag.item.offsetX = Math.max(-1.2, Math.min(1.2, nextX));
+          activeDrag.item.offsetY = Math.max(-1.2, Math.min(1.2, nextY));
+          renderPreview();
+        });
+
+        function endDrag(e) {
+          if (!activeDrag || (e.pointerId != null && e.pointerId !== activeDrag.pointerId)) return;
+          try { cv.releasePointerCapture(activeDrag.pointerId); } catch (_) {}
+          activeDrag = null;
+          renderPreview();
+        }
+        cv.addEventListener('pointerup', endDrag);
+        cv.addEventListener('pointercancel', endDrag);
+
+        cv.addEventListener('wheel', (e) => {
+          if (!state.items.length) return;
+          const pt = getCanvasCoords(e);
+          const sl = hitSlot(pt);
+          const targetItem = sl ? sl.item : getSelected();
+          if (!targetItem) return;
+          e.preventDefault();
+          if (state.selectedId !== targetItem.id) {
+            state.selectedId = targetItem.id;
+            syncControlsFromSelected();
+            renderQueue();
+          }
+          if (e.shiftKey) {
+            const delta = e.deltaY < 0 ? 2 : -2;
+            let ang = Number(targetItem.fineAngle || 0) + delta;
+            if (ang > 180) ang -= 360;
+            if (ang < -180) ang += 360;
+            targetItem.fineAngle = ang;
+          } else {
+            const factor = e.deltaY < 0 ? 1.06 : 0.94;
+            targetItem.zoom = Math.max(0.25, Math.min(3.5, Number(targetItem.zoom || 1) * factor));
+          }
+          renderPreview();
+        }, { passive: false });
+
+        // Floating dock transform controls
+        if ($('btnPrintRotLeft')) $('btnPrintRotLeft').addEventListener('click', () => {
+          const it = getSelected();
+          if (!it) return;
+          it.rotation = (Number(it.rotation || 0) + 270) % 360;
+          syncControlsFromSelected();
+          renderQueue();
+          renderPreview();
+        });
+        if ($('btnPrintRotRight')) $('btnPrintRotRight').addEventListener('click', () => {
+          const it = getSelected();
+          if (!it) return;
+          it.rotation = (Number(it.rotation || 0) + 90) % 360;
+          syncControlsFromSelected();
+          renderQueue();
+          renderPreview();
+        });
+        if ($('btnPrintZoomIn')) $('btnPrintZoomIn').addEventListener('click', () => {
+          const it = getSelected();
+          if (!it) return;
+          it.zoom = Math.min(3.5, Number(it.zoom || 1) + 0.1);
+          renderPreview();
+        });
+        if ($('btnPrintZoomOut')) $('btnPrintZoomOut').addEventListener('click', () => {
+          const it = getSelected();
+          if (!it) return;
+          it.zoom = Math.max(0.25, Number(it.zoom || 1) - 0.1);
+          renderPreview();
+        });
+        if ($('btnPrintResetTransform')) $('btnPrintResetTransform').addEventListener('click', () => {
+          const it = getSelected();
+          if (!it) return;
+          it.offsetX = 0;
+          it.offsetY = 0;
+          it.zoom = 1;
+          it.fineAngle = 0;
+          syncControlsFromSelected();
+          renderPreview();
+        });
+        if ($('printFineAngle')) {
+          $('printFineAngle').addEventListener('input', (e) => {
+            const it = getSelected();
+            if (!it) return;
+            it.fineAngle = Number(e.target.value || 0);
+            if ($('valPrintFineAngle')) $('valPrintFineAngle').textContent = `${Math.round(it.fineAngle)}°`;
+            renderPreview();
+          });
+          $('printFineAngle').addEventListener('dblclick', (e) => {
+            const it = getSelected();
+            if (!it) return;
+            it.fineAngle = 0;
+            e.target.value = '0';
+            if ($('valPrintFineAngle')) $('valPrintFineAngle').textContent = '0°';
+            renderPreview();
+          });
+        }
+      })();
 
       let pdfJsPromise = null;
       function loadPdfJs() {
@@ -13363,6 +13771,56 @@ Xarid cheki`;
       });
       if ($('btnPrintComp1M')) $('btnPrintComp1M').addEventListener('click', () => compressPdfToTarget(1024 * 1024, '1MB'));
       if ($('btnPrintComp500K')) $('btnPrintComp500K').addEventListener('click', () => compressPdfToTarget(500 * 1024, '500KB'));
+      const runCustomCompress = () => {
+        const inp = $('printCompCustomKb');
+        const kb = Number(inp?.value || 0);
+        if (!Number.isFinite(kb) || kb < 20) {
+          if (typeof showToast === 'function') showToast('Iltimos, kamida 20 KB dan katta qiymat kiriting (masalan: 300)', 'warning');
+          inp?.focus();
+          return;
+        }
+        compressPdfToTarget(Math.round(kb * 1024), `${Math.round(kb)}KB`);
+      };
+      if ($('btnPrintCompCustom')) $('btnPrintCompCustom').addEventListener('click', runCustomCompress);
+      if ($('printCompCustomKb')) {
+        $('printCompCustomKb').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); runCustomCompress(); }
+        });
+      }
+
+      const syncPrintOriButtons = () => {
+        const cur = $('printOrientation')?.value || 'portrait';
+        const pBtn = $('btnPrintOriPortrait');
+        const lBtn = $('btnPrintOriLandscape');
+        const activeCls = ['bg-violet-600', 'text-white'];
+        const idleCls = ['text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-studio-800'];
+        if (pBtn) {
+          pBtn.classList.remove(...activeCls, ...idleCls);
+          pBtn.classList.add(...(cur === 'portrait' ? activeCls : idleCls));
+          pBtn.setAttribute('aria-pressed', String(cur === 'portrait'));
+        }
+        if (lBtn) {
+          lBtn.classList.remove(...activeCls, ...idleCls);
+          lBtn.classList.add(...(cur === 'landscape' ? activeCls : idleCls));
+          lBtn.setAttribute('aria-pressed', String(cur === 'landscape'));
+        }
+      };
+      document.querySelectorAll('[data-print-ori]').forEach(b => {
+        b.addEventListener('click', () => {
+          const sel = $('printOrientation');
+          if (!sel) return;
+          sel.value = b.dataset.printOri;
+          syncPrintOriButtons();
+          sel.dispatchEvent(new Event('change'));
+        });
+      });
+      if ($('printOrientation')) {
+        $('printOrientation').addEventListener('change', syncPrintOriButtons);
+      }
+      if ($('printLayout')) {
+        $('printLayout').addEventListener('change', () => setTimeout(syncPrintOriButtons, 0));
+      }
+      syncPrintOriButtons();
       if ($('printPdfQuality')) $('printPdfQuality').addEventListener('change', schedulePdfSizeEstimate);
       if ($('printPageRange')) $('printPageRange').addEventListener('input', schedulePdfSizeEstimate);
       if ($('btnPrintReverse')) $('btnPrintReverse').addEventListener('click', () => {
@@ -13913,5 +14371,98 @@ Xarid cheki`;
     })();
   </script>
 
+  <!-- Floating Stage Quick-Action Dock Controller -->
+  <script>
+    (() => {
+      let backdrop = null;
+      let expandedEl = null;
+      let expandedBtn = null;
+
+      function closeExpanded() {
+        if (!expandedEl) return;
+        expandedEl.classList.remove('uz-stage-expanded');
+        if (expandedBtn) {
+          expandedBtn.textContent = '⛶ Katta';
+          expandedBtn.classList.remove('uz-stage-btn-active');
+        }
+        if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        backdrop = null;
+        expandedEl = null;
+        expandedBtn = null;
+        document.body.style.overflow = '';
+      }
+
+      function toggleExpanded(stageId, btn) {
+        const el = document.getElementById(stageId);
+        if (!el) return;
+        if (expandedEl === el) {
+          closeExpanded();
+          return;
+        }
+        closeExpanded();
+        backdrop = document.createElement('div');
+        backdrop.className = 'uz-stage-backdrop';
+        backdrop.addEventListener('click', closeExpanded);
+        document.body.appendChild(backdrop);
+        el.classList.add('uz-stage-expanded');
+        expandedEl = el;
+        expandedBtn = btn || null;
+        if (expandedBtn) {
+          expandedBtn.textContent = '✕ Yopish';
+          expandedBtn.classList.add('uz-stage-btn-active');
+        }
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.addEventListener('click', (e) => {
+        const trig = e.target.closest('[data-stage-trigger]');
+        if (trig) {
+          const target = document.getElementById(trig.dataset.stageTrigger);
+          if (target) target.click();
+          return;
+        }
+        const flt = e.target.closest('[data-stage-filter]');
+        if (flt) {
+          const name = flt.dataset.stageFilter;
+          const origBtn = document.querySelector(`[data-print-filter="${name}"]`);
+          if (origBtn) origBtn.click();
+          document.querySelectorAll('[data-stage-filter]').forEach((b) => {
+            b.classList.toggle('uz-stage-btn-active', b.dataset.stageFilter === name);
+          });
+          return;
+        }
+        const inv = e.target.closest('[data-stage-invert]');
+        if (inv) {
+          const cb = document.getElementById(inv.dataset.stageInvert);
+          if (cb) {
+            cb.checked = !cb.checked;
+            cb.dispatchEvent(new Event('change', { bubbles: true }));
+            inv.classList.toggle('uz-stage-btn-active', cb.checked);
+          }
+          return;
+        }
+        const exp = e.target.closest('[data-stage-expand]');
+        if (exp) {
+          toggleExpanded(exp.dataset.stageExpand, exp);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && expandedEl) {
+          closeExpanded();
+        }
+      });
+
+      // Keep invert pill synced if changed from left sidebar
+      const printInv = document.getElementById('printInvert');
+      if (printInv) {
+        printInv.addEventListener('change', () => {
+          document.querySelectorAll('[data-stage-invert="printInvert"]').forEach((b) => {
+            b.classList.toggle('uz-stage-btn-active', printInv.checked);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
