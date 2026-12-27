@@ -953,6 +953,7 @@
       background: linear-gradient(135deg, #0ea5e9, #06b6d4);
       box-shadow: 0 4px 14px -3px rgba(14, 165, 233, 0.55);
     }
+    .uz-sliding-pill.is-insurance { background: linear-gradient(135deg, #059669, #0d9488) !important; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35) !important; }
     .uz-tab-track > button { position: relative; z-index: 1; background: transparent !important; box-shadow: none !important; }
 
     /* PDF Export Shimmer & Check Pop */
@@ -1426,12 +1427,12 @@
 
     /* 5) Accordion 3D Paper Unfold */
     @keyframes uzAccFold3D {
-      0%   { opacity: 0; transform: perspective(1300px) rotateX(-16deg) scaleY(0.94); }
-      100% { opacity: 1; transform: perspective(1300px) rotateX(0deg) scaleY(1); }
+      0%   { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
     .acc-open > .acc-body {
       transform-origin: top center;
-      animation: uzAccFold3D 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: uzAccFold3D 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* === 8-Photo Rapid "Firr!" Deal-Out Animation === */
@@ -1723,6 +1724,171 @@
       cursor: grab;
     }
 
+  
+    /* Right-click Liquid Glass Context Menu */
+    #uzCtxMenu {
+      position: fixed; z-index: 99995; min-width: 195px;
+      padding: 6px; border-radius: 14px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.22);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: none;
+    }
+    html.dark #uzCtxMenu {
+      background: rgba(15,23,42,0.92);
+      border-color: rgba(148,163,184,0.22);
+      box-shadow: 0 18px 42px rgba(0,0,0,0.55);
+    }
+    #uzCtxMenu button {
+      width: 100%; display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      color: #1e293b; text-align: left; transition: background .12s ease;
+    }
+    html.dark #uzCtxMenu button { color: #f1f5f9; }
+    #uzCtxMenu button:hover { background: rgba(124,58,237,0.14); }
+
+    /* Insurance Stamp Slam Animation */
+    @keyframes uzInsStampSlam {
+      0%   { opacity: 0; transform: scale(2.4) rotate(-28deg); filter: blur(2px); }
+      55%  { opacity: 0.95; transform: scale(0.92) rotate(-11deg); filter: blur(0); }
+      75%  { opacity: 0.85; transform: scale(1.06) rotate(-13deg); }
+      100% { opacity: 0; transform: scale(1) rotate(-12deg); }
+    }
+    .uz-ins-stamp-slam { animation: uzInsStampSlam 1.15s cubic-bezier(.22,1,.36,1) forwards; }
+
+    /* Driving Car Animation after phone entry */
+    .uz-car-flyby-layer {
+      position: fixed; inset: 0; z-index: 99990; pointer-events: none; overflow: hidden;
+    }
+    @keyframes uzCarDriveAcross {
+      0%   { transform: translateX(-260px) scaleX(1) translateY(0); opacity: 0; }
+      12%  { opacity: 1; }
+      45%  { transform: translateX(42vw) translateY(-3px); }
+      85%  { opacity: 1; }
+      100% { transform: translateX(calc(100vw + 280px)) translateY(0); opacity: 0; }
+    }
+    .uz-car-runner {
+      position: fixed; bottom: 18vh; left: 0;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 62px; filter: drop-shadow(0 12px 18px rgba(15,23,42,0.35));
+      animation: uzCarDriveAcross 1.85s cubic-bezier(.35,.05,.25,1) forwards;
+    }
+    .uz-car-badge {
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #059669, #0d9488);
+      padding: 6px 12px; border-radius: 9999px;
+      box-shadow: 0 8px 20px rgba(5,150,105,0.45);
+      white-space: nowrap;
+    }
+
+  
+    /* === Calm, Smooth Non-Bouncy Accordion Buttons === */
+    button[data-acc-toggle] {
+      position: relative;
+      transition: background-color 0.22s ease, border-color 0.22s ease, opacity 0.18s ease !important;
+      transform: none !important;
+    }
+    button[data-acc-toggle]:hover {
+      background-color: rgba(148, 163, 184, 0.08) !important;
+      transform: none !important;
+    }
+    button[data-acc-toggle]:active {
+      opacity: 0.82 !important;
+      transform: none !important;
+    }
+    button[data-acc-toggle] .uz-ios-icon {
+      transition: filter 0.22s ease !important;
+      transform: none !important;
+    }
+    button[data-acc-toggle]:hover .uz-ios-icon {
+      filter: brightness(1.06);
+      transform: none !important;
+    }
+
+  
+    /* === iOS / iPhone Action Buttons (Icon-first Control Center style) === */
+    .uz-ios-act-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .uz-ios-act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(248, 250, 252, 0.88);
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255,255,255,0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.16s cubic-bezier(0.22, 1.35, 0.36, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+    }
+    html.dark .uz-ios-act-btn {
+      background: rgba(30, 41, 59, 0.72);
+      border-color: rgba(148, 163, 184, 0.18);
+      color: #f1f5f9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .uz-ios-act-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .uz-ios-act-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,23,42,0.12); }
+    .uz-ios-act-btn:active { transform: scale(0.92); transition-duration: 0.07s; }
+    .uz-ios-act-btn.is-violet { color: #7c3aed; }
+    html.dark .uz-ios-act-btn.is-violet { color: #c4b5fd; }
+    .uz-ios-act-btn.is-rose { color: #e11d48; }
+    html.dark .uz-ios-act-btn.is-rose { color: #fda4af; }
+    .uz-ios-act-btn.is-blue { color: #0284c7; }
+    html.dark .uz-ios-act-btn.is-blue { color: #7dd3fc; }
+    .uz-ios-act-btn.is-amber { color: #d97706; }
+    html.dark .uz-ios-act-btn.is-amber { color: #fcd34d; }
+    .uz-ios-act-btn.is-green { color: #059669; }
+    html.dark .uz-ios-act-btn.is-green { color: #6ee7b7; }
+    .uz-ios-act-btn.is-indigo { color: #4f46e5; }
+    html.dark .uz-ios-act-btn.is-indigo { color: #a5b4fc; }
+    .uz-ios-act-btn.is-slate { color: #475569; }
+    html.dark .uz-ios-act-btn.is-slate { color: #cbd5e1; }
+
+    /* === Top-Down Drifting Sports Car Animation (no text!) === */
+    .uz-car-drift-layer {
+      position: fixed; inset: 0; z-index: 99990; pointer-events: none; overflow: hidden;
+    }
+    @keyframes uzTopDownDrift {
+      0%   { transform: translate(-140px, 60px) rotate(-16deg) scale(0.95); opacity: 0; }
+      12%  { opacity: 1; }
+      45%  { transform: translate(calc(var(--drift-w, 600px) * 0.48), -10px) rotate(-24deg) scale(1.05); }
+      72%  { transform: translate(calc(var(--drift-w, 600px) * 0.78), 18px) rotate(-10deg) scale(1.03); }
+      88%  { opacity: 1; }
+      100% { transform: translate(calc(var(--drift-w, 600px) + 120px), -20px) rotate(-18deg) scale(0.95); opacity: 0; }
+    }
+    .uz-topdown-car {
+      position: fixed; left: 0; top: 0;
+      width: 112px; height: 58px;
+      filter: drop-shadow(0 14px 16px rgba(15, 23, 42, 0.42));
+      animation: uzTopDownDrift 1.75s cubic-bezier(0.35, 0.08, 0.25, 1) forwards;
+    }
+    @keyframes uzSmokePuff {
+      0%   { transform: translate(-50%, -50%) scale(0.35); opacity: 0.65; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+    .uz-tire-smoke {
+      position: fixed;
+      width: 28px; height: 28px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(226,232,240,0.88) 0%, rgba(148,163,184,0.38) 55%, transparent 78%);
+      pointer-events: none;
+      animation: uzSmokePuff 0.72s ease-out forwards;
+    }
+
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-studio-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30">
@@ -1906,12 +2072,12 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Kvitansiya / Chek chiqarish (A4 ning 1/4 qismi)</h2>
+            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Kvitansiya / Chek chiqarish (A4 ning 1/2 qismi)</h2>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">TBC Nasiya, Paynet/OFD cheklarini jadval + UZNOZ muhri + xizmatlar reklamasi bilan chop etish</p>
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">A6 · 105×148 mm</span>
+          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">A5 · 148×210 mm</span>
           <svg class="acc-chevron w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </div>
       </button>
@@ -1921,6 +2087,8 @@
         <div class="lg:col-span-5 space-y-3">
           <div class="flex flex-wrap items-center gap-1.5">
             <button id="btnPasteReceiptText" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">📋 Buferdan qo'yish</button>
+            <label for="receiptPdfFileInput" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm cursor-pointer transition">📄 PDF chek</label>
+            <input id="receiptPdfFileInput" type="file" accept=".pdf,application/pdf" class="hidden" />
             <button id="btnSampleTbc" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 transition">TBC namunasi</button>
             <button id="btnSampleUms" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 border border-amber-200/70 dark:border-amber-500/30 transition">UMS / OFD namunasi</button>
             <button id="btnSampleMib" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-purple-50 text-purple-700 hover:bg-purple-100 dark:bg-purple-500/15 dark:text-purple-300 border border-purple-200/70 dark:border-purple-500/30 transition">MIB namunasi</button>
@@ -1956,33 +2124,46 @@
               <input id="receiptShowStamp" type="checkbox" checked class="rounded accent-emerald-600 w-4 h-4" />
               <span><strong>UZNOZ muhri</strong> (logo) bosilgan ko'rinishda</span>
             </label>
-              <button id="btnReceiptStampNow" type="button" title="Muhr urish animatsiyasini ko‘rish" class="ml-auto px-2 py-1 rounded-lg text-[10px] font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition">Muhr urish</button>
+              
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btnOpenReceiptPdf" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md active:scale-[0.98] transition">
-              👁 PDF ochish
+          <div class="uz-ios-act-grid">
+            <button id="btnOpenReceiptPdf" type="button" title="PDF ochish" class="uz-ios-act-btn is-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Ochish</span>
             </button>
-            <button id="btnDownloadReceiptPdf" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md active:scale-[0.98] transition">
-              📥 PDF yuklash
+            <button id="btnDownloadReceiptPdf" type="button" title="PDF yuklash" class="uz-ios-act-btn is-rose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <span>PDF</span>
             </button>
-            <button id="btnDownloadReceiptPng" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-600 text-white shadow-sm active:scale-[0.98] transition">
-              🖼️ PNG yuklash
+            <button id="btnDownloadReceiptPng" type="button" title="PNG yuklash" class="uz-ios-act-btn is-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <span>PNG</span>
             </button>
-            <button id="btnCopyReceiptJpg" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-sm active:scale-[0.98] transition">
-              📋 JPG nusxa
+            <button id="btnCopyReceiptJpg" type="button" title="JPG sifatida nusxa olish" class="uz-ios-act-btn is-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>JPG</span>
             </button>
-            <button id="btnPrintReceipt" type="button" class="hidden" aria-hidden="true" tabindex="-1">
-              Chop etish
+            <button id="btnPrintReceipt" type="button" class="hidden" aria-hidden="true" tabindex="-1">Chop</button>
+            <button id="btnReceiptTg" type="button" title="Telegram orqali yuborish" class="uz-ios-act-btn is-blue">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.6 10.2c-.9.3-.9 1.6.1 1.9l4.5 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.7.5 1.6.1 1.8-.7L21.9 4.6Z"/></svg>
+              <span>TG</span>
             </button>
-            <button id="btnReceiptTg" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-sm active:scale-[0.98] transition">
-              ✈️ Telegram
+            <button id="btnReceiptWa" type="button" title="WhatsApp orqali yuborish" class="uz-ios-act-btn is-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+              <span>WA</span>
             </button>
-            <button id="btnReceiptWa" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-[0.98] transition">
-              💬 WhatsApp
+            <button id="btnReceiptStampNow" type="button" title="Muhr urish" class="uz-ios-act-btn is-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Muhr</span>
             </button>
-            <button id="btnCopyReceiptImg" type="button" class="col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-600/90 hover:bg-slate-500 text-white shadow-sm active:scale-[0.98] transition">
-              🗑 Tozalash
+            <button id="btnReceiptSharePdf" type="button" title="PDF faylni telefon orqali ulashish (Share API)" class="uz-ios-act-btn is-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              <span>Ulash</span>
+            </button>
+            <button id="btnCopyReceiptImg" type="button" title="Tozalash" class="uz-ios-act-btn is-slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+              <span>Tozala</span>
             </button>
           </div>
         </div>
@@ -1996,11 +2177,11 @@
             <!-- Header -->
             <div>
               <div class="flex items-center gap-2 pb-1 mb-1 border-b-2 border-blue-900/80">
-                <img id="rcpMiniLogo" src="" alt="UZNOZ" class="w-8 h-8 object-contain shrink-0" />
+                <img id="rcpMiniLogo" src="" alt="UZNOZ" class="w-11 h-11 object-contain shrink-0 rounded-xl bg-slate-50 p-0.5 ring-1 ring-slate-200" />
                 <div class="min-w-0 flex-1">
                   <div class="text-[10.5px] font-extrabold tracking-tight text-slate-900" id="rcpHeaderTitle">TO'LOV KVITANSIYASI</div>
-                  <div class="text-[7.5px] text-slate-600 leading-tight">Manzil: Namangan viloyati, Kosonsoy tumani, Tergachi, Soy bo'yi bekati</div>
-                  <div class="text-[7.5px] font-bold text-slate-800 flex flex-wrap items-center gap-x-1.5 gap-y-0.5"><a href="tel:+998934094440" class="hover:underline">Tel: +998 93 409 44 40</a><span>·</span><a href="https://t.me/uznoz" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-slate-900 hover:underline"><svg class="w-2.5 h-2.5 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.6 10.2c-.9.3-.9 1.6.1 1.9l4.5 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.7.5 1.6.1 1.8-.7L21.9 4.6zM8.5 12.9l9.7-6.1-7.8 7.5-.3 3.2-1.6-4.6z"/></svg>@uznoz</a><span>·</span><a href="https://instagram.com/nazirxonovich" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-slate-900 hover:underline"><svg class="w-2.5 h-2.5 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@nazirxonovich</a></div>
+                  <div class="text-[8.5px] font-medium text-slate-800 leading-snug mt-0.5">Manzil: Namangan viloyati, Kosonsoy tumani, Tergachi, Soy bo'yi bekati</div>
+                  <div class="text-[7.5px] font-bold text-slate-800 flex flex-wrap items-center gap-x-1.5 gap-y-0.5"><a href="tel:+998930004484" class="hover:underline">Tel: +998 93 409 44 40</a><span>·</span><a href="https://t.me/uznoz" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-slate-900 hover:underline"><svg class="w-2.5 h-2.5 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.6 10.2c-.9.3-.9 1.6.1 1.9l4.5 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.7.5 1.6.1 1.8-.7L21.9 4.6zM8.5 12.9l9.7-6.1-7.8 7.5-.3 3.2-1.6-4.6z"/></svg>uznoz</a><span>·</span><a href="https://instagram.com/nazirxonovich" target="_blank" rel="noopener" class="inline-flex items-center gap-0.5 text-slate-900 hover:underline"><svg class="w-2.5 h-2.5 shrink-0 text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>nazirxonovich</a></div>
                 </div>
               </div>
 
@@ -2039,7 +2220,7 @@
             </div>
           </div>
           <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400 text-center">
-            O'lcham: A6 (105 × 148 mm) — A4 qog'ozning roppa-rosa 1/4 qismi.
+            O'lcham: A5 (148 × 210 mm) — A4 qog'ozning roppa-rosa 1/2 qismi.
           </p>
         </div>
       </div>
@@ -2456,7 +2637,7 @@ setTimeout(() =&gt; {
   const wa = document.getElementById('btnAviaWa');
   if (tg) tg.addEventListener('click', () =&gt; {
     const txt = buildAviaShareText();
-    window.open('https://t.me/share/url?url=' + encodeURIComponent('https://t.me/murox') + '&amp;text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+    window.open('https://t.me/share/url?url=' + encodeURIComponent('https://@murox') + '&amp;text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
   });
   if (wa) wa.addEventListener('click', () =&gt; {
     const txt = buildAviaShareText();
@@ -5623,6 +5804,7 @@ updatePreview();
             <span id="studioTabPill" class="uz-sliding-pill" aria-hidden="true"></span>
             <button id="btnStudioTabPrint" type="button" onclick="window.uzSwitchPrintPhotoTab('print')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white transition" aria-current="page">🖨 Chop etish / PDF (A4)</button>
             <button id="btnStudioTabPhoto" type="button" onclick="window.uzSwitchPrintPhotoTab('photo')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-sky-700 dark:hover:text-sky-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🖼️ Foto terish (102×152)</button>
+            <button id="btnStudioTabIns" type="button" onclick="window.uzSwitchPrintPhotoTab('insurance')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition">🛡 Sug'urta polisi</button>
           </div>
         </div>
         <div id="studioPanePrint" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -5821,13 +6003,22 @@ updatePreview();
             </div>
           </div>
 
-          <!-- Action Buttons: PDF ochish, PNG yuklash, JPG nusxa -->
-          <div class="grid grid-cols-3 gap-1.5">
+          <!-- Action Buttons: iOS Icon-First -->
+          <div class="grid grid-cols-3 gap-2">
             <button id="btnPrintSavePdf" type="button" class="hidden" aria-hidden="true" tabindex="-1">PDF</button>
-            <button id="btnPrintOpenPdf" type="button" class="uz-btn-glow px-2.5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md active:scale-[0.98] transition">👁 PDF ochish</button>
-            <button id="btnPrintDirect" type="button" class="hidden" aria-hidden="true" tabindex="-1">Chop etish</button>
-            <button id="btnPrintSavePng" type="button" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-500 text-white shadow-md active:scale-[0.98] transition">🖼 PNG yuklash</button>
-            <button id="btnPrintCopyJpg" type="button" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-600 hover:bg-amber-500 text-white shadow-md active:scale-[0.98] transition">📋 JPG nusxa</button>
+            <button id="btnPrintOpenPdf" type="button" title="PDF ochish" class="uz-ios-act-btn is-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>PDF</span>
+            </button>
+            <button id="btnPrintDirect" type="button" class="hidden" aria-hidden="true" tabindex="-1">Chop</button>
+            <button id="btnPrintSavePng" type="button" title="PNG yuklash" class="uz-ios-act-btn is-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+              <span>PNG</span>
+            </button>
+            <button id="btnPrintCopyJpg" type="button" title="JPG nusxa" class="uz-ios-act-btn is-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              <span>JPG</span>
+            </button>
           </div>
         </div>
 
@@ -5909,8 +6100,9 @@ updatePreview();
           </div>
 
           <!-- Auto Face Center & Eye Balance -->
-          <button id="btnAutoFaceAlign" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">
-            👁️ Yuzni markazga tekislash (2 ko'z balansi)
+          <button id="btnAutoFaceAlign" type="button" class="hidden" aria-hidden="true" tabindex="-1">Auto</button>
+          <button id="btnQuickPhotoCrop" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm active:scale-[0.98] transition">
+            ✂️ Suratni kesish (Crop)
           </button>
 
           <!-- Size Presets -->
@@ -6031,7 +6223,96 @@ updatePreview();
             Qog'oz: 152 × 102 mm · Har surat: 30 × 40 mm · 8 dona (4×2) · 300 DPI (1795 × 1205 px)
           </div>
         </div>
+        
+
+      </div>
+
+        <!-- Insurance Policy (Sug'urta polisi) Pane -->
+        <div id="studioPaneIns" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left Controls -->
+          <div class="lg:col-span-4 min-w-0 space-y-2.5 text-xs">
+            <div id="insDropZone" class="rounded-2xl border-2 border-dashed border-emerald-400/70 dark:border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/20 p-3.5 text-center transition hover:border-emerald-500">
+              <div class="font-bold text-emerald-800 dark:text-emerald-200 text-xs">🛡 Sug'urta polisi PDF ni yuklang (2 sahifa)</div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Ikkala varaq A4 da yonma-yon joylashadi, tagida UZNOZ ma'lumotlari va 2-varaq oxirida muhr uriladi.</p>
+              <div class="mt-2.5 flex items-center justify-center gap-2">
+                <label for="insPdfInput" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm cursor-pointer transition active:scale-95">📄 PDF tanlash</label>
+                <input id="insPdfInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+                <button id="btnInsReset" type="button" class="px-2.5 py-2 rounded-xl bg-slate-200/80 dark:bg-studio-800 hover:bg-slate-300 dark:hover:bg-studio-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition">Tozalash</button>
+              </div>
+              <div id="insFileStatus" class="mt-2 text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">Fayl tanlanmagan</div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-studio-850/60 p-3 space-y-2">
+              <div class="font-bold text-slate-700 dark:text-slate-200 flex items-center justify-between">
+                <span>Polis ma'lumotlari</span>
+                <button id="btnInsAskPhone" type="button" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline">📱 Raqam kiritish</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Davlat raqami</label>
+                  <input id="insPlateInput" type="text" placeholder="10Z463JB" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 text-xs font-extrabold uppercase tracking-wide outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Mashina rusumi</label>
+                  <input id="insModelInput" type="text" placeholder="LACETTI" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Mijoz telefon raqami (+998 dan keyin 9 ta raqam)</label>
+                <div class="flex items-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500">
+                  <span class="px-2 py-1.5 text-xs font-extrabold bg-slate-100 dark:bg-studio-800 text-slate-600 dark:text-slate-300 border-r border-slate-200 dark:border-slate-700">+998</span>
+                  <input id="insPhoneInput" type="tel" maxlength="12" placeholder="90 123 45 67" class="w-full px-2.5 py-1.5 text-xs font-bold tabular-nums bg-transparent outline-none" />
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Fayl: <b id="insOutFilename" class="text-emerald-700 dark:text-emerald-300">sug'urta.pdf</b></span>
+                <button id="btnInsToggleOnlyP1" type="button" class="shrink-0 px-2 py-1 rounded-lg text-[10px] font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 transition" title="Faqat 1-sahifani A5 o'lchamida chiqarish (qog'oz tejash)">📄 Faqat 1-sahifa (A5)</button>
+              </div>
+              <div class="pt-0.5">
+                <div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">
+                  <span class="truncate">Telegram xabar matni <b id="insMetaBadge" class="text-emerald-700 dark:text-emerald-300 font-bold ml-1"></b></span>
+                  <button id="btnInsCopyTgMsg" type="button" title="Xabar matnini nusxalash" class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/30 hover:bg-sky-500 hover:text-white transition active:scale-95">📋 Nusxa</button>
+                </div>
+                <textarea id="insTgMsgPreview" rows="4" placeholder="PDF yuklanganda narx va muddat bilan avtomatik to'ladi..." class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-900 text-[10.5px] leading-snug outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-1">
+              <button id="btnInsOpenPdf" type="button" title="PDF ochish" class="uz-ios-act-btn is-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Ochish</span>
+              </button>
+              <button id="btnInsDownloadPdf" type="button" title="PDF yuklash" class="uz-ios-act-btn is-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <span>PDF</span>
+              </button>
+              <button id="btnInsCopyJpg" type="button" title="JPG nusxa" class="uz-ios-act-btn is-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span>JPG</span>
+              </button>
+              <button id="btnInsStampReplay" type="button" title="Muhr urish" class="uz-ios-act-btn is-indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Muhr</span>
+              </button>
+              <button id="btnInsSendTg" type="button" title="Telegram orqali egasiga jo'natish" class="uz-ios-act-btn is-blue">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.6 10.2c-.9.3-.9 1.6.1 1.9l4.5 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.7.5 1.6.1 1.8-.7L21.9 4.6Z"/></svg>
+                <span>TG</span>
+              </button>
+              <button id="btnInsSharePdf" type="button" title="PDF faylni telefon orqali ulashish (Share API)" class="uz-ios-act-btn is-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+                <span>Ulash</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right A4 Landscape Side-by-Side Preview -->
+          <div id="insPreviewStage" class="lg:col-span-8 min-w-0 relative flex flex-col items-center justify-center rounded-2xl bg-slate-200/80 dark:bg-studio-950/90 border border-slate-200 dark:border-slate-800 p-3 min-h-[420px] overflow-hidden">
+            <canvas id="insPreviewCanvas" width="2480" height="1754" class="w-full h-auto max-h-[540px] object-contain rounded-lg shadow-2xl bg-white border border-slate-300"></canvas>
+            <div id="insStampAnimEl" class="pointer-events-none hidden absolute z-20" style="width:120px;height:120px;right:12%;bottom:16%;opacity:0;"></div>
+            <div class="mt-2 text-[10px] font-medium text-slate-500 dark:text-slate-400 text-center">A4 albom (297 × 210 mm) — 1 va 2-sahifa yonma-yon · o'ng tugma bilan nusxalash mumkin</div>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -9014,16 +9295,31 @@ updatePreview();
 
     window._uzPrintPhotoTab = 'print';
     window.uzSwitchPrintPhotoTab = function(mode) {
-      const m = mode === 'photo' ? 'photo' : 'print';
+      const m = (mode === 'photo' || mode === 'insurance') ? mode : 'print';
       window._uzPrintPhotoTab = m;
       const panePrint = $('studioPanePrint');
       const panePhoto = $('photoSheetSection');
+      const paneIns = $('studioPaneIns');
       const btnPrint = $('btnStudioTabPrint');
       const btnPhoto = $('btnStudioTabPhoto');
+      const btnIns = $('btnStudioTabIns');
       const badgePrint = $('studioPrintBadge');
       const badgePhoto = $('photoSheetSummary');
       if (panePrint) panePrint.classList.toggle('hidden', m !== 'print');
       if (panePhoto) panePhoto.classList.toggle('hidden', m !== 'photo');
+      if (paneIns) {
+        paneIns.classList.toggle('hidden', m !== 'insurance');
+        if (m === 'insurance' && typeof window.uzRenderInsComposite === 'function') {
+          setTimeout(() => window.uzRenderInsComposite(), 20);
+        }
+      }
+      if (btnIns) {
+        btnIns.className = m === 'insurance'
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-sm transition'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-white/60 dark:hover:bg-studio-900/50 transition';
+        if (m === 'insurance') btnIns.setAttribute('aria-current', 'page');
+        else btnIns.removeAttribute('aria-current');
+      }
       if (badgePrint) {
         badgePrint.classList.toggle('hidden', m !== 'print');
         badgePrint.classList.toggle('sm:inline-flex', m === 'print');
@@ -10762,6 +11058,58 @@ Xarid cheki`;
     }
 
     function parseReceiptText(raw) {
+      // Enhanced Uzum Bank / Kapitalbank / Russian space-separated PDF receipt detection
+      const rawNorm = String(raw || '').replace(/\u00a0/g, ' ');
+      if (/отправителя|транзакции|uzum\s*bank|kapitalbank/i.test(rawNorm)) {
+        const uzRows = [];
+        let uzHero = '';
+        let uzTitle = /kapitalbank/i.test(rawNorm) ? 'Kapitalbank (Uzum Bank)' : 'Uzum Bank';
+        const kvPatterns = [
+          ['Karta / Joʻnatuvchi', /(?:Отправителя|Karta)\s+([\d\*]+(?:[ \t][\d\*]+)*)/i],
+          ['Yuboruvchi', /Имя отправителя\s+(.+?)(?=\s+(?:№|Дата|Комиссия|Сумма|Название|Информация)|$|\r?\n)/i],
+          ['Tranzaksiya №', /№\s*транзакции\s+([A-Za-z0-9\-]{6,64})/i],
+          ['Sana va vaqt', /Дата транзакции\s+([\d\.\-\/]+\s+[\d:]+)/i],
+          ['Komissiya', /Комиссия отправителя\s+([\d\s,\.]+\s*(?:UZS|so['’‘]?m)?)/i],
+          ['Summa', /Сумма отправителя\s+([\d\s,\.]+\s*(?:UZS|so['’‘]?m)?)/i],
+          ['Bank / Xizmat', /Название\s+(.+?)(?=\s+Информация|$|\r?\n)/i],
+          ['Maʼlumot', /Информация\s+(.+?)(?=$|\r?\n)/i],
+        ];
+        for (const [label, rx] of kvPatterns) {
+          const m = rawNorm.match(rx);
+          if (m && m[1]) {
+            const val = m[1].trim();
+            uzRows.push([label, val]);
+            if (label === 'Summa') {
+              const numStr = val.replace(/[^\d,\.]/g, '').replace(/,/g, '');
+              const num = Math.round(parseFloat(numStr) || 0);
+              uzHero = num > 0 ? `${num.toLocaleString('ru-RU').replace(/,/g, ' ')} so'm` : val;
+            }
+          }
+        }
+        if (uzRows.length >= 3) {
+          let uzAmtNum = 0;
+          let uzFeeNum = 0;
+          for (const [lb, vl] of uzRows) {
+            if (lb === 'Summa') {
+              uzAmtNum = Math.round(parseFloat(vl.replace(/[^\d,\.]/g, '').replace(/,/g, '')) || 0);
+            } else if (lb === 'Komissiya') {
+              uzFeeNum = Math.round(parseFloat(vl.replace(/[^\d,\.]/g, '').replace(/,/g, '')) || 0);
+            }
+          }
+          const uzTotalNum = uzAmtNum > 0 ? uzAmtNum + uzFeeNum : 0;
+          if (uzAmtNum > 0 && !uzHero) uzHero = formatSom(uzAmtNum);
+          return {
+            title: uzTitle,
+            heroAmount: uzHero,
+            heroStatus: 'Muvaffaqiyatli',
+            amountNum: uzAmtNum,
+            feeNum: uzFeeNum,
+            totalNum: uzTotalNum,
+            rows: uzRows
+          };
+        }
+      }
+
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const rows = [];
       let title = "TO'LOV KVITANSIYASI";
@@ -10983,7 +11331,7 @@ Xarid cheki`;
       const stampDrawSize = Math.round(stampSizeUi * 3.12);
 
       // Header (logo.webp on LEFT side)
-      const miniSize = 96;
+      const miniSize = 124;
       const textX = pad + miniSize + 18;
       const textW = innerW - miniSize - 18;
       if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
@@ -10991,11 +11339,11 @@ Xarid cheki`;
       }
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = '800 32px Inter, Arial, sans-serif';
+      ctx.font = '800 35px Inter, Arial, sans-serif';
       ctx.fillText(parsed.title, textX, y + 30, textW);
 
-      ctx.fillStyle = '#475569';
-      ctx.font = '500 21px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '600 23px Inter, Arial, sans-serif';
       const addrLines = wrapCanvasText(ctx, "Manzil: Namangan viloyati, Kosonsoy tumani, Tergachi, Soy bo'yi bekati", textW);
       let hy = y + 58;
       addrLines.forEach(ln => {
@@ -11062,13 +11410,13 @@ Xarid cheki`;
         rx += ctx.measureText('·').width + 10;
         drawMonoTgIcon(ctx, rx, rowCY - 11, 22, '#1e293b');
         rx += 26;
-        ctx.fillText('@uznoz', rx, rowCY);
-        rx += ctx.measureText('@uznoz').width + 10;
+        ctx.fillText('uznoz', rx, rowCY);
+        rx += ctx.measureText('uznoz').width + 10;
         ctx.fillText('·', rx, rowCY);
         rx += ctx.measureText('·').width + 10;
         drawMonoIgIcon(ctx, rx, rowCY - 10, 20, '#1e293b');
         rx += 25;
-        ctx.fillText('@nazirxonovich', rx, rowCY);
+        ctx.fillText('nazirxonovich', rx, rowCY);
         ctx.restore();
       }
       hy += 22;
@@ -11453,7 +11801,7 @@ Xarid cheki`;
       }
       const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
       return buildSingleImagePdfBlob(jpegBytes, canvas.width, canvas.height, [
-        { x: 112 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 300 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'tel:+998934094440' },
+        { x: 112 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 300 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'tel:+998930004484' },
         { x: 420 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 300 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'https://t.me/uznoz' },
         { x: 725 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 430 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'https://instagram.com/nazirxonovich' }
       ]);
@@ -11516,7 +11864,7 @@ Xarid cheki`;
       $('btnReceiptTg').addEventListener('click', async () => {
         await copyReceiptCanvasToClipboard();
         const txt = buildReceiptShareText();
-        window.open('https://t.me/share/url?url=' + encodeURIComponent('https://t.me/murox') + '&text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+        window.open('https://t.me/share/url?url=' + encodeURIComponent('https://@murox') + '&text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
       });
     }
     if ($('btnReceiptWa')) {
@@ -15304,7 +15652,7 @@ Xarid cheki`;
         ['nav button[data-jump-acc="accPrint"]', '🖨 Chop etish', '🖨 Печать'],
         ['nav button[data-jump-acc="accInvite"]', '💌 Taklifnoma', '💌 Приглашения'],
         ['nav button[data-jump-acc="accCalc"]', '🧮 Kalkulyator', '🧮 Калькулятор'],
-        ['#accReceipt h2', 'Kvitansiya / Chek chiqarish (A6)', 'Квитанция / Чек (A6)'],
+        ['#accReceipt h2', 'Kvitansiya / Chek chiqarish (A5)', 'Квитанция / Чек (A6)'],
         ['#accPrint h2', 'Zamonaviy chop etish & Foto terish (A4 / 102×152 mm)', 'Современная печать и Фото (A4 / 102×152 мм)'],
         ['#accInvite h2', 'Taklifnoma & Vizitka tayyorlovchi (102×152 mm)', 'Приглашения, Визитки и Объявления A4'],
         ['#accCalc h2', 'Kalkulyator (Hisob tarixi bilan)', 'Калькулятор (с историей и суммой)'],
@@ -15815,6 +16163,57 @@ Xarid cheki`;
   </script>
 
   <!-- UZNOZ Studio Animation Suite Controller -->
+    <!-- Right-Click Copy Context Menu -->
+  <div id="uzCtxMenu" role="menu" aria-label="Ko'rish oynasi menyusi">
+    <button type="button" id="uzCtxCopyJpg">📋 JPG sifatida nusxalash</button>
+    <button type="button" id="uzCtxDownloadPng">🖼️ PNG yuklash</button>
+    <button type="button" id="uzCtxOpenPdf">👁 PDF ochish</button>
+  </div>
+
+  <!-- Small Phone Modal for Insurance Policy -->
+  <div id="insPhoneModal" class="hidden fixed inset-0 z-[99985] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xs rounded-3xl bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">📱</div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Mijoz telefon raqami</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">998 dan keyingi 9 ta raqamni kiriting</p>
+        </div>
+      </div>
+      <div class="flex items-center rounded-xl border-2 border-emerald-400/70 bg-slate-50 dark:bg-studio-850 overflow-hidden">
+        <span class="px-3 py-2.5 text-sm font-extrabold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-r border-emerald-200 dark:border-emerald-800">+998</span>
+        <input id="insModalPhoneInput" type="tel" maxlength="12" placeholder="90 123 45 67" class="w-full px-3 py-2.5 text-sm font-extrabold tabular-nums bg-transparent outline-none text-slate-900 dark:text-white" />
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnInsModalCancel" type="button" class="py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition">Bekor qilish</button>
+        <button id="btnInsModalSave" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition">Saqlash ✓</button>
+      </div>
+    </div>
+  </div>
+
+
+  
+  <!-- Universal Telegram Client Phone Modal -->
+  <div id="uzTgPhoneModal" class="hidden fixed inset-0 z-[99992] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xs rounded-3xl bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg">✈️</div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">Telegramga yuborish</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Mijoz telefon raqamini kiriting (+998...)</p>
+        </div>
+      </div>
+      <div class="flex items-center rounded-xl border-2 border-sky-400/70 bg-slate-50 dark:bg-studio-850 overflow-hidden">
+        <span class="px-3 py-2.5 text-sm font-extrabold bg-sky-500/10 text-sky-700 dark:text-sky-300 border-r border-sky-200 dark:border-sky-800">+998</span>
+        <input id="uzTgModalPhoneInput" type="tel" maxlength="12" placeholder="90 123 45 67" class="w-full px-3 py-2.5 text-sm font-extrabold tabular-nums bg-transparent outline-none text-slate-900 dark:text-white" />
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btnUzTgCancel" type="button" class="py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 transition">Bekor qilish</button>
+        <button id="btnUzTgSend" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-sky-500 hover:bg-sky-600 text-white shadow-md transition">Yuborish ✈️</button>
+      </div>
+    </div>
+  </div>
+
   <script id="uzAnimSuiteJs">
     (() => {
       function replayClass(el, cls) {
@@ -15843,8 +16242,9 @@ Xarid cheki`;
         const pill = document.getElementById('studioTabPill');
         const btnPrint = document.getElementById('btnStudioTabPrint');
         const btnPhoto = document.getElementById('btnStudioTabPhoto');
+        const btnIns = document.getElementById('btnStudioTabIns');
         if (!track || !pill || !btnPrint || !btnPhoto) return;
-        const activeBtn = mode === 'photo' ? btnPhoto : btnPrint;
+        const activeBtn = mode === 'photo' ? btnPhoto : (mode === 'insurance' && btnIns ? btnIns : btnPrint);
         if (!activeBtn.offsetWidth) return;
         const tr = track.getBoundingClientRect();
         const br = activeBtn.getBoundingClientRect();
@@ -15852,9 +16252,11 @@ Xarid cheki`;
         pill.style.width = br.width + 'px';
         pill.style.transform = `translateX(${Math.max(0, x)}px)`;
         pill.classList.toggle('is-photo', mode === 'photo');
+        pill.classList.toggle('is-insurance', mode === 'insurance');
         // Ensure active button text stays white
-        btnPrint.classList.toggle('text-white', mode !== 'photo');
+        btnPrint.classList.toggle('text-white', mode !== 'photo' && mode !== 'insurance');
         btnPhoto.classList.toggle('text-white', mode === 'photo');
+        if (btnIns) btnIns.classList.toggle('text-white', mode === 'insurance');
       }
 
       if (typeof window.uzSwitchPrintPhotoTab === 'function') {
@@ -17183,7 +17585,1388 @@ Xarid cheki`;
         });
       }
 
+    
+      
+      // === Guaranteed Lazy PDF.js Loader (fixes outer window pdfjsLib missing) ===
+      window.uzEnsurePdfJs = window.uzEnsurePdfJs || (function() {
+        let p = null;
+        return function() {
+          if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+            return Promise.resolve(window.pdfjsLib);
+          }
+          if (typeof loadPdfJs === 'function') {
+            return loadPdfJs();
+          }
+          if (p) return p;
+          p = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+            s.onload = () => {
+              if (window.pdfjsLib) {
+                try {
+                  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                } catch (e) {}
+                resolve(window.pdfjsLib);
+              } else {
+                p = null;
+                reject(new Error('pdfjsLib topilmadi'));
+              }
+            };
+            s.onerror = () => {
+              p = null;
+              reject(new Error('PDF kutubxonasi yuklanmadi (internetni tekshiring)'));
+            };
+            document.head.appendChild(s);
+          });
+          return p;
+        };
+      })();
+
+      // === 1. Receipt PDF Upload (Uzum Bank / Kapitalbank / any text PDF) ===
+      const rcpPdfInput = document.getElementById('receiptPdfFileInput');
+      if (rcpPdfInput) {
+        rcpPdfInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const pdfLib = await window.uzEnsurePdfJs();
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfLib.getDocument({ data: buf }).promise;
+            let fullText = '';
+            for (let p = 1; p <= Math.min(pdf.numPages, 3); p++) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              fullText += tc.items.map(it => it.str).join(' ') + '\n';
+            }
+            const ta = document.getElementById('receiptRawInput');
+            if (ta) {
+              ta.value = fullText.trim();
+              ta.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            if (typeof renderReceiptPreview === 'function') renderReceiptPreview();
+            if (typeof window.uzPlayRealStamp === 'function') setTimeout(() => window.uzPlayRealStamp(), 180);
+            if (typeof showToast === 'function') showToast('PDF chek yuklandi va oʻqildi!', 'success');
+          } catch (err) {
+            if (typeof showToast === 'function') showToast('PDF chekni oʻqib boʻlmadi: ' + (err.message || err), 'error');
+          }
+          rcpPdfInput.value = '';
+        });
+      }
+
+      // === 2. Right-Click Copy Context Menu for Preview Stages ===
+      const ctxMenu = document.getElementById('uzCtxMenu');
+      let activeCtxTarget = null;
+      const hideCtx = () => { if (ctxMenu) ctxMenu.style.display = 'none'; };
+      const bindCtx = (elId, targetName) => {
+        const el = document.getElementById(elId);
+        if (!el || !ctxMenu) return;
+        el.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+          activeCtxTarget = targetName;
+          ctxMenu.style.display = 'block';
+          const mw = ctxMenu.offsetWidth || 200;
+          const mh = ctxMenu.offsetHeight || 120;
+          ctxMenu.style.left = `${Math.min(e.clientX, window.innerWidth - mw - 10)}px`;
+          ctxMenu.style.top = `${Math.min(e.clientY, window.innerHeight - mh - 10)}px`;
+        });
+      };
+      bindCtx('receiptPreviewStage', 'receipt');
+      bindCtx('printPreviewStage', 'print');
+      bindCtx('insPreviewStage', 'insurance');
+      document.addEventListener('click', hideCtx);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideCtx(); });
+      window.addEventListener('scroll', hideCtx, true);
+
+      const triggerById = (id) => { const b = document.getElementById(id); if (b) b.click(); };
+      document.getElementById('uzCtxCopyJpg')?.addEventListener('click', () => {
+        hideCtx();
+        if (activeCtxTarget === 'receipt') triggerById('btnCopyReceiptJpg');
+        else if (activeCtxTarget === 'print') triggerById('btnPrintCopyJpg');
+        else if (activeCtxTarget === 'insurance') triggerById('btnInsCopyJpg');
+      });
+      document.getElementById('uzCtxDownloadPng')?.addEventListener('click', () => {
+        hideCtx();
+        if (activeCtxTarget === 'receipt') triggerById('btnDownloadReceiptPng');
+        else if (activeCtxTarget === 'print') triggerById('btnPrintSavePng');
+        else if (activeCtxTarget === 'insurance') triggerById('btnInsDownloadPdf');
+      });
+      document.getElementById('uzCtxOpenPdf')?.addEventListener('click', () => {
+        hideCtx();
+        if (activeCtxTarget === 'receipt') triggerById('btnOpenReceiptPdf');
+        else if (activeCtxTarget === 'print') triggerById('btnPrintOpenPdf');
+        else if (activeCtxTarget === 'insurance') triggerById('btnInsOpenPdf');
+      });
+
+      // === 3. Driving Car Sound + Animation (after Insurance phone entered) ===
+      window.uzPlayCarSfx = function() {
+        const muted = document.getElementById('btnSoundToggle')?.getAttribute('aria-pressed') === 'false'
+                   || document.body.dataset.muted === '1';
+        if (muted) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const now = ctx.currentTime;
+          const dur = 1.55;
+
+          // Engine purr + Doppler pass-by pitch
+          const osc = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const engGain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc2.type = 'triangle';
+          osc.frequency.setValueAtTime(68, now);
+          osc.frequency.exponentialRampToValueAtTime(118, now + 0.55);
+          osc.frequency.exponentialRampToValueAtTime(52, now + dur);
+          osc2.frequency.setValueAtTime(136, now);
+          osc2.frequency.exponentialRampToValueAtTime(236, now + 0.55);
+          osc2.frequency.exponentialRampToValueAtTime(104, now + dur);
+
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(260, now);
+          lp.frequency.exponentialRampToValueAtTime(720, now + 0.58);
+          lp.frequency.exponentialRampToValueAtTime(200, now + dur);
+
+          engGain.gain.setValueAtTime(0.0001, now);
+          engGain.gain.exponentialRampToValueAtTime(0.085, now + 0.25);
+          engGain.gain.exponentialRampToValueAtTime(0.11, now + 0.58);
+          engGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(lp); osc2.connect(lp);
+          lp.connect(engGain); engGain.connect(ctx.destination);
+          osc.start(now); osc2.start(now);
+          osc.stop(now + dur + 0.05); osc2.stop(now + dur + 0.05);
+
+          // Tire / air Doppler whoosh
+          const bufLen = Math.floor(ctx.sampleRate * dur);
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.setValueAtTime(1.1, now);
+          bp.frequency.setValueAtTime(340, now);
+          bp.frequency.exponentialRampToValueAtTime(1400, now + 0.58);
+          bp.frequency.exponentialRampToValueAtTime(280, now + dur);
+          const ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, now);
+          ng.gain.exponentialRampToValueAtTime(0.075, now + 0.52);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          noise.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+          noise.start(now); noise.stop(now + dur + 0.05);
+
+          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1900);
+        } catch (e) {}
+      };
+      window.uzPlayCarDrive = function() {
+        if (document.body.classList.contains('uz-no-anim')) return;
+        window.uzPlayCarSfx();
+
+        const stage = document.getElementById('insPreviewStage');
+        const sr = stage && stage.offsetWidth
+          ? stage.getBoundingClientRect()
+          : { left: 40, top: window.innerHeight * 0.25, width: window.innerWidth - 80, height: 320 };
+
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(sr.width * dpr);
+        cv.height = Math.round(sr.height * dpr);
+        cv.style.cssText = `
+          position: fixed; z-index: 99990; pointer-events: none;
+          left: ${sr.left}px; top: ${sr.top}px;
+          width: ${sr.width}px; height: ${sr.height}px;
+          border-radius: 14px;
+        `;
+        document.body.appendChild(cv);
+        const ctx = cv.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const W = sr.width, H = sr.height;
+        const p0 = { x: -75, y: H * 0.72 };
+        const p1 = { x: W * 0.26, y: H * 0.80 };
+        const p2 = { x: W * 0.58, y: H * 0.20 };
+        const p3 = { x: W + 90, y: H * 0.34 };
+
+        const bez = (t) => {
+          const u = 1 - t;
+          return {
+            x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+            y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y
+          };
+        };
+        const bezTan = (t) => {
+          const u = 1 - t;
+          return {
+            x: 3*u*u*(p1.x-p0.x) + 6*u*t*(p2.x-p1.x) + 3*t*t*(p3.x-p2.x),
+            y: 3*u*u*(p1.y-p0.y) + 6*u*t*(p2.y-p1.y) + 3*t*t*(p3.y-p2.y)
+          };
+        };
+
+        const skidL = [];
+        const skidR = [];
+        const smokes = [];
+        const dur = 1650;
+        const fadeOutDur = 750;
+        const tStart = performance.now();
+
+        const drawCar = (x, y, ang) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(ang);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+          ctx.beginPath();
+          ctx.roundRect(-42, -16, 84, 38, 12);
+          ctx.fill();
+          const hg = ctx.createLinearGradient(34, 0, 120, 0);
+          hg.addColorStop(0, 'rgba(254, 240, 138, 0.48)');
+          hg.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath(); ctx.moveTo(36, -11); ctx.lineTo(118, -28); ctx.lineTo(118, 28); ctx.lineTo(36, 11); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#020617';
+          [[-24,-20],[16,-20],[-24,14],[16,14]].forEach(([wx, wy]) => {
+            ctx.beginPath(); ctx.roundRect(wx, wy, 15, 6, 2.5); ctx.fill();
+          });
+          const bg = ctx.createLinearGradient(-40, 0, 42, 0);
+          bg.addColorStop(0, '#0f172a'); bg.addColorStop(0.55, '#334155'); bg.addColorStop(1, '#1e293b');
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.roundRect(-40, -17, 82, 34, 11); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#020617';
+          ctx.beginPath(); ctx.roundRect(-16, -12, 30, 24, 6); ctx.fill();
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath(); ctx.roundRect(-10, -10, 16, 20, 4); ctx.fill();
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath(); ctx.ellipse(40, -10, 2.5, 4, 0, 0, Math.PI*2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(40, 10, 2.5, 4, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ef4444';
+          ctx.beginPath(); ctx.roundRect(-40, -12, 3, 7, 1.5); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(-40, 5, 3, 7, 1.5); ctx.fill();
+          ctx.restore();
+        };
+
+        const tick = (now) => {
+          const elapsed = now - tStart;
+          if (elapsed > dur + fadeOutDur) { cv.remove(); return; }
+          ctx.clearRect(0, 0, W, H);
+          const alphaAll = elapsed > dur ? Math.max(0, 1 - (elapsed - dur) / fadeOutDur) : 1;
+
+          let pos = null, carAng = 0;
+          if (elapsed <= dur) {
+            const pLin = elapsed / dur;
+            const t = pLin < 0.5 ? 2*pLin*pLin : 1 - Math.pow(-2*pLin+2, 2)/2;
+            pos = bez(t);
+            const tan = bezTan(t);
+            const baseAng = Math.atan2(tan.y, tan.x);
+            carAng = baseAng + Math.sin(t * Math.PI) * 0.26;
+            const rx = -24, ry = 15;
+            const cos = Math.cos(carAng), sin = Math.sin(carAng);
+            const wl = { x: pos.x + rx*cos - (-ry)*sin, y: pos.y + rx*sin + (-ry)*cos };
+            const wr = { x: pos.x + rx*cos - (ry)*sin,  y: pos.y + rx*sin + (ry)*cos };
+            skidL.push(wl); skidR.push(wr);
+            for (const w of [wl, wr]) {
+              smokes.push({ x: w.x + (Math.random()-0.5)*5, y: w.y + (Math.random()-0.5)*5, r: 6 + Math.random()*5, vx: (Math.random()-0.5)*0.5, vy: -0.3 + (Math.random()-0.5)*0.5, life: 1 });
+            }
+          }
+
+          // Persistent curving tire skid marks (balon izi)
+          ctx.save();
+          ctx.globalAlpha = 0.34 * alphaAll;
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 4.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          for (const trail of [skidL, skidR]) {
+            if (trail.length > 1) {
+              ctx.beginPath();
+              ctx.moveTo(trail[0].x, trail[0].y);
+              for (let i = 1; i < trail.length; i++) ctx.lineTo(trail[i].x, trail[i].y);
+              ctx.stroke();
+            }
+          }
+          ctx.restore();
+
+          for (let i = smokes.length - 1; i >= 0; i--) {
+            const s = smokes[i];
+            s.x += s.vx; s.y += s.vy; s.r += 0.85; s.life -= 0.026;
+            if (s.life <= 0) { smokes.splice(i, 1); continue; }
+            ctx.save();
+            ctx.globalAlpha = s.life * 0.44 * alphaAll;
+            ctx.fillStyle = '#e2e8f0';
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          if (pos) drawCar(pos.x, pos.y, carAng);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+
+      // === 4. Sug'urta polisi (Insurance Policy) Side-by-Side A4 Engine ===
+      const insState = {
+        page1Canvas: null,
+        page2Canvas: null,
+        phoneBoxes: [],   // [{x,y,w,h,fontPx}] in page1Canvas coords (after '9 9 8')
+        origScale: 2.2,
+        plate: '',
+        model: '',
+        phone9: '',
+        loaded: false,
+        stamped: false,
+        rawPdfBytes: null,
+        priceText: '',
+        periodLabel: '',
+        dateRange: '',
+        seriesText: '',
+        onlyPage1: false
+      };
+
+      const onlyDigits = (s) => String(s || '').replace(/\D/g, '');
+      const fmtPhone9 = (d9) => {
+        const d = onlyDigits(d9).slice(0, 9);
+        let out = d.slice(0, 2);
+        if (d.length > 2) out += ' ' + d.slice(2, 5);
+        if (d.length > 5) out += ' ' + d.slice(5, 7);
+        if (d.length > 7) out += ' ' + d.slice(7, 9);
+        return out;
+      };
+      const getInsFilename = () => {
+        const plate = (document.getElementById('insPlateInput')?.value || insState.plate || '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '');
+        const model = (document.getElementById('insModelInput')?.value || insState.model || '').trim().toUpperCase().replace(/[^A-Z0-9\- ]+/g, '');
+        const parts = [];
+        if (plate) parts.push(plate);
+        if (model) parts.push(model);
+        parts.push("sug'urta");
+        return parts.join(' ') + '.pdf';
+      };
+      const buildInsTgMessage = () => {
+        const plate = (document.getElementById('insPlateInput')?.value || insState.plate || '').trim().toUpperCase();
+        const model = (document.getElementById('insModelInput')?.value || insState.model || '').trim().toUpperCase();
+        const tag = [plate, model].filter(Boolean).join(' ') || 'Avtomobil';
+        const lines = [`Hurmatli mijoz, [${tag}] sug'urta polisingiz tayyor!`];
+        if (insState.seriesText) {
+          lines.push(`Seriya: ${insState.seriesText}`);
+        }
+        if (insState.periodLabel || insState.dateRange) {
+          const rng = insState.dateRange ? ` (${insState.dateRange})` : '';
+          lines.push(`Muddati: ${insState.periodLabel || 'sugʻurta'}${rng}`);
+        }
+        if (insState.priceText) {
+          lines.push(`Narxi: ${insState.priceText}`);
+        }
+        lines.push(`Muddatiga 1-2 kun qolganda sizga xabar beraman.`);
+        lines.push(`UZNOZ · +998930004484 · @murox`);
+        return lines.join('\n');
+      };
+      const syncInsMsgUi = () => {
+        const ta = document.getElementById('insTgMsgPreview');
+        if (ta) ta.value = buildInsTgMessage();
+        const badge = document.getElementById('insMetaBadge');
+        if (badge) {
+          const parts = [insState.periodLabel, insState.priceText].filter(Boolean);
+          badge.textContent = parts.join(' · ');
+        }
+      };
+
+      const updateInsFilenameUi = () => {
+        const el = document.getElementById('insOutFilename');
+        if (el) el.textContent = getInsFilename();
+        if (insState.loaded) syncInsMsgUi();
+      };
+
+      function loadImgEl(src) {
+        return new Promise((res) => {
+          if (!src) return res(null);
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = () => res(null);
+          im.src = src;
+        });
+      }
+
+      async function renderInsComposite() {
+        window.uzRenderInsComposite = renderInsComposite;
+        const out = document.getElementById('insPreviewCanvas');
+        if (!out) return;
+        const isP1Only = !!insState.onlyPage1;
+        const W = isP1Only ? 1480 : 2480;
+        const H = isP1Only ? 2100 : 1754;
+        out.width = W; out.height = H;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const footerH = 118;
+        const margin = 10;
+        const gap = isP1Only ? 0 : 10;
+        const availW = isP1Only ? (W - margin * 2) : ((W - margin * 2 - gap) / 2);
+        const availH = H - margin - footerH - 6;
+
+        if (!insState.page1Canvas) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(margin, margin, W - margin * 2, availH);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.setLineDash([12, 10]);
+          ctx.lineWidth = 3;
+          ctx.strokeRect(margin, margin, W - margin * 2, availH);
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#475569';
+          ctx.font = 'bold 44px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText("Sug'urta polisi PDF faylini chap tomondan yuklang", W / 2, availH / 2 - 14);
+          ctx.font = '600 28px system-ui, sans-serif';
+          ctx.fillStyle = '#64748b';
+          ctx.fillText("1 va 2-sahifa yonma-yon · Muhr · UZNOZ ma'lumotlari", W / 2, availH / 2 + 34);
+          ctx.textAlign = 'left';
+        } else {
+          // Draw Page 1 with replaced phone digits after 998
+          const drawFitted = (srcCanvas, dx, dy, dw, dh, overlayFn) => {
+            const sr = srcCanvas.width / srcCanvas.height;
+            const dr = dw / dh;
+            let rw, rh, ox, oy;
+            if (sr > dr) { rw = dw; rh = dw / sr; ox = dx; oy = dy + (dh - rh) / 2; }
+            else { rh = dh; rw = dh * sr; oy = dy; ox = dx + (dw - rw) / 2; }
+            ctx.drawImage(srcCanvas, ox, oy, rw, rh);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(ox, oy, rw, rh);
+            if (overlayFn) overlayFn(ox, oy, rw, rh, rw / srcCanvas.width, rh / srcCanvas.height);
+            return { ox, oy, rw, rh };
+          };
+
+          drawFitted(insState.page1Canvas, margin, margin, availW, availH, (ox, oy, rw, rh, sx, sy) => {
+            const d9 = onlyDigits(insState.phone9).slice(0, 9);
+            if (insState.phoneBoxes.length === 12) {
+              const all12 = '998' + d9;
+              const unifiedFs = Math.max(12, Math.round(insState.phoneBoxes[0].fontPx * sy));
+              ctx.font = `600 ${unifiedFs}px Arial, Helvetica, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              for (let i = 0; i < 12; i++) {
+                const b = insState.phoneBoxes[i];
+                const bx = ox + b.x * sx;
+                const by = oy + b.y * sy;
+                const bw = b.w * sx;
+                const bh = b.h * sy;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(bx + 1.5, by + 1.5, bw - 3, bh - 3);
+                const ch = all12[i] || '';
+                if (ch) {
+                  ctx.fillStyle = '#0f172a';
+                  ctx.fillText(ch, bx + bw / 2, by + bh / 2 + 1);
+                }
+              }
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'alphabetic';
+            }
+          });
+
+          const stampSrc = document.getElementById('receiptStampImg')?.src || '';
+          const stampImg = await loadImgEl(stampSrc);
+          if (isP1Only) {
+            if (stampImg && insState.stamped) {
+              const sSize = Math.min(availW * 0.24, 260);
+              ctx.save();
+              ctx.globalAlpha = 0.78;
+              ctx.translate(W - margin - sSize * 0.62, margin + availH - sSize * 0.62);
+              ctx.rotate(-0.21);
+              ctx.drawImage(stampImg, -sSize / 2, -sSize / 2, sSize, sSize);
+              ctx.restore();
+            }
+          } else {
+            const midX = W / 2;
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.setLineDash([10, 8]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(midX, margin + 8);
+            ctx.lineTo(midX, margin + availH - 8);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            if (insState.page2Canvas) {
+              const p2Rect = drawFitted(insState.page2Canvas, margin + availW + gap, margin, availW, availH);
+              if (stampImg && insState.stamped) {
+                const sSize = Math.min(p2Rect.rw * 0.24, 245);
+                ctx.save();
+                ctx.globalAlpha = 0.78;
+                ctx.translate(p2Rect.ox + p2Rect.rw - sSize * 0.62, p2Rect.oy + p2Rect.rh - sSize * 0.62);
+                ctx.rotate(-0.21);
+                ctx.drawImage(stampImg, -sSize / 2, -sSize / 2, sSize, sSize);
+                ctx.restore();
+              }
+            }
+          }
+        }
+
+        // Bottom UZNOZ Footer Bar — Colorless & Minimalist
+        const fy = H - footerH;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, fy, W, footerH);
+
+        // Minimalist thin divider line
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(40, fy + 8);
+        ctx.lineTo(W - 40, fy + 8);
+        ctx.stroke();
+
+        const logoSrc = document.getElementById('rcpMiniLogo')?.src || '';
+        const logoImg = await loadImgEl(logoSrc);
+        let tx = 48;
+        if (logoImg) {
+          ctx.save();
+          try { ctx.filter = 'grayscale(100%) contrast(1.1)'; } catch (e) {}
+          ctx.drawImage(logoImg, 44, fy + 18, 84, 84);
+          ctx.restore();
+          tx = 156;
+        }
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 31px system-ui, sans-serif';
+        ctx.fillText('UZNOZ', tx, fy + 50);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 22px system-ui, sans-serif';
+        ctx.fillText("Namangan viloyati, Kosonsoy tumani, Tergachi, Soy bo'yi bekati", tx, fy + 84);
+
+        // Monochrome Phone & Telegram icons + updated owner contacts (+998930004484, @muroh)
+        ctx.save();
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 25px system-ui, sans-serif';
+        const phoneStr = '+998930004484';
+        const phoneW = ctx.measureText(phoneStr).width;
+        ctx.fillText(phoneStr, W - 48, fy + 50);
+        // Phone icon (crisp monochrome SVG path)
+        ctx.save();
+        ctx.translate(W - 48 - phoneW - 30, fy + 28);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(4, 2); ctx.lineTo(8, 2); ctx.lineTo(10, 7); ctx.lineTo(7, 9);
+        ctx.quadraticCurveTo(9, 13, 13, 15); ctx.lineTo(15, 12); ctx.lineTo(20, 14);
+        ctx.lineTo(20, 18); ctx.quadraticCurveTo(19, 20, 17, 20);
+        ctx.quadraticCurveTo(5, 19, 2, 5); ctx.quadraticCurveTo(2, 3, 4, 2);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '600 24px system-ui, sans-serif';
+        const tgStr = 'murox';
+        const tgW = ctx.measureText(tgStr).width;
+        ctx.fillText(tgStr, W - 48, fy + 86);
+        // Telegram paper-plane icon (crisp monochrome)
+        ctx.save();
+        ctx.translate(W - 48 - tgW - 30, fy + 65);
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.moveTo(21, 2); ctx.lineTo(2, 9.5); ctx.lineTo(9.5, 12.2);
+        ctx.lineTo(12.2, 20); ctx.lineTo(15.5, 15.6); ctx.lineTo(19.5, 18.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+
+        updateInsFilenameUi();
+      }
+
+      function playInsStampSlam() {
+        const stage = document.getElementById('insPreviewStage');
+        if (!stage || document.body.classList.contains('uz-no-anim')) return;
+        const r = stage.getBoundingClientRect();
+        const cx = r.left + r.width * (insState.onlyPage1 ? 0.72 : 0.84);
+        const cy = r.top + r.height * 0.74;
+
+        // Soft expanding cast shadow on paper
+        const shadow = document.createElement('div');
+        shadow.style.cssText = `
+          position: fixed; z-index: 99987; pointer-events: none;
+          left: ${cx - 56}px; top: ${cy - 56}px;
+          width: 112px; height: 112px; border-radius: 9999px;
+          background: radial-gradient(circle, rgba(15,23,42,0.52) 0%, rgba(15,23,42,0.12) 62%, transparent 78%);
+          transform: scale(1.8); opacity: 0.15;
+          transition: transform 0.24s cubic-bezier(0.32, 0.94, 0.4, 1), opacity 0.24s ease;
+        `;
+        document.body.appendChild(shadow);
+
+        // Realistic TOP-DOWN circular wooden-knob rubber stamper
+        const stamper = document.createElement('div');
+        stamper.style.cssText = `
+          position: fixed; z-index: 99988; pointer-events: none;
+          left: ${cx - 62}px; top: ${cy - 62}px;
+          width: 124px; height: 124px;
+          transform: scale(2.05) rotate(-18deg);
+          opacity: 0;
+          filter: drop-shadow(0 28px 34px rgba(15,23,42,0.52));
+          transition: transform 0.25s cubic-bezier(0.28, 0.96, 0.42, 1), opacity 0.12s ease, filter 0.24s ease;
+        `;
+        stamper.innerHTML = `<svg viewBox="0 0 140 140" width="124" height="124" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="uzWoodBase" cx="42%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#9a3412"/>
+              <stop offset="55%" stop-color="#7c2d12"/>
+              <stop offset="100%" stop-color="#431407"/>
+            </radialGradient>
+            <radialGradient id="uzWoodKnob" cx="38%" cy="34%" r="60%">
+              <stop offset="0%" stop-color="#d97706"/>
+              <stop offset="48%" stop-color="#b45309"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </radialGradient>
+            <linearGradient id="uzMetalRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="50%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+          </defs>
+          <!-- Outer rubber rim -->
+          <circle cx="70" cy="70" r="64" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+          <!-- Blue ink cushion bevel -->
+          <circle cx="70" cy="70" r="59" fill="#1d4ed8" opacity="0.28"/>
+          <!-- Turned walnut wooden base -->
+          <circle cx="70" cy="70" r="56" fill="url(#uzWoodBase)" stroke="#451a03" stroke-width="1.5"/>
+          <circle cx="70" cy="70" r="46" fill="none" stroke="rgba(255,237,213,0.16)" stroke-width="1"/>
+          <!-- Brushed metal collar -->
+          <circle cx="70" cy="70" r="36" fill="url(#uzMetalRing)"/>
+          <!-- Top-down round wooden handle knob -->
+          <circle cx="70" cy="70" r="31" fill="url(#uzWoodKnob)" stroke="#451a03" stroke-width="1.2"/>
+          <ellipse cx="61" cy="59" rx="14" ry="9" fill="rgba(255,251,235,0.28)" transform="rotate(-24 61 59)"/>
+          <text x="70" y="73" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="11" fill="rgba(255,251,235,0.72)" letter-spacing="1.2">UZNOZ</text>
+        </svg>`;
+        document.body.appendChild(stamper);
+
+        requestAnimationFrame(() => {
+          stamper.style.opacity = '1';
+          stamper.style.transform = 'scale(0.96) rotate(-12deg)';
+          stamper.style.filter = 'drop-shadow(0 3px 6px rgba(15,23,42,0.48))';
+          shadow.style.opacity = '0.55';
+          shadow.style.transform = 'scale(1.0)';
+        });
+
+        setTimeout(() => {
+          if (typeof window.uzPlayAnimSfx === 'function') {
+            try { window.uzPlayAnimSfx('stamp'); } catch (e) {}
+          }
+          // Paper impact dip
+          stage.style.transition = 'transform 0.08s ease';
+          stage.style.transform = 'scale(0.992)';
+          setTimeout(() => { stage.style.transform = ''; }, 95);
+          // Slight bounce press release then lift smoothly away
+          stamper.style.transition = 'transform 0.10s ease';
+          stamper.style.transform = 'scale(1.01) rotate(-12deg)';
+          setTimeout(() => {
+            stamper.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease';
+            stamper.style.transform = 'scale(1.9) rotate(-8deg)';
+            stamper.style.opacity = '0';
+            shadow.style.transition = 'opacity 0.28s ease, transform 0.34s ease';
+            shadow.style.opacity = '0';
+            shadow.style.transform = 'scale(1.6)';
+            setTimeout(() => { stamper.remove(); shadow.remove(); }, 360);
+          }, 110);
+        }, 250);
+      }
+
+      function openInsPhoneModal() {
+        const modal = document.getElementById('insPhoneModal');
+        const inp = document.getElementById('insModalPhoneInput');
+        if (!modal || !inp) return;
+        inp.value = fmtPhone9(insState.phone9);
+        modal.classList.remove('hidden');
+        setTimeout(() => { inp.focus(); inp.select(); }, 60);
+      }
+      function closeInsPhoneModal() {
+        document.getElementById('insPhoneModal')?.classList.add('hidden');
+      }
+
+      async function handleInsurancePdfFile(file) {
+        if (!file) return;
+        const statusEl = document.getElementById('insFileStatus');
+        if (statusEl) statusEl.textContent = `Yuklanmoqda: ${file.name}...`;
+        try {
+          const pdfLib = await window.uzEnsurePdfJs();
+          const buf = await file.arrayBuffer();
+          insState.rawPdfBytes = buf.slice(0);
+          const pdf = await pdfLib.getDocument({ data: buf }).promise;
+          const sc = insState.origScale;
+
+          // Render page 1
+          const p1 = await pdf.getPage(1);
+          const vp1 = p1.getViewport({ scale: sc });
+          const c1 = document.createElement('canvas');
+          c1.width = Math.round(vp1.width);
+          c1.height = Math.round(vp1.height);
+          await p1.render({ canvasContext: c1.getContext('2d'), viewport: vp1 }).promise;
+          insState.page1Canvas = c1;
+
+          // Extract text items with coordinates to locate 9 9 8 boxes + plate + model
+          const tc1 = await p1.getTextContent();
+          const rawText = tc1.items.map(it => it.str).join(' ');
+
+          // Auto-detect plate (e.g. 10Z463JB)
+          const plateM = rawText.match(/\b(\d{2}[A-Z]\d{3}[A-Z]{2}|\d{5}[A-Z]{3})\b/);
+          if (plateM) insState.plate = plateM[1].toUpperCase();
+
+          // Auto-detect car model (word before year 20xx or 19xx after section 4)
+          let modelFound = '';
+          const mIdx = rawText.search(/регистрационный|Davlat raqami/i);
+          const sliceAfter4 = mIdx !== -1 ? rawText.slice(mIdx, mIdx + 220) : rawText;
+          const modM = sliceAfter4.match(/([A-Z][A-Z0-9\-]{2,18}(?:\s+[A-Z0-9\-]{1,10})?)\s+(?:19|20)\d{2}\b/);
+          if (modM) modelFound = modM[1].replace(/^(?:номер|государственный|raqami|belgisi)\s+/i, '').trim();
+          if (modelFound) insState.model = modelFound;
+
+          // Auto-detect policy series & number (e.g. Seriya/Серия EKFU № 0361394)
+          const serM = rawText.match(/(?:Seriya\s*\/\s*Серия|Seriya|Серия)\s+([A-ZА-Я]{2,6}\s*[№#N]?\s*\d{4,10})/i);
+          insState.seriesText = serM && serM[1] ? serM[1].replace(/\s+/g, ' ').trim() : '';
+
+          // Auto-detect price from "Sug'urta mukofoti / Страховая премия"
+          let foundPrice = '';
+          const prM = rawText.match(/(?:mukofoti\s*\/\s*Страховая\s*премия|Страховая\s*премия)\s+([\d\s]{3,16})/i);
+          if (prM && prM[1]) {
+            const digitsOnly = prM[1].replace(/\D/g, '');
+            if (digitsOnly.length >= 4) {
+              foundPrice = Number(digitsOnly).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+            }
+          }
+          insState.priceText = foundPrice;
+
+          // Auto-detect validity period (1 oylik / 6 oylik / 1 yillik)
+          const monthMap = {
+            yanvar:0, januar:0, январ:0, fevral:1, феврал:1, mart:2, март:2, aprel:3, апрел:3,
+            may:4, май:4, мая:4, iyun:5, июн:5, iyul:6, июл:6, avgust:7, август:7,
+            sentabr:8, sentyabr:8, сентябр:8, oktabr:9, октябр:9, noyabr:10, ноябр:10, dekabr:11, декабр:11
+          };
+          const parseUzMonth = (mStr) => {
+            const low = String(mStr || '').toLowerCase();
+            for (const [k, v] of Object.entries(monthMap)) { if (low.startsWith(k)) return v; }
+            return null;
+          };
+          const dtM = rawText.match(/[«"']?(\d{1,2})[»"']?\s+([A-Za-zА-Яа-яЁё]+)\s+(\d{4})[\s\S]{0,30}?[«"']?(\d{1,2})[»"']?\s+([A-Za-zА-Яа-яЁё]+)\s+(\d{4})/);
+          insState.periodLabel = '';
+          insState.dateRange = '';
+          if (dtM) {
+            const m1 = parseUzMonth(dtM[2]), m2 = parseUzMonth(dtM[5]);
+            if (m1 != null && m2 != null) {
+              const d1 = new Date(Number(dtM[3]), m1, Number(dtM[1]));
+              const d2 = new Date(Number(dtM[6]), m2, Number(dtM[4]));
+              const days = Math.round((d2 - d1) / 86400000);
+              if (days > 20 && days <= 45) insState.periodLabel = '1 oylik';
+              else if (days >= 150 && days <= 205) insState.periodLabel = '6 oylik';
+              else if (days >= 330 && days <= 385) insState.periodLabel = '1 yillik';
+              else if (days > 0) insState.periodLabel = `${Math.max(1, Math.round(days / 30))} oylik`;
+              const pad2 = (n) => String(n).padStart(2, '0');
+              insState.dateRange = `${pad2(d1.getDate())}.${pad2(d1.getMonth()+1)}.${d1.getFullYear()} – ${pad2(d2.getDate())}.${pad2(d2.getMonth()+1)}.${d2.getFullYear()}`;
+            }
+          }
+
+          // Detect the 12 single-digit phone boxes starting with 9, 9, 8 on same baseline
+          const singles = [];
+          for (const it of tc1.items) {
+            const s = String(it.str || '').trim();
+            if (/^\d$/.test(s)) {
+              const tx = it.transform[4];
+              const ty = it.transform[5];
+              const fs = Math.hypot(it.transform[0], it.transform[1]) || 11.5;
+              const [cx, cy] = vp1.convertToViewportPoint(tx, ty);
+              singles.push({ ch: s, pdfX: tx, pdfY: ty, vx: cx, vy: cy, fs: fs * sc });
+            }
+          }
+          // Group by horizontal baseline
+          const rows = [];
+          for (const sg of singles) {
+            let row = rows.find(r => Math.abs(r.vy - sg.vy) < 8);
+            if (!row) { row = { vy: sg.vy, items: [] }; rows.push(row); }
+            row.items.push(sg);
+          }
+          insState.phoneBoxes = [];
+          let existingPhone = '';
+          for (const r of rows) {
+            r.items.sort((a, b) => a.vx - b.vx);
+            if (r.items.length >= 12) {
+              for (let i = 0; i <= r.items.length - 12; i++) {
+                if (r.items[i].ch === '9' && r.items[i + 1].ch === '9' && r.items[i + 2].ch === '8') {
+                  const dx = r.items[i + 1].vx - r.items[i].vx;
+                  const boxW = Math.max(24, dx * 0.86);
+                  const boxH = Math.max(22, r.items[i].fs * 1.15);
+                  const boxes = [];
+                  let rest = '';
+                  for (let k = 0; k < 12; k++) {
+                    const dItem = r.items[i + k];
+                    if (k >= 3) rest += dItem.ch;
+                    boxes.push({
+                      x: dItem.vx - boxW * 0.34,
+                      y: dItem.vy - boxH * 0.78,
+                      w: boxW,
+                      h: boxH,
+                      fontPx: r.items[i].fs * 0.96
+                    });
+                  }
+                  insState.phoneBoxes = boxes;
+                  existingPhone = rest;
+                  break;
+                }
+              }
+            }
+            if (insState.phoneBoxes.length === 9) break;
+          }
+          if (existingPhone) insState.phone9 = existingPhone;
+
+          // Render page 2 (if present)
+          if (pdf.numPages >= 2) {
+            const p2 = await pdf.getPage(2);
+            const vp2 = p2.getViewport({ scale: sc });
+            const c2 = document.createElement('canvas');
+            c2.width = Math.round(vp2.width);
+            c2.height = Math.round(vp2.height);
+            await p2.render({ canvasContext: c2.getContext('2d'), viewport: vp2 }).promise;
+            insState.page2Canvas = c2;
+          } else {
+            insState.page2Canvas = null;
+          }
+
+          insState.loaded = true;
+          if (document.getElementById('insPlateInput')) document.getElementById('insPlateInput').value = insState.plate;
+          if (document.getElementById('insModelInput')) document.getElementById('insModelInput').value = insState.model;
+          if (document.getElementById('insPhoneInput')) document.getElementById('insPhoneInput').value = fmtPhone9(insState.phone9);
+          if (statusEl) statusEl.textContent = `✓ ${file.name} (${pdf.numPages} sahifa)`;
+
+          insState.stamped = false;
+          await renderInsComposite();
+          // Open phone modal immediately (stamp is applied only when user clicks "Muhr urish")
+          setTimeout(() => openInsPhoneModal(), 200);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = 'Xatolik: PDF ochilmadi';
+          if (typeof showToast === 'function') showToast('Sugʻurta PDF xatoligi: ' + (err.message || err), 'error');
+        }
+      }
+
+      async function uzEnsurePdfLib() {
+        if (window.PDFLib) return window.PDFLib;
+        if (window._uzPdfLibPromise) return window._uzPdfLibPromise;
+        window._uzPdfLibPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+          s.onload = () => window.PDFLib ? resolve(window.PDFLib) : reject(new Error('PDFLib topilmadi'));
+          s.onerror = () => { window._uzPdfLibPromise = null; reject(new Error('pdf-lib yuklanmadi')); };
+          document.head.appendChild(s);
+        });
+        return window._uzPdfLibPromise;
+      }
+
+      async function buildInsPdfBlob() {
+        if (!insState.loaded) {
+          if (typeof showToast === 'function') showToast('Avval sugʻurta PDF faylini yuklang', 'warning');
+          return null;
+        }
+        // Try TRUE vector A4 landscape side-by-side (keeps text selectable/copyable!)
+        if (insState.rawPdfBytes) {
+          try {
+            const PDFLib = await uzEnsurePdfLib();
+            const srcDoc = await PDFLib.PDFDocument.load(insState.rawPdfBytes);
+            const outDoc = await PDFLib.PDFDocument.create();
+            const isP1Only = !!insState.onlyPage1;
+            const W = isP1Only ? 419.53 : 841.89;
+            const H = 595.28;
+            const footerH = 38;
+            const margin = 4, gap = isP1Only ? 0 : 4;
+            const availW = isP1Only ? (W - margin * 2) : ((W - margin * 2 - gap) / 2);
+            const availH = H - margin - footerH - 2;
+
+            const page = outDoc.addPage([W, H]);
+            const rgb = PDFLib.rgb;
+            const [emb1] = await outDoc.embedPdf(srcDoc, [0]);
+            const s1 = Math.min(availW / emb1.width, availH / emb1.height);
+            const w1 = emb1.width * s1, h1 = emb1.height * s1;
+            const x1 = margin + (availW - w1) / 2;
+            const y1 = footerH + 2 + (availH - h1) / 2;
+            page.drawPage(emb1, { x: x1, y: y1, width: w1, height: h1 });
+
+            // Overlay ALL 12 phone digits in ONE identical vector font on Page 1
+            const d9 = onlyDigits(insState.phone9).slice(0, 9);
+            if (insState.phoneBoxes.length === 12 && insState.page1Canvas) {
+              const all12 = '998' + d9;
+              const fontU = await outDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+              const pxToPtX = w1 / insState.page1Canvas.width;
+              const pxToPtY = h1 / insState.page1Canvas.height;
+              const unifiedFs = Math.max(6.5, insState.phoneBoxes[0].fontPx * pxToPtY * 0.88);
+              for (let i = 0; i < 12; i++) {
+                const b = insState.phoneBoxes[i];
+                const bx = x1 + b.x * pxToPtX;
+                const bw = b.w * pxToPtX;
+                const bh = b.h * pxToPtY;
+                const by = y1 + h1 - (b.y + b.h) * pxToPtY;
+                page.drawRectangle({ x: bx + 0.5, y: by + 0.5, width: Math.max(1, bw - 1), height: Math.max(1, bh - 1), color: rgb(1, 1, 1) });
+                const ch = all12[i] || '';
+                if (ch) {
+                  const tw = fontU.widthOfTextAtSize(ch, unifiedFs);
+                  page.drawText(ch, { x: bx + (bw - tw) / 2, y: by + (bh - unifiedFs) / 2 + 0.8, size: unifiedFs, font: fontU, color: rgb(0.06, 0.09, 0.16) });
+                }
+              }
+            }
+
+            if (isP1Only) {
+              const stampSrc = document.getElementById('receiptStampImg')?.src || '';
+              if (insState.stamped && stampSrc && stampSrc.startsWith('data:image')) {
+                try {
+                  const sc = document.createElement('canvas');
+                  const im = await loadImgEl(stampSrc);
+                  if (im) {
+                    sc.width = im.naturalWidth || 300; sc.height = im.naturalHeight || 300;
+                    sc.getContext('2d').drawImage(im, 0, 0);
+                    const pngBlob = await new Promise(r => sc.toBlob(r, 'image/png'));
+                    if (pngBlob) {
+                      const pngImg = await outDoc.embedPng(await pngBlob.arrayBuffer());
+                      const sz = Math.min(w1 * 0.24, 92);
+                      page.drawImage(pngImg, { x: x1 + w1 - sz * 1.12, y: y1 + sz * 0.12, width: sz, height: sz, opacity: 0.78, rotate: PDFLib.degrees(-12) });
+                    }
+                  }
+                } catch (e) {}
+              }
+            } else {
+            // Center dashed divider
+            page.drawLine({ start: { x: W / 2, y: footerH + 10 }, end: { x: W / 2, y: H - 14 }, thickness: 0.6, color: rgb(0.75, 0.78, 0.82), dashArray: [4, 3] });
+
+            if (srcDoc.getPageCount() >= 2) {
+              const [emb2] = await outDoc.embedPdf(srcDoc, [1]);
+              const s2 = Math.min(availW / emb2.width, availH / emb2.height);
+              const w2 = emb2.width * s2, h2 = emb2.height * s2;
+              const x2 = margin + availW + gap + (availW - w2) / 2;
+              const y2 = footerH + 2 + (availH - h2) / 2;
+              page.drawPage(emb2, { x: x2, y: y2, width: w2, height: h2 });
+
+              // Stamp on bottom-right of Page 2 ONLY when stamped === true
+              const stampSrc = document.getElementById('receiptStampImg')?.src || '';
+              if (insState.stamped && stampSrc && stampSrc.startsWith('data:image')) {
+                try {
+                  const sc = document.createElement('canvas');
+                  const im = await loadImgEl(stampSrc);
+                  if (im) {
+                    sc.width = im.naturalWidth || 300; sc.height = im.naturalHeight || 300;
+                    sc.getContext('2d').drawImage(im, 0, 0);
+                    const pngBlob = await new Promise(r => sc.toBlob(r, 'image/png'));
+                    if (pngBlob) {
+                      const pngImg = await outDoc.embedPng(await pngBlob.arrayBuffer());
+                      const sz = Math.min(w2 * 0.24, 86);
+                      page.drawImage(pngImg, { x: x2 + w2 - sz * 1.12, y: y2 + sz * 0.12, width: sz, height: sz, opacity: 0.78, rotate: PDFLib.degrees(-12) });
+                    }
+                  }
+                } catch (e) {}
+              }
+            }
+
+            }
+            // Minimalist colorless vector footer with embedded logo + clickable Telegram & Phone links
+            page.drawLine({ start: { x: 12, y: footerH }, end: { x: W - 12, y: footerH }, thickness: 0.6, color: rgb(0.78, 0.82, 0.86) });
+            const fBold = await outDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+            const fReg = await outDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+            let footTx = 16;
+            const logoSrc = document.getElementById('rcpMiniLogo')?.src || '';
+            if (logoSrc) {
+              try {
+                const lImg = await loadImgEl(logoSrc);
+                if (lImg) {
+                  const lc = document.createElement('canvas');
+                  lc.width = 160; lc.height = 160;
+                  const lctx = lc.getContext('2d');
+                  try { lctx.filter = 'grayscale(100%) contrast(1.1)'; } catch (e) {}
+                  lctx.drawImage(lImg, 0, 0, 160, 160);
+                  const lBlob = await new Promise(r => lc.toBlob(r, 'image/png'));
+                  if (lBlob) {
+                    const embLogo = await outDoc.embedPng(await lBlob.arrayBuffer());
+                    page.drawImage(embLogo, { x: 14, y: 5, width: 28, height: 28 });
+                    footTx = 48;
+                  }
+                }
+              } catch (e) {}
+            }
+            page.drawText('UZNOZ', { x: footTx, y: 22, size: 9.5, font: fBold, color: rgb(0.06, 0.09, 0.16) });
+            page.drawText("Namangan viloyati, Kosonsoy tumani, Tergachi, Soy bo'yi bekati", { x: footTx, y: 10, size: 7.5, font: fReg, color: rgb(0.28, 0.33, 0.41) });
+
+            const pText = '+998930004484';
+            const pW = fBold.widthOfTextAtSize(pText, 8.8);
+            const pX = W - 16 - pW;
+            page.drawText(pText, { x: pX, y: 22, size: 8.8, font: fBold, color: rgb(0.06, 0.09, 0.16) });
+            // Crisp monochrome phone handset SVG icon
+            page.drawSvgPath('M 2.5 1.2 L 4.3 1.2 L 5.1 3.6 L 3.8 4.4 C 4.5 6.0 5.9 7.4 7.5 8.1 L 8.3 6.8 L 10.7 7.6 L 10.7 9.4 C 10.7 10.2 9.9 10.8 9.1 10.6 C 4.8 9.8 1.9 6.9 1.1 2.6 C 0.9 1.9 1.6 1.2 2.5 1.2 Z', { x: pX - 12.5, y: 31, scale: 0.82, color: rgb(0.06, 0.09, 0.16) });
+
+            const tText = 'murox';
+            const tW = fBold.widthOfTextAtSize(tText, 8.5);
+            const tX = W - 16 - tW;
+            page.drawText(tText, { x: tX, y: 10, size: 8.5, font: fBold, color: rgb(0.20, 0.25, 0.33) });
+            // Monochrome mini Telegram paper-plane path
+            page.drawSvgPath('M 10 1 L 0.5 4.8 L 4.2 6.1 L 5.6 10 L 7.2 7.8 L 9.2 9.4 Z', { x: tX - 12, y: 19, scale: 0.9, color: rgb(0.20, 0.25, 0.33) });
+
+            // Add REAL clickable PDF link annotations for murox & phone!
+            try {
+              const ctxLib = outDoc.context;
+              const mkLink = (rect, uri) => ctxLib.obj({
+                Type: 'Annot', Subtype: 'Link', Rect: rect, Border: [0, 0, 0],
+                A: { Type: 'Action', S: 'URI', URI: PDFLib.PDFString.of(uri) }
+              });
+              const annots = page.node.Annots();
+              const tgAnnot = mkLink([tX - 14, 7, W - 12, 19], 'https://t.me/murox');
+              const phAnnot = mkLink([pX - 13, 19, W - 12, 32], 'tel:+998930004484');
+              if (annots) {
+                annots.push(tgAnnot);
+                annots.push(phAnnot);
+              } else {
+                page.node.set(PDFLib.PDFName.of('Annots'), ctxLib.obj([tgAnnot, phAnnot]));
+              }
+            } catch (e) {}
+
+            const bytes = await outDoc.save();
+            return new Blob([bytes], { type: 'application/pdf' });
+          } catch (e) {
+            console.warn('pdf-lib fallback:', e);
+          }
+        }
+
+        // Fallback: sharp high-res A4 landscape canvas PDF
+        await renderInsComposite();
+        const c = document.getElementById('insPreviewCanvas');
+        if (!c) return null;
+        const jpgBlob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.96));
+        if (!jpgBlob) return null;
+        const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+        if (typeof buildMultiPagePdfBlob === 'function') {
+          return buildMultiPagePdfBlob([{ jpegBytes: jpgBytes, imgW: c.width, imgH: c.height, pageW: 841.89, pageH: 595.28 }]);
+        }
+        return null;
+      }
+
+      // Wire Insurance inputs & buttons
+      const insPdfInput = document.getElementById('insPdfInput');
+      if (insPdfInput) {
+        insPdfInput.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) handleInsurancePdfFile(f);
+          insPdfInput.value = '';
+        });
+      }
+      const insDZ = document.getElementById('insDropZone');
+      if (insDZ) {
+        ['dragenter', 'dragover'].forEach(ev => insDZ.addEventListener(ev, (e) => { e.preventDefault(); insDZ.classList.add('ring-2', 'ring-emerald-500'); }));
+        ['dragleave', 'drop'].forEach(ev => insDZ.addEventListener(ev, (e) => { e.preventDefault(); insDZ.classList.remove('ring-2', 'ring-emerald-500'); }));
+        insDZ.addEventListener('drop', (e) => {
+          const f = e.dataTransfer?.files?.[0];
+          if (f) handleInsurancePdfFile(f);
+        });
+      }
+      document.getElementById('insPlateInput')?.addEventListener('input', updateInsFilenameUi);
+      document.getElementById('insModelInput')?.addEventListener('input', updateInsFilenameUi);
+      document.getElementById('insPhoneInput')?.addEventListener('input', (e) => {
+        const d9 = onlyDigits(e.target.value).slice(0, 9);
+        insState.phone9 = d9;
+        e.target.value = fmtPhone9(d9);
+        if (insState.loaded) renderInsComposite();
+      });
+
+      document.getElementById('btnInsToggleOnlyP1')?.addEventListener('click', (e) => {
+        insState.onlyPage1 = !insState.onlyPage1;
+        const b = e.currentTarget;
+        if (insState.onlyPage1) {
+          b.textContent = '📑 2 sahifa (A4)';
+          b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+          b.classList.remove('bg-white', 'dark:bg-studio-900', 'text-slate-700', 'dark:text-slate-200');
+        } else {
+          b.textContent = '📄 Faqat 1-sahifa (A5)';
+          b.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+          b.classList.add('bg-white', 'dark:bg-studio-900', 'text-slate-700', 'dark:text-slate-200');
+        }
+        if (insState.loaded) renderInsComposite();
+      });
+
+      document.getElementById('btnInsAskPhone')?.addEventListener('click', openInsPhoneModal);
+      document.getElementById('btnInsModalCancel')?.addEventListener('click', closeInsPhoneModal);
+      document.getElementById('insModalPhoneInput')?.addEventListener('input', (e) => {
+        e.target.value = fmtPhone9(e.target.value);
+      });
+      const saveInsModalPhone = async () => {
+        const val = onlyDigits(document.getElementById('insModalPhoneInput')?.value || '').slice(0, 9);
+        insState.phone9 = val;
+        if (document.getElementById('insPhoneInput')) document.getElementById('insPhoneInput').value = fmtPhone9(val);
+        closeInsPhoneModal();
+        await renderInsComposite();
+        if (typeof window.uzPlayCarDrive === 'function') {
+          const lbl = `${(document.getElementById('insPlateInput')?.value || insState.plate || '').toUpperCase()} ${(document.getElementById('insModelInput')?.value || insState.model || '').toUpperCase()} sug'urta tayyor!`.trim();
+          window.uzPlayCarDrive(lbl);
+        }
+        syncInsMsgUi();
+        try { await navigator.clipboard.writeText(document.getElementById('insTgMsgPreview')?.value || buildInsTgMessage()); } catch (e) {}
+        if (typeof showToast === 'function') showToast('Raqam joylandi va Telegram xabari buferga nusxalandi!', 'success');
+      };
+      document.getElementById('btnInsModalSave')?.addEventListener('click', saveInsModalPhone);
+      document.getElementById('insModalPhoneInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); saveInsModalPhone(); }
+      });
+
+      document.getElementById('btnInsStampReplay')?.addEventListener('click', () => {
+        if (!insState.loaded) {
+          if (typeof showToast === 'function') showToast('Avval sugʻurta PDF faylini yuklang', 'warning');
+          return;
+        }
+        insState.stamped = true;
+        playInsStampSlam();
+        setTimeout(() => renderInsComposite(), 380);
+        if (typeof showToast === 'function') showToast('Muhr 2-sahifa oxiriga qoʻyildi!', 'success');
+      });
+      document.getElementById('btnInsReset')?.addEventListener('click', () => {
+        insState.page1Canvas = null; insState.page2Canvas = null; insState.phoneBoxes = [];
+        insState.plate = ''; insState.model = ''; insState.phone9 = ''; insState.seriesText = ''; insState.priceText = ''; insState.periodLabel = ''; insState.dateRange = ''; insState.loaded = false; insState.stamped = false;
+        if (document.getElementById('insPlateInput')) document.getElementById('insPlateInput').value = '';
+        if (document.getElementById('insModelInput')) document.getElementById('insModelInput').value = '';
+        if (document.getElementById('insPhoneInput')) document.getElementById('insPhoneInput').value = '';
+        if (document.getElementById('insFileStatus')) document.getElementById('insFileStatus').textContent = 'Fayl tanlanmagan';
+        renderInsComposite();
+      });
+      document.getElementById('btnInsOpenPdf')?.addEventListener('click', async () => {
+        const blob = await buildInsPdfBlob();
+        if (blob && typeof openPdfBlob === 'function') {
+          openPdfBlob(blob, getInsFilename());
+          if (typeof showToast === 'function') showToast('Sugʻurta PDF ochildi!', 'success');
+        }
+      });
+      document.getElementById('btnInsDownloadPdf')?.addEventListener('click', async () => {
+        const blob = await buildInsPdfBlob();
+        if (blob && typeof downloadPdfBlob === 'function') {
+          downloadPdfBlob(blob, getInsFilename());
+          if (typeof showToast === 'function') showToast(`${getInsFilename()} yuklab olindi!`, 'success');
+        }
+      });
+      document.getElementById('btnInsCopyJpg')?.addEventListener('click', () => {
+        const c = document.getElementById('insPreviewCanvas');
+        if (typeof copyCanvasAsJpg === 'function') copyCanvasAsJpg(c, getInsFilename().replace(/\.pdf$/i, '.jpg'));
+      });
+      document.getElementById('btnInsSendTg')?.addEventListener('click', async () => {
+        const blob = await buildInsPdfBlob();
+        if (!blob) return;
+        const fname = getInsFilename();
+        const file = new File([blob], fname, { type: 'application/pdf' });
+        const d9 = onlyDigits(insState.phone9).slice(0, 9);
+        const caption = (document.getElementById('insTgMsgPreview')?.value || '').trim() || buildInsTgMessage();
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: fname, text: caption });
+            return;
+          } catch (e) {}
+        }
+        if (typeof downloadPdfBlob === 'function') downloadPdfBlob(blob, fname);
+        try { await navigator.clipboard.writeText(caption); } catch (e) {}
+        const tgUrl = d9.length === 9
+          ? `https://t.me/+998${d9}`
+          : `https://t.me/share/url?url=${encodeURIComponent('https://t.me/uznoz')}&text=${encodeURIComponent(caption)}`;
+        window.open(tgUrl, '_blank', 'noopener');
+        if (typeof showToast === 'function') showToast(`Fayl yuklandi — Telegram chatiga "${fname}" ni tashlab yuboring!`, 'success');
+      });
+
+      // Render initial placeholder canvas
+      setTimeout(() => { try { renderInsComposite(); } catch (e) {} }, 300);
+
+    
+
+
+    
+      // === Universal Telegram Phone Prompt & Reliable Sender (ALL sections) ===
+      let _uzTgPendingCallback = null;
+      const tgModal = document.getElementById('uzTgPhoneModal');
+      const tgInp = document.getElementById('uzTgModalPhoneInput');
+      const closeTgModal = () => { tgModal?.classList.add('hidden'); _uzTgPendingCallback = null; };
+      const openTgModal = (prefill9, onConfirm) => {
+        if (!tgModal || !tgInp) { onConfirm(onlyDigits(prefill9).slice(0, 9)); return; }
+        _uzTgPendingCallback = onConfirm;
+        tgInp.value = fmtPhone9(prefill9 || '');
+        tgModal.classList.remove('hidden');
+        setTimeout(() => { tgInp.focus(); tgInp.select(); }, 50);
+      };
+      tgInp?.addEventListener('input', (e) => { e.target.value = fmtPhone9(e.target.value); });
+      document.getElementById('btnUzTgCancel')?.addEventListener('click', closeTgModal);
+      const confirmTgSend = () => {
+        const d9 = onlyDigits(tgInp?.value || '').slice(0, 9);
+        if (d9.length !== 9) {
+          if (typeof showToast === 'function') showToast('9 ta raqam kiriting (masalan: 90 123 45 67)', 'warning');
+          tgInp?.focus();
+          return;
+        }
+        const cb = _uzTgPendingCallback;
+        closeTgModal();
+        if (cb) cb(d9);
+      };
+      document.getElementById('btnUzTgSend')?.addEventListener('click', confirmTgSend);
+      tgInp?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); confirmTgSend(); } });
+
+      async function sendPdfToTelegramPhone(pdfBlob, fname, caption, d9) {
+        // Always download PDF + open Telegram directly via https://t.me/+998XXXXXXXXX (never hijack to WhatsApp!)
+        if (typeof downloadPdfBlob === 'function') downloadPdfBlob(pdfBlob, fname);
+        try { await navigator.clipboard.writeText(caption); } catch (e) {}
+        const tgUrl = `https://t.me/+998${d9}?text=${encodeURIComponent(caption || '')}`;
+        const w = window.open(tgUrl, '_blank', 'noopener');
+        if (!w) {
+          const a = document.createElement('a');
+          a.href = tgUrl;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        if (typeof showToast === 'function') showToast(`Telegram ochildi (+998 ${fmtPhone9(d9)}) — yuklangan "${fname}" ni tashlab yuboring!`, 'success');
+      }
+
+      // Intercept Receipt Telegram button (capture phase so old direct handler doesn't fire)
+      const rcpTgBtn = document.getElementById('btnReceiptTg');
+      if (rcpTgBtn) {
+        rcpTgBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          openTgModal(insState.phone9 || '', async (d9) => {
+            try {
+              let pdfBlob = null;
+              if (typeof buildReceiptPdfBlobWithLinks === 'function') {
+                pdfBlob = await buildReceiptPdfBlobWithLinks();
+              }
+              if (!pdfBlob) {
+                if (typeof showToast === 'function') showToast('Chek PDF tayyorlab boʻlmadi', 'error');
+                return;
+              }
+              const dStr = typeof receiptFileDate === 'function' ? receiptFileDate() : Date.now();
+              const fname = `kvitansiya-uznoz-${dStr}.pdf`;
+              const caption = `To'lov kvitansiyasi (UZNOZ)\n+998930004484 · @murox`;
+              await sendPdfToTelegramPhone(pdfBlob, fname, caption, d9);
+            } catch (err) {
+              if (typeof showToast === 'function') showToast('Xatolik: ' + (err.message || err), 'error');
+            }
+          });
+        }, true);
+      }
+
+      // Intercept Insurance Telegram button (capture phase)
+      const insTgBtn = document.getElementById('btnInsSendTg');
+      if (insTgBtn) {
+        insTgBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          if (!insState.loaded) {
+            if (typeof showToast === 'function') showToast('Avval sugʻurta PDF faylini yuklang', 'warning');
+            return;
+          }
+          openTgModal(insState.phone9 || '', async (d9) => {
+            insState.phone9 = d9;
+            if (document.getElementById('insPhoneInput')) document.getElementById('insPhoneInput').value = fmtPhone9(d9);
+            const blob = await buildInsPdfBlob();
+            if (!blob) return;
+            const fname = getInsFilename();
+            const caption = (document.getElementById('insTgMsgPreview')?.value || '').trim() || buildInsTgMessage();
+            await sendPdfToTelegramPhone(blob, fname, caption, d9);
+          });
+        }, true);
+      }
+
+    
+      // === Quick Photo Crop Shortcut (replaces eye-balance) ===
+      document.getElementById('btnQuickPhotoCrop')?.addEventListener('click', () => {
+        const trigger = document.getElementById('btnOpenPhotoCrop')
+                     || document.getElementById('btnEditCrop')
+                     || document.querySelector('[data-photo-crop], button[onclick*="Crop"], button[onclick*="crop"]');
+        if (trigger) {
+          trigger.click();
+        } else {
+          const modal = document.getElementById('photoCropModal');
+          if (modal) modal.classList.remove('hidden');
+        }
+      });
+
+
+      // Live gradient track fill on #printCompSlider
+      const _pcs = document.getElementById('printCompSlider');
+      if (_pcs) {
+        const paintTrack = () => {
+          const mn = Number(_pcs.min) || 50;
+          const mx = Number(_pcs.max) || 2500;
+          const v = Number(_pcs.value) || 500;
+          const pct = Math.max(0, Math.min(100, ((v - mn) / (mx - mn)) * 100));
+          _pcs.style.background = `linear-gradient(90deg, #7c3aed ${pct}%, #d946ef ${pct}%, rgba(148,163,184,0.35) ${pct}%)`;
+        };
+        paintTrack();
+        _pcs.addEventListener('input', paintTrack);
+        _pcs.addEventListener('change', paintTrack);
+      }
+
+    
+      // === Native Web Share API (PDF file attach on Android/iOS -> Telegram) ===
+      async function sharePdfViaOs(pdfBlob, fname, text) {
+        if (!pdfBlob) return;
+        const file = new File([pdfBlob], fname, { type: 'application/pdf' });
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          try {
+            await navigator.share({ files: [file], title: fname, text: text || '' });
+            if (typeof showToast === 'function') showToast('Ulashish oynasi ochildi!', 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        if (typeof downloadPdfBlob === 'function') downloadPdfBlob(pdfBlob, fname);
+        if (typeof showToast === 'function') {
+          showToast('Bu brauzer fayl ulashishni qoʻllamadi (https:// kerak) — PDF yuklab olindi', 'info');
+        }
+      }
+
+      document.getElementById('btnInsSharePdf')?.addEventListener('click', async () => {
+        if (!insState.loaded) {
+          if (typeof showToast === 'function') showToast('Avval sugʻurta PDF faylini yuklang', 'warning');
+          return;
+        }
+        const blob = await buildInsPdfBlob();
+        if (!blob) return;
+        const fname = getInsFilename();
+        const caption = (document.getElementById('insTgMsgPreview')?.value || '').trim() || buildInsTgMessage();
+        await sharePdfViaOs(blob, fname, caption);
+      });
+
+      document.getElementById('btnReceiptSharePdf')?.addEventListener('click', async () => {
+        try {
+          let pdfBlob = null;
+          if (typeof buildReceiptPdfBlobWithLinks === 'function') {
+            pdfBlob = await buildReceiptPdfBlobWithLinks();
+          }
+          if (!pdfBlob) {
+            if (typeof showToast === 'function') showToast('Chek PDF tayyorlab boʻlmadi', 'error');
+            return;
+          }
+          const dStr = typeof receiptFileDate === 'function' ? receiptFileDate() : Date.now();
+          const fname = `kvitansiya-uznoz-${dStr}.pdf`;
+          const caption = `To'lov kvitansiyasi (UZNOZ)\n+998930004484 · @murox`;
+          await sharePdfViaOs(pdfBlob, fname, caption);
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Xatolik: ' + (err.message || err), 'error');
+        }
+      });
+
+    
+      document.getElementById('btnInsCopyTgMsg')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const text = (document.getElementById('insTgMsgPreview')?.value || '').trim() || (typeof buildInsTgMessage === 'function' ? buildInsTgMessage() : '');
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (err) {
+          const ta = document.getElementById('insTgMsgPreview');
+          if (ta) { ta.select(); document.execCommand('copy'); }
+        }
+        const orig = btn.textContent;
+        btn.textContent = '✓ Nusxalandi';
+        setTimeout(() => { btn.textContent = orig; }, 1400);
+        if (typeof showToast === 'function') showToast('Telegram xabar matni nusxalandi!', 'success');
+      });
+
     })();
   </script>
+
 </body>
 </html>
