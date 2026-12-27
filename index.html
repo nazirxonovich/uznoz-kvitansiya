@@ -1702,6 +1702,27 @@
     .uz-real3d-shade.is-prev {
       background: linear-gradient(270deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.12) 45%, rgba(15,23,42,0) 100%);
     }
+  
+    /* Compact & ergonomic Receipt / Print controls */
+    #accReceipt .p-4.sm\:p-5 { padding: 0.9rem 1rem !important; }
+    #accPrint .p-4.sm\:p-5 { padding: 0.9rem 1rem !important; }
+    #printCompSlider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border-radius: 9999px;
+      background: linear-gradient(135deg, #7c3aed, #d946ef);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+      cursor: grab; transition: transform 0.15s ease;
+    }
+    #printCompSlider::-webkit-slider-thumb:active { transform: scale(1.18); cursor: grabbing; }
+    #printCompSlider::-moz-range-thumb {
+      width: 18px; height: 18px; border-radius: 9999px;
+      background: linear-gradient(135deg, #7c3aed, #d946ef);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+      cursor: grab;
+    }
+
   </style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-studio-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30">
@@ -1907,7 +1928,7 @@
 
           <div>
             <label for="receiptRawInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">To'lov yoki chek matnini shu yerga tashlang</label>
-            <textarea id="receiptRawInput" rows="10" placeholder="TBC Nasiya / Paynet / Click / Uzum / OFD chek matnini bu yerga joylang..." class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 font-mono leading-relaxed"></textarea>
+            <textarea id="receiptRawInput" rows="7" placeholder="TBC Nasiya / Paynet / Click / Uzum / OFD chek matnini bu yerga joylang..." class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 font-mono leading-relaxed"></textarea>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-studio-850 border border-slate-200/80 dark:border-slate-800 text-xs">
@@ -1939,23 +1960,29 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button id="btnDownloadReceiptPng" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-600 text-white shadow-sm transition">
+            <button id="btnOpenReceiptPdf" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md active:scale-[0.98] transition">
+              👁 PDF ochish
+            </button>
+            <button id="btnDownloadReceiptPdf" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-md active:scale-[0.98] transition">
+              📥 PDF yuklash
+            </button>
+            <button id="btnDownloadReceiptPng" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-blue-700 hover:bg-blue-600 text-white shadow-sm active:scale-[0.98] transition">
               🖼️ PNG yuklash
             </button>
-            <button id="btnDownloadReceiptPdf" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition">
-              📄 PDF ochish
+            <button id="btnCopyReceiptJpg" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-sm active:scale-[0.98] transition">
+              📋 JPG nusxa
             </button>
-            <button id="btnPrintReceipt" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
-              🖨️ Chop etish (A4 ¼)
+            <button id="btnPrintReceipt" type="button" class="hidden" aria-hidden="true" tabindex="-1">
+              Chop etish
             </button>
-            <button id="btnReceiptTg" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-sm transition">
+            <button id="btnReceiptTg" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500 hover:bg-sky-600 text-white shadow-sm active:scale-[0.98] transition">
               ✈️ Telegram
             </button>
-            <button id="btnReceiptWa" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+            <button id="btnReceiptWa" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-[0.98] transition">
               💬 WhatsApp
             </button>
-            <button id="btnCopyReceiptImg" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-600 hover:bg-slate-500 text-white shadow-sm transition">
-              Tozalash
+            <button id="btnCopyReceiptImg" type="button" class="col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-600/90 hover:bg-slate-500 text-white shadow-sm active:scale-[0.98] transition">
+              🗑 Tozalash
             </button>
           </div>
         </div>
@@ -5775,21 +5802,32 @@ updatePreview();
               <button id="btnPrintComp1M" type="button" class="py-1.5 rounded-lg font-bold bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-200 hover:bg-sky-600 hover:text-white transition" title="PDF hajmini 1 MB gacha siqish">≤ 1 MB</button>
               <button id="btnPrintComp500K" type="button" class="py-1.5 rounded-lg font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 hover:bg-amber-600 hover:text-white transition" title="PDF hajmini 500 KB gacha siqish">≤ 500 KB</button>
             </div>
+            <div class="space-y-1 pt-0.5">
+              <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                <span>Surib hajm tanlang</span>
+                <b id="printCompSliderVal" class="text-violet-700 dark:text-violet-300 tabular-nums">500 KB</b>
+              </div>
+              <input id="printCompSlider" type="range" min="50" max="2500" step="10" value="500" title="PDF hajmini surib o'zgartirish" class="w-full h-2 rounded-lg cursor-pointer accent-violet-600 bg-slate-300/80 dark:bg-slate-700" />
+              <div class="flex justify-between text-[9px] text-slate-400 font-semibold tabular-nums">
+                <span>50 KB</span><span>500 KB</span><span>1 MB</span><span>2.5 MB</span>
+              </div>
+            </div>
             <div class="flex items-center gap-1.5">
               <div class="flex-1 flex items-center rounded-lg border border-violet-300 dark:border-violet-500/40 bg-white dark:bg-studio-900 px-2 py-1">
-                <input id="printCompCustomKb" type="number" min="20" max="50000" step="10" placeholder="Masalan: 300" title="Kerakli PDF hajmini KB da kiriting (masalan: 300)" class="w-full text-[11px] font-bold tabular-nums bg-transparent outline-none text-slate-800 dark:text-slate-100" />
+                <input id="printCompCustomKb" type="number" min="20" max="50000" step="10" value="500" placeholder="Masalan: 300" title="Kerakli PDF hajmini KB da kiriting (masalan: 300)" class="w-full text-[11px] font-bold tabular-nums bg-transparent outline-none text-slate-800 dark:text-slate-100" />
                 <span class="text-[10px] font-bold text-slate-400 pl-1">KB</span>
               </div>
-              <button id="btnPrintCompCustom" type="button" class="px-3.5 py-1.5 rounded-lg font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-sm transition active:scale-95 shrink-0" title="Kiritilgan KB gacha siqish">Siqish</button>
+              <button id="btnPrintCompCustom" type="button" class="px-3.5 py-1.5 rounded-lg font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-sm transition active:scale-95 shrink-0" title="Tanlangan KB gacha siqish">Siqish</button>
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btnPrintSavePdf" type="button" class="uz-btn-glow px-3 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md active:scale-[0.98] transition">👁 PDF ochish</button>
-            <button id="btnPrintOpenPdf" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm active:scale-[0.98] transition">👁 PDF ochish</button>
-            <button id="btnPrintDirect" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white shadow-sm active:scale-[0.98] transition">🖨 Chop etish</button>
-            <button id="btnPrintSavePng" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm active:scale-[0.98] transition">🖼 Joriy PNG</button>
+          <!-- Action Buttons: PDF ochish, PNG yuklash, JPG nusxa -->
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btnPrintSavePdf" type="button" class="hidden" aria-hidden="true" tabindex="-1">PDF</button>
+            <button id="btnPrintOpenPdf" type="button" class="uz-btn-glow px-2.5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md active:scale-[0.98] transition">👁 PDF ochish</button>
+            <button id="btnPrintDirect" type="button" class="hidden" aria-hidden="true" tabindex="-1">Chop etish</button>
+            <button id="btnPrintSavePng" type="button" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold bg-sky-600 hover:bg-sky-500 text-white shadow-md active:scale-[0.98] transition">🖼 PNG yuklash</button>
+            <button id="btnPrintCopyJpg" type="button" class="px-2.5 py-2.5 rounded-xl text-xs font-extrabold bg-amber-600 hover:bg-amber-500 text-white shadow-md active:scale-[0.98] transition">📋 JPG nusxa</button>
           </div>
         </div>
 
@@ -11405,22 +11443,34 @@ Xarid cheki`;
         showToast('Chek PNG shaklida yuklandi!', 'success');
       }, 'image/png');
     });
-    $('btnDownloadReceiptPdf').addEventListener('click', async () => {
+    async function buildReceiptPdfBlobWithLinks() {
       renderReceiptPreview();
       const canvas = renderReceiptToCanvas();
       const jpegBlob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.94));
       if (!jpegBlob) {
         showToast('PDF tayyorlab boʻlmadi', 'error');
-        return;
+        return null;
       }
       const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-      const pdfBlob = buildSingleImagePdfBlob(jpegBytes, canvas.width, canvas.height, [
+      return buildSingleImagePdfBlob(jpegBytes, canvas.width, canvas.height, [
         { x: 112 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 300 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'tel:+998934094440' },
         { x: 420 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 300 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'https://t.me/uznoz' },
         { x: 725 / 1240 * 297.64, y: 110 / 1748 * 419.53, w: 430 / 1240 * 297.64, h: 48 / 1748 * 419.53, url: 'https://instagram.com/nazirxonovich' }
       ]);
-      openPdfBlob(pdfBlob, `kvitansiya-uznoz-${receiptFileDate()}.pdf`);
-      showToast('Chek PDF ochildi!', 'success');
+    }
+    if ($('btnOpenReceiptPdf')) {
+      $('btnOpenReceiptPdf').addEventListener('click', async () => {
+        const pdfBlob = await buildReceiptPdfBlobWithLinks();
+        if (!pdfBlob) return;
+        openPdfBlob(pdfBlob, `kvitansiya-uznoz-${receiptFileDate()}.pdf`);
+        showToast('Chek PDF ochildi!', 'success');
+      });
+    }
+    $('btnDownloadReceiptPdf').addEventListener('click', async () => {
+      const pdfBlob = await buildReceiptPdfBlobWithLinks();
+      if (!pdfBlob) return;
+      downloadPdfBlob(pdfBlob, `kvitansiya-uznoz-${receiptFileDate()}.pdf`);
+      showToast('Chek PDF yuklab olindi!', 'success');
     });
     $('btnCopyReceiptImg').addEventListener('click', () => {
       $('receiptRawInput').value = '';
@@ -15260,6 +15310,11 @@ Xarid cheki`;
         ['#accCalc h2', 'Kalkulyator (Hisob tarixi bilan)', 'Калькулятор (с историей и суммой)'],
         ['#btnPrintSavePdf', '👁 PDF ochish', '👁 Открыть PDF'],
         ['#btnPrintOpenPdf', '👁 PDF ochish', '👁 Открыть PDF'],
+        ['#btnOpenReceiptPdf', '👁 PDF ochish', '👁 Открыть PDF'],
+        ['#btnDownloadReceiptPdf', '📥 PDF yuklash', '📥 Скачать PDF'],
+        ['#btnPrintSavePng', '🖼 PNG yuklash', '🖼 Скачать PNG'],
+        ['#btnCopyReceiptJpg', '📋 JPG nusxa', '📋 Копировать JPG'],
+        ['#btnPrintCopyJpg', '📋 JPG nusxa', '📋 Копировать JPG'],
         ['#btnPrintDirect', '🖨 Chop etish', '🖨 Печать'],
         ['#btnPrintSavePng', '🖼 Joriy PNG', '🖼 Текущий PNG'],
         ['#btnPrintLiveScan', '📸 Jonli skaner', '📸 Живой сканер'],
@@ -15462,8 +15517,7 @@ Xarid cheki`;
         const total = ((Math.floor(sec) % 86400) + 86400) % 86400;
         const h = Math.floor(total / 3600);
         const m = Math.floor((total % 3600) / 60);
-        const s = total % 60;
-        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
       }
       function cleanTime(s) {
         const m = String(s || '').match(/(\d{1,2}:\d{2})/);
@@ -16993,6 +17047,142 @@ Xarid cheki`;
       }, true);
       // Initial pill alignment
       setTimeout(() => syncStudioPill(window._uzPrintPhotoTab || 'print'), 120);
+    
+      // === PDF Compression Range Slider Sync ===
+      const compSlider = document.getElementById('printCompSlider');
+      const compSliderVal = document.getElementById('printCompSliderVal');
+      const compCustomInp = document.getElementById('printCompCustomKb');
+      const compQSel = document.getElementById('printPdfQuality');
+      const fmtKbMb = (kb) => kb >= 1024 ? `${(kb / 1024).toFixed(kb % 1024 === 0 ? 0 : 1)} MB` : `${Math.round(kb)} KB`;
+      if (compSlider && compSliderVal) {
+        const applySliderUi = (kb, syncQuality) => {
+          const v = Math.max(50, Math.min(2500, Number(kb) || 500));
+          compSlider.value = String(v);
+          compSliderVal.textContent = fmtKbMb(v);
+          if (compCustomInp && document.activeElement !== compCustomInp) {
+            compCustomInp.value = String(Math.round(v));
+          }
+          if (syncQuality && compQSel) {
+            let q = '0.80';
+            if (v >= 1200) q = '0.98';
+            else if (v >= 850) q = '0.92';
+            else if (v >= 450) q = '0.80';
+            else q = '0.58';
+            if (compQSel.value !== q) {
+              compQSel.value = q;
+              compQSel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          }
+        };
+        compSlider.addEventListener('input', () => {
+          const v = Number(compSlider.value) || 500;
+          compSliderVal.textContent = fmtKbMb(v);
+          if (compCustomInp) compCustomInp.value = String(Math.round(v));
+          const estEl = document.getElementById('printPdfSizeEst');
+          if (estEl) estEl.textContent = `~${fmtKbMb(v)}`;
+        });
+        compSlider.addEventListener('change', () => {
+          applySliderUi(compSlider.value, true);
+        });
+        if (compCustomInp) {
+          compCustomInp.addEventListener('input', () => {
+            const v = Number(compCustomInp.value);
+            if (Number.isFinite(v) && v >= 20) {
+              compSliderVal.textContent = fmtKbMb(v);
+              compSlider.value = String(Math.max(50, Math.min(2500, v)));
+            }
+          });
+        }
+        const presetSync = [
+          ['btnPrintCompHigh', 1500],
+          ['btnPrintComp1M', 1024],
+          ['btnPrintComp500K', 500],
+        ];
+        presetSync.forEach(([id, kb]) => {
+          const b = document.getElementById(id);
+          if (b) b.addEventListener('click', () => applySliderUi(kb, false));
+        });
+      }
+
+    
+      // === Copy Canvas as JPG Helper ===
+      async function copyCanvasAsJpg(srcCanvas, fallbackName) {
+        if (!srcCanvas || !srcCanvas.width || !srcCanvas.height) {
+          if (typeof showToast === 'function') showToast('Avval surat yoki chek tayyorlang', 'warning');
+          return;
+        }
+        const flat = document.createElement('canvas');
+        flat.width = srcCanvas.width;
+        flat.height = srcCanvas.height;
+        const fctx = flat.getContext('2d');
+        fctx.fillStyle = '#ffffff';
+        fctx.fillRect(0, 0, flat.width, flat.height);
+        fctx.drawImage(srcCanvas, 0, 0);
+
+        const jpgBlob = await new Promise(res => flat.toBlob(res, 'image/jpeg', 0.92));
+        if (!jpgBlob) {
+          if (typeof showToast === 'function') showToast('JPG tayyorlab boʻlmadi', 'error');
+          return;
+        }
+
+        let copied = false;
+        if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/jpeg': jpgBlob })]);
+            copied = true;
+          } catch (e1) {
+            try {
+              const imgUrl = URL.createObjectURL(jpgBlob);
+              const img = new Image();
+              await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = imgUrl; });
+              URL.revokeObjectURL(imgUrl);
+              const tmp = document.createElement('canvas');
+              tmp.width = flat.width; tmp.height = flat.height;
+              tmp.getContext('2d').drawImage(img, 0, 0);
+              const pngBlob = await new Promise(res => tmp.toBlob(res, 'image/png'));
+              if (pngBlob) {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+                copied = true;
+              }
+            } catch (e2) {}
+          }
+        }
+
+        if (copied) {
+          if (typeof showToast === 'function') showToast('JPG sifatida nusxa olindi!', 'success');
+        } else {
+          const url = URL.createObjectURL(jpgBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fallbackName;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          if (typeof showToast === 'function') showToast('Brauzer nusxalashni chekladi — JPG yuklab olindi', 'info');
+        }
+      }
+
+      const btnCopyRcpJpg = document.getElementById('btnCopyReceiptJpg');
+      if (btnCopyRcpJpg) {
+        btnCopyRcpJpg.addEventListener('click', () => {
+          try {
+            if (typeof renderReceiptPreview === 'function') renderReceiptPreview();
+            const c = typeof renderReceiptToCanvas === 'function' ? renderReceiptToCanvas() : null;
+            const dStr = typeof receiptFileDate === 'function' ? receiptFileDate() : Date.now();
+            copyCanvasAsJpg(c, `kvitansiya-uznoz-${dStr}.jpg`);
+          } catch (err) {
+            if (typeof showToast === 'function') showToast('Xatolik: ' + (err.message || err), 'error');
+          }
+        });
+      }
+
+      const btnCopyPrtJpg = document.getElementById('btnPrintCopyJpg');
+      if (btnCopyPrtJpg) {
+        btnCopyPrtJpg.addEventListener('click', () => {
+          const c = document.getElementById('printPreviewCanvas');
+          copyCanvasAsJpg(c, `uznoz-sahifa-${Date.now()}.jpg`);
+        });
+      }
+
     })();
   </script>
 </body>
