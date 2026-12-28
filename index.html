@@ -9,13 +9,13 @@
   <meta name="theme-color" content="#6366f1" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&family=Manrope:wght@400..800&family=Rubik:wght@400..800&family=Source+Serif+4:wght@400..700&family=Unbounded:wght@500..800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&family=Manrope:wght@400..800&family=Rubik:wght@400..800&family=Source+Serif+4:wght@400..700&family=Unbounded:wght@500..800&family=Geologica:wght@400..800&family=Nunito:wght@400..900&family=Oswald:wght@400..700&display=swap" />
   <script>
     // Saqlangan interfeys uslubini sahifa chizilishidan oldin qo'llash
     (function () {
       var st = 'glass';
       try { st = localStorage.getItem('uz_ui_style') || 'glass'; } catch (e) {}
-      if (['glass', 'linear', 'vercel', 'stripe', 'notion', 'arc'].indexOf(st) < 0) st = 'glass';
+      if (['glass', 'linear', 'vercel', 'stripe', 'notion', 'arc', 'lab', 'eagle'].indexOf(st) < 0) st = 'glass';
       document.documentElement.dataset.uiStyle = st;
     })();
     // Ranglar CSS o'zgaruvchilari orqali: har bir uslub o'z palitrasini beradi
@@ -2000,6 +2000,17 @@
     body.uz-no-anim .uz-toast-bar { animation: none !important; }
 
   
+    /* Suv eslatmasi oynasi: har doim ekran ichida, pastki panel ustida */
+    #waterPopover {
+      position: fixed !important;
+      left: 12px !important;
+      right: auto !important;
+      top: auto !important;
+      bottom: 62px !important;
+      width: 256px !important;
+      max-width: calc(100vw - 24px) !important;
+    }
+
     /* === Smartphone-First Responsive Ergonomics === */
     @media (max-width: 640px) {
       header { padding-left: 10px !important; padding-right: 10px !important; }
@@ -2443,7 +2454,138 @@ html[data-ui-style=arc][data-ui-style]:not(#_) main{gap:10px}
 html.dark[data-ui-style=arc][data-ui-style]:not(#_) #uzBottomDock{--dk:#33206e}
 }
 
-  </style>
+  html[data-ui-style="lab"]{--c-slate-50:243 248 254;--c-slate-100:234 240 247;--c-slate-200:219 227 236;--c-slate-300:196 206 218;--c-slate-400:145 160 178;--c-slate-500:103 122 146;--c-slate-600:75 97 125;--c-slate-700:56 80 110;--c-slate-800:37 64 96;--c-slate-900:23 51 85;--c-slate-950:10 39 75;--c-indigo-50:239 244 250;--c-indigo-100:225 236 247;--c-indigo-200:194 216 239;--c-indigo-300:149 187 227;--c-indigo-400:93 151 212;--c-indigo-500:53 125 201;--c-indigo-600:31 111 196;--c-indigo-700:26 93 164;--c-indigo-800:20 73 129;--c-indigo-900:15 55 98;--c-indigo-950:9 35 62;--c-violet-50:239 244 250;--c-violet-100:225 236 247;--c-violet-200:194 216 239;--c-violet-300:149 187 227;--c-violet-400:93 151 212;--c-violet-500:53 125 201;--c-violet-600:31 111 196;--c-violet-700:26 93 164;--c-violet-800:20 73 129;--c-violet-900:15 55 98;--c-violet-950:9 35 62;--c-purple-50:239 244 250;--c-purple-100:225 236 247;--c-purple-200:194 216 239;--c-purple-300:149 187 227;--c-purple-400:93 151 212;--c-purple-500:53 125 201;--c-purple-600:31 111 196;--c-purple-700:26 93 164;--c-purple-800:20 73 129;--c-purple-900:15 55 98;--c-purple-950:9 35 62;--c-fuchsia-50:239 244 250;--c-fuchsia-100:225 236 247;--c-fuchsia-200:194 216 239;--c-fuchsia-300:149 187 227;--c-fuchsia-400:93 151 212;--c-fuchsia-500:53 125 201;--c-fuchsia-600:31 111 196;--c-fuchsia-700:26 93 164;--c-fuchsia-800:20 73 129;--c-fuchsia-900:15 55 98;--c-fuchsia-950:9 35 62;--c-sky-50:239 244 250;--c-sky-100:225 236 247;--c-sky-200:194 216 239;--c-sky-300:149 187 227;--c-sky-400:93 151 212;--c-sky-500:53 125 201;--c-sky-600:31 111 196;--c-sky-700:26 93 164;--c-sky-800:20 73 129;--c-sky-900:15 55 98;--c-sky-950:9 35 62;--c-cyan-50:239 244 250;--c-cyan-100:225 236 247;--c-cyan-200:194 216 239;--c-cyan-300:149 187 227;--c-cyan-400:93 151 212;--c-cyan-500:53 125 201;--c-cyan-600:31 111 196;--c-cyan-700:26 93 164;--c-cyan-800:20 73 129;--c-cyan-900:15 55 98;--c-cyan-950:9 35 62;--c-blue-50:239 244 250;--c-blue-100:225 236 247;--c-blue-200:194 216 239;--c-blue-300:149 187 227;--c-blue-400:93 151 212;--c-blue-500:53 125 201;--c-blue-600:31 111 196;--c-blue-700:26 93 164;--c-blue-800:20 73 129;--c-blue-900:15 55 98;--c-blue-950:9 35 62;--c-studio-950:10 39 75;--c-studio-900:15 54 102;--c-studio-850:12 46 89;--c-studio-800:23 70 128;--c-studio-700:43 90 145;}
+.uz-lab{display:none}
+@media screen{html[data-ui-style=lab][data-ui-style]:not(#_){--bg:#eef4fb;--sf:#ffffff;--sf2:#e6effa;--in:#fff;--ink:#0d2f5c;--mu:#46658c;--ln:#a9c4e4;--ln2:#7ea4d1;--hv:#dbe8f7;--ac:#0d4f9e;--ac2:#093a76;--on:#fff;--mk:#c2410c;--grid:rgba(13,79,158,.10);--grid2:rgba(13,79,158,.2);--body-bg:repeating-linear-gradient(0deg,var(--grid2) 0 1px,transparent 1px 120px),repeating-linear-gradient(90deg,var(--grid2) 0 1px,transparent 1px 120px),repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 24px),var(--bg);--R:0;--r:2px;--rp:2px;--font:'Inter',system-ui,sans-serif;--fh:'Geologica','Inter',sans-serif;--hdb:1px solid var(--ln2);--dkb:1px solid var(--ln2);--smt:64px}
+html[data-ui-style=lab][data-ui-style]:not(#_) #mainBrandTitle{font-family:var(--fh)}
+html[data-ui-style=lab][data-ui-style]:not(#_) main{display:grid;grid-template-columns:330px minmax(0, 1fr);gap:0 22px;align-items:start;padding-top:18px !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) main>*{margin-top:0 !important;margin-bottom:0 !important;grid-column:2}
+html[data-ui-style=lab][data-ui-style]:not(#_) main>.uz-lab{display:block;grid-column:1;grid-row:1/span 30;position:sticky;top:66px}
+html[data-ui-style=lab][data-ui-style]:not(#_) main>nav{display:none !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-box{background:var(--sf);border:1px solid var(--ln2);padding:18px}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-box h2{font-family:var(--fh);font-size:30px;line-height:1;font-weight:700;letter-spacing:-0.03em}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-role{font-size:12px;color:var(--mu);margin-top:5px}
+html[data-ui-style=lab][data-ui-style]:not(#_) #uzLabWave{display:block;width:100%;height:92px;margin:14px 0 12px;border-block:1px dashed var(--ln2)}
+html[data-ui-style=lab][data-ui-style]:not(#_) #uzLabSay{min-height:66px;font-size:15px;line-height:1.45;font-weight:500}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-ctl button{flex:1 1 auto;padding:9px 12px;font-size:12px;font-weight:600;border:1px solid var(--ln2);border-radius:2px;background:var(--sf2);color:var(--ink)}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-ctl button:hover{background:var(--hv)}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-ctl button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-note{font-size:11px;line-height:1.4;color:var(--mu);margin-top:10px}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list{display:grid;border:1px solid var(--ln2);border-top:0;background:var(--sf)}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list button{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:10px 18px;font-size:13px;font-weight:500;border-bottom:1px solid var(--ln)}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list button:last-child{border-bottom:0}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list button:hover{background:var(--hv)}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list span:last-child{color:var(--mu);font-variant-numeric:tabular-nums}
+html[data-ui-style=lab][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc){margin-bottom:14px !important;border-color:var(--ln2) !important;overflow:visible;position:relative}
+html[data-ui-style=lab][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc)::after{content:"";position:absolute;inset:-5px;pointer-events:none;--c:var(--mk);background:linear-gradient(var(--c), var(--c)) 0 0/16px 2px,linear-gradient(var(--c), var(--c)) 0 0/2px 16px,linear-gradient(var(--c), var(--c)) 100% 0/16px 2px,linear-gradient(var(--c), var(--c)) 100% 0/2px 16px,linear-gradient(var(--c), var(--c)) 0 100%/16px 2px,linear-gradient(var(--c), var(--c)) 0 100%/2px 16px,linear-gradient(var(--c), var(--c)) 100% 100%/16px 2px,linear-gradient(var(--c), var(--c)) 100% 100%/2px 16px;background-repeat:no-repeat;opacity:0;transition:opacity .18s}
+html[data-ui-style=lab][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):hover::after,html[data-ui-style=lab][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc).acc-open::after{opacity:1}
+html[data-ui-style=lab][data-ui-style]:not(#_) button[data-acc-toggle]{padding:16px 18px !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) button[data-acc-toggle] h2{font-size:17px !important;font-weight:600;letter-spacing:-0.015em}
+html[data-ui-style=lab][data-ui-style]:not(#_) button[data-acc-toggle] p{font-size:12.5px !important;margin-top:3px}
+html[data-ui-style=lab][data-ui-style]:not(#_) button[data-acc-toggle] .uz-ios-icon{background:rgba(0,0,0,0) !important;color:var(--ac) !important;border:1px dashed var(--ln2);border-radius:0 !important;width:46px !important;height:46px !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) button[data-acc-toggle] .uz-ios-icon svg{width:26px;height:26px;stroke-width:1.5}
+html[data-ui-style=lab][data-ui-style]:not(#_) button[data-acc-toggle] span.sm\:inline-flex{background:rgba(0,0,0,0) !important;border:0 !important;border-bottom:1px solid var(--mk) !important;border-radius:0;color:var(--mu) !important;font-weight:500;padding:1px 0}
+html[data-ui-style=lab][data-ui-style]:not(#_) .acc-open>button[data-acc-toggle]{background:var(--sf2) !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) .acc-body :is(button,label,a).text-white:not([style*=background]):not(.uz-tab-track>*){background:var(--ac) !important;color:var(--on) !important;border-color:var(--ac) !important;box-shadow:none !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) .acc-body :is(button,label,a).text-white:not([style*=background]):not(.uz-tab-track>*):hover{background:var(--ac2) !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) #uzLabFlash{position:fixed;inset:48px 0 auto;height:2px;background:var(--mk);z-index:70;pointer-events:none;animation:uzLabScan .9s cubic-bezier(0.3, 0, 0.2, 1) both}
+}
+@media screen and (max-width: 1100px){html[data-ui-style=lab][data-ui-style]:not(#_) main{grid-template-columns:minmax(0, 1fr)}
+html[data-ui-style=lab][data-ui-style]:not(#_) main>*{grid-column:1}
+html[data-ui-style=lab][data-ui-style]:not(#_) main>.uz-lab{position:static;grid-row:auto;margin-bottom:18px !important}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list{grid-template-columns:1fr 1fr}
+html[data-ui-style=lab][data-ui-style]:not(#_) .uz-lab-list button{padding:9px 12px}
+html[data-ui-style=lab][data-ui-style]:not(#_) #uzLabSay{min-height:44px}
+}
+@media screen{html.dark[data-ui-style=lab][data-ui-style]:not(#_){--bg:#0b2c55;--sf:#0f3666;--sf2:#0c2e59;--in:#0a274b;--ink:#eaf3ff;--mu:#a9c6e8;--ln:#2b5a91;--ln2:#4b7db8;--hv:#174680;--ac:#cfe4ff;--ac2:#ffffff;--on:#0b2c55;--mk:#ffc94d;--grid:rgba(190,220,255,.055);--grid2:rgba(190,220,255,.12)}
+}
+@keyframes uzLabScan{from{transform:translateY(0);opacity:1}
+to{transform:translateY(calc(100vh - 100px));opacity:0}
+}
+body.uz-no-anim #uzLabFlash{display:none}
+@media(prefers-reduced-motion: reduce){#uzLabFlash{display:none}
+}
+
+body.uz-no-anim .uz-flags i{animation:none !important}
+@media(prefers-reduced-motion: reduce){.uz-flags i,section[id^=acc],#accEditor{animation:none !important}
+}
+
+html[data-ui-style="eagle"]{--c-slate-50:252 247 238;--c-slate-100:243 239 231;--c-slate-200:227 226 219;--c-slate-300:203 206 200;--c-slate-400:150 161 158;--c-slate-500:106 125 124;--c-slate-600:77 100 101;--c-slate-700:58 84 86;--c-slate-800:39 68 71;--c-slate-900:24 56 60;--c-slate-950:10 44 49;--c-indigo-50:250 242 238;--c-indigo-100:247 231 223;--c-indigo-200:238 205 190;--c-indigo-300:226 168 142;--c-indigo-400:211 122 82;--c-indigo-500:200 89 39;--c-indigo-600:194 71 15;--c-indigo-700:162 59 12;--c-indigo-800:128 46 9;--c-indigo-900:97 35 7;--c-indigo-950:62 22 4;--c-violet-50:250 242 238;--c-violet-100:247 231 223;--c-violet-200:238 205 190;--c-violet-300:226 168 142;--c-violet-400:211 122 82;--c-violet-500:200 89 39;--c-violet-600:194 71 15;--c-violet-700:162 59 12;--c-violet-800:128 46 9;--c-violet-900:97 35 7;--c-violet-950:62 22 4;--c-purple-50:250 242 238;--c-purple-100:247 231 223;--c-purple-200:238 205 190;--c-purple-300:226 168 142;--c-purple-400:211 122 82;--c-purple-500:200 89 39;--c-purple-600:194 71 15;--c-purple-700:162 59 12;--c-purple-800:128 46 9;--c-purple-900:97 35 7;--c-purple-950:62 22 4;--c-fuchsia-50:250 242 238;--c-fuchsia-100:247 231 223;--c-fuchsia-200:238 205 190;--c-fuchsia-300:226 168 142;--c-fuchsia-400:211 122 82;--c-fuchsia-500:200 89 39;--c-fuchsia-600:194 71 15;--c-fuchsia-700:162 59 12;--c-fuchsia-800:128 46 9;--c-fuchsia-900:97 35 7;--c-fuchsia-950:62 22 4;--c-studio-950:10 44 49;--c-studio-900:18 64 70;--c-studio-850:13 54 60;--c-studio-800:26 80 85;--c-studio-700:43 104 108;}
+.uz-city{display:none}
+@media screen{html[data-ui-style=eagle][data-ui-style]:not(#_){--sky1:#8ccfca;--sky2:#ffe1b8;--sky3:#ffb98a;--bg:#f3e9da;--body-bg:var(--bg);--sf:#fffaf1;--sf2:#f6ecdc;--in:#fff;--ink:#12383a;--mu:#53696a;--ln:#e2d2b9;--ln2:#c2ab88;--hv:#efe0c8;--ac:#c2470f;--ac2:#96350a;--on:#fff;--far:#9fc4b8;--mid:#4f8584;--tw:#1d5054;--off:#2f6a6c;--lit:#ffd27a;--post:#12383a;--R:6px;--r:8px;--rp:8px;--font:'Inter',system-ui,sans-serif;--fh:'Oswald','Inter',sans-serif;--hdb:0;--dkb:0;--smt:112px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) header{--hd:var(--sky1)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) #uzBottomDock{--dk:var(--tw);--dki:#fff;--dkl:rgba(255,255,255,.32)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) #uzBottomDock button:not(#uiStylePopover *):not(#waterPopover *):hover{background:var(--lit) !important;color:#12383a !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) #mainBrandTitle{font-family:var(--fh);font-weight:600;font-size:18px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main{max-width:1500px !important;padding-top:0 !important;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:62px 30px;padding-bottom:60px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main>*{margin-top:0 !important;margin-bottom:0 !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main>nav{order:-3;grid-column:1/-1;top:48px !important;background:var(--sky1) !important;margin-bottom:-62px !important;justify-content:center}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main>nav button[data-jump-acc]{font-family:var(--fh);font-size:14.5px;font-weight:500;padding:7px 14px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main>nav button[data-jump-acc]:hover{background:rgba(255,255,255,.35) !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main>nav button[data-jump-acc].jump-active{background:var(--ac) !important;color:var(--on) !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-city{display:block;order:-2;grid-column:1/-1;position:relative;height:400px;width:100vw;margin:0 calc(50% - 50vw) !important;padding:0;border:0;overflow:hidden;cursor:pointer;background:linear-gradient(180deg, var(--sky1), var(--sky2) 62%, var(--sky3))}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-city .far{position:absolute;inset:0;width:100%;height:100%}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers{position:absolute;inset:auto 0 0;margin:auto;width:min(1120px,96vw);height:62%;display:flex;align-items:flex-end;justify-content:space-between}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers i{position:relative;font-style:normal;width:10.4%;height:var(--h);background:var(--tw)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers i::before{content:"";position:absolute;inset:16px 14% 0;--w:var(--off);background:repeating-linear-gradient(180deg, var(--w) 0 9px, transparent 9px 21px);-webkit-mask:repeating-linear-gradient(90deg, #000 0 22%, transparent 22% 39%);mask:repeating-linear-gradient(90deg, #000 0 22%, transparent 22% 39%)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers i::after{content:"";position:absolute;left:50%;bottom:100%;width:46%;height:12px;transform:translateX(-50%);border:solid var(--tw);border-width:0 4px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers b{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);font-family:var(--fh);font-weight:700;font-size:clamp(28px,6vw,82px);line-height:1;color:rgba(0,0,0,0);-webkit-text-stroke:1.5px var(--mid)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers i.on::before{--w:var(--lit)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers i.on b{color:var(--sign, #c2470f);-webkit-text-stroke:0;animation:uzNeon .55s steps(1) both}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-city .eagle{position:absolute;left:0;top:0;width:330px;height:240px;overflow:visible;opacity:0;will-change:transform}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-city .wing{transform-box:view-box;transform-origin:150px 128px;animation:uzFlap .95s ease-in-out infinite alternate}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-city .wing.back{animation-delay:-0.12s}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main:has(>.acc-open) .uz-city{height:190px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main:has(>.acc-open) .uz-city .uz-towers{width:min(680px,96vw)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main:has(>.acc-open) .uz-city .uz-towers b{font-size:clamp(24px,4vw,44px)}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc){position:relative;overflow:visible;border:5px solid var(--post) !important;box-shadow:none !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc)::after{content:"";position:absolute;left:16%;right:16%;top:calc(100% + 5px);height:40px;pointer-events:none;background:linear-gradient(var(--post), var(--post)) 0 0/10px 100%,linear-gradient(var(--post), var(--post)) 100% 0/10px 100%,linear-gradient(var(--post), var(--post)) 0 16px/100% 4px;background-repeat:no-repeat}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc).acc-open{grid-column:1/-1;order:-1}
+html[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle]{overflow:visible !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle]::after{content:"";position:absolute;left:12%;right:12%;top:-17px;height:14px;pointer-events:none;background:radial-gradient(circle at 50% 100%, var(--lamp, var(--ln2)) 0 8px, transparent 8.5px) 0 0/33.33% 100%}
+html[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle] h2{font-weight:600 !important;letter-spacing:0}
+html[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle] .uz-ios-icon{background:var(--tw) !important;color:var(--lit) !important;border-radius:50% !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle] span.sm\:inline-flex{background:rgba(0,0,0,0) !important;color:var(--mu) !important;border:1px solid var(--ln2) !important;border-radius:4px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle]:hover,html[data-ui-style=eagle][data-ui-style]:not(#_) .acc-open>button[data-acc-toggle]{--lamp:#ffb52e;background:linear-gradient(180deg, rgba(255, 190, 80, 0.36), transparent 78%) !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle]{min-height:150px;padding:24px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle]>div:first-child{gap:20px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] .uz-ios-icon{width:68px !important;height:68px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] .uz-ios-icon svg{width:32px;height:32px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle]>div:last-child{align-self:flex-start}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] h2{font-size:25px !important;line-height:1.18;white-space:normal}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] p{white-space:normal;font-size:13.5px !important;line-height:1.45;margin-top:6px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .acc-open>button[data-acc-toggle] h2{font-size:21px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .acc-body :is(button,label,a).text-white:not([style*=background]):not(.uz-tab-track>*){background:var(--ac) !important;color:var(--on) !important;border-color:rgba(0,0,0,0) !important;box-shadow:none !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .acc-body :is(button,label,a).text-white:not([style*=background]):not(.uz-tab-track>*):hover{background:var(--ac2) !important}
+}
+@media screen and (max-width: 767px){html[data-ui-style=eagle][data-ui-style]:not(#_) main{grid-template-columns:minmax(0, 1fr);gap:58px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) main>nav{justify-content:flex-start;margin-bottom:-58px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) .uz-city{height:270px}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle]{min-height:112px;padding:16px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] h2{font-size:19px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] .uz-ios-icon{width:50px !important;height:50px !important}
+html[data-ui-style=eagle][data-ui-style]:not(#_) :is(#accReceipt,#accAvia,#accEditor,#accPrint,#accInvite,#accCalc):not(.acc-open)>button[data-acc-toggle] .uz-ios-icon svg{width:24px;height:24px}
+}
+@media screen{html.dark[data-ui-style=eagle][data-ui-style]:not(#_){--sky1:#07282e;--sky2:#1a5a5c;--sky3:#e08a55;--bg:#0a3036;--sf:#124046;--sf2:#0d363c;--in:#0a2c31;--ink:#fff1dc;--mu:#a9c7c2;--ln:#245a5e;--ln2:#3f7d7e;--hv:#1a5055;--ac:#ff9a52;--ac2:#ffb47d;--on:#2b1204;--far:#1f6163;--mid:#3c8280;--tw:#051d21;--off:#12393d;--post:#03171a;--sign:#ffb25e}
+html.dark[data-ui-style=eagle][data-ui-style]:not(#_) .uz-towers i.on b{text-shadow:0 0 22px rgba(255,150,70,.75)}
+html.dark[data-ui-style=eagle][data-ui-style]:not(#_) button[data-acc-toggle] .uz-ios-icon{background:#07282e !important}
+html.dark[data-ui-style=eagle][data-ui-style]:not(#_) main>nav button[data-jump-acc]:hover{background:rgba(255,255,255,.12) !important}
+}
+@keyframes uzNeon{0%{opacity:1}
+18%{opacity:.15}
+32%{opacity:1}
+48%{opacity:.3}
+62%,100%{opacity:1}
+}
+@keyframes uzFlap{from{transform:scaleY(1)}
+to{transform:scaleY(0.38)}
+}
+body.uz-no-anim .uz-city *{animation:none !important}
+@media(prefers-reduced-motion: reduce){.uz-city *{animation:none !important}
+}
+
+</style>
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-studio-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30">
   <div class="uz-ambient-bg" aria-hidden="true"><div class="uz-ambient-orb uz-orb-a"></div><div class="uz-ambient-orb uz-orb-b"></div></div>
@@ -2593,6 +2735,33 @@ html.dark[data-ui-style=arc][data-ui-style]:not(#_) #uzBottomDock{--dk:#33206e}
     </nav>
 
     <!-- Sarlavha (faqat Stripe va Notion uslublarida ko'rinadi) -->
+    <!-- Yordamchi pulti (faqat Ustaxona uslubida ko'rinadi) -->
+    <aside class="uz-lab" aria-label="Yordamchi Ziyo">
+      <div class="uz-lab-box">
+        <h2>Зиё</h2>
+        <p class="uz-lab-role">Помощник мастерской</p>
+        <canvas id="uzLabWave" aria-hidden="true"></canvas>
+        <p id="uzLabSay" lang="ru" aria-live="polite"></p>
+        <div class="uz-lab-ctl">
+          <button id="btnLabStatus" type="button">Holatni ayt</button>
+          <button id="btnLabVoice" type="button" aria-pressed="true">Ovoz yoqiq</button>
+        </div>
+        <p id="uzLabNote" class="uz-lab-note" hidden></p>
+      </div>
+      <div class="uz-lab-list">
+        <button type="button" data-lab-go="accReceipt"><span>Chek</span><span>A5</span></button>
+        <button type="button" data-lab-go="accAvia"><span>Aviakassa</span><span>A4</span></button>
+        <button type="button" data-lab-go="accEditor"><span>MP3 va xitlar</span><span>MP3</span></button>
+        <button type="button" data-lab-go="accPrint"><span>Chop etish</span><span>A4</span></button>
+        <button type="button" data-lab-go="accPhoto"><span>Foto</span><span>102×152</span></button>
+        <button type="button" data-lab-go="accInvite"><span>Taklifnoma, e’lon</span><span>102×152, A4</span></button>
+        <button type="button" data-lab-go="accCalc"><span>Kalkulyator</span><span>so‘m</span></button>
+      </div>
+    </aside>
+    <!-- Shahar sahnasi (faqat Tungi burgut uslubida): bosilsa, qahramon qayta uchadi -->
+    <button id="uzCity" type="button" class="uz-city" aria-label="Jobirxon. Bosing, burgut yana uchadi">
+      <svg class="far" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1180" cy="120" r="46" fill="#fff1dc" opacity=".85"/><path d="M0 400V169h66V400zM64 400V207h71V400zM130 400V185h50V400zM191 400V244h52V400zM255 400V174h49V400zM314 400V286h59V400zM369 400V237h73V400zM438 400V279h61V400zM510 400V283h73V400zM595 400V169h53V400zM649 400V210h86V400zM747 400V217h49V400zM808 400V284h71V400zM880 400V219h48V400zM926 400V237h64V400zM988 400V275h80V400zM1080 400V219h65V400zM1160 400V277h57V400zM1229 400V209h82V400zM1311 400V278h69V400zM1391 400V282h91V400z" fill="var(--far)"/></svg><span class="uz-towers" aria-hidden="true"><i style="--h:74%"><b>J</b></i><i style="--h:56%"><b>O</b></i><i style="--h:84%"><b>B</b></i><i style="--h:62%"><b>I</b></i><i style="--h:78%"><b>R</b></i><i style="--h:52%"><b>X</b></i><i style="--h:70%"><b>O</b></i><i style="--h:60%"><b>N</b></i></span><svg class="eagle" viewBox="0 0 330 240" aria-hidden="true"><g class="wing back" opacity=".9"><g transform="translate(26 4)"><path d="M176 126C90 100 40 80 20 30C54 36 92 74 190 118z" fill="#a3521c"/><path d="M176 126C116 80 66 60 46 10C80 16 118 54 190 118z" fill="#a3521c"/><path d="M176 126C144 66 94 46 74 -4C108 2 146 40 190 118z" fill="#a3521c"/><path d="M176 126C174 60 124 40 104 -10C138 -4 176 34 190 118z" fill="#b9632a"/><path d="M176 126C204 64 154 44 134 -6C168 0 206 38 190 118z" fill="#b9632a"/><path d="M132 128C120 92 128 62 150 44c18 22 44 48 48 82z" fill="#8a4215"/></g></g><path d="M92 142 20 150l30 8-34 14 44 0 44-10z" fill="#f7e6c6"/><path d="M104 128C78 128 52 140 30 138l2 10c26 6 50 8 76 6z" fill="#0f7470"/><path d="M106 146c-24 8-44 20-66 20l3 10c26 0 48-8 72-18z" fill="#0b5c59"/><path d="M34 136 14 134l2 16 18 0zM42 165l-20 2 4 14 20-5z" fill="#f08a3c"/><path d="M96 126c28-14 82-16 118-2 10 12 6 26-8 32-34 10-78 12-108 2-12-10-12-24-2-32z" fill="#128580"/><path d="M118 156c28 6 60 4 88-2 6-3 10-7 11-12-30 8-68 10-104 4z" fill="#f7e6c6"/><path d="M196 136c26 4 54 6 78 0l3 11c-26 10-56 10-82 6z" fill="#128580"/><path d="M270 134l22-3c8 0 10 14 2 17l-20 1z" fill="#f08a3c"/><path d="M210 112c-22-2-44 4-60 16 16 2 28 0 40-4-10 8-22 12-34 14 24 6 46 2 58-10z" fill="#f08a3c"/><circle cx="230" cy="112" r="23" fill="#e9b588"/><path d="M207 112c-2-20 14-32 32-28 12 2 18 12 18 20-16-6-34-2-50 8z" fill="#f08a3c"/><path d="M224 86C212 74 196 70 184 74c8 4 12 8 14 14-8-2-14 0-20 6 12 0 24 4 32 10z" fill="#ffc65c"/><path d="M228 104h26c4 0 5 14-2 15h-20c-7 0-8-15-4-15z" fill="#12383a"/><path d="M236 107h14v5h-14z" fill="#8fe3da"/><path d="M208 110h21" stroke="#12383a" stroke-width="4"/><path d="M238 126c5 3 9 2 12-1" stroke="#7a3f1c" stroke-width="2.600" fill="none" stroke-linecap="round"/><circle cx="184" cy="146" r="12" fill="#ffc65c"/><path d="M187 139v9c0 5-7 5-8 1" stroke="#7a2c08" stroke-width="3" fill="none" stroke-linecap="round"/><g class="wing"><path d="M176 126C90 100 40 80 20 30C54 36 92 74 190 118z" fill="#f08a3c"/><path d="M176 126C116 80 66 60 46 10C80 16 118 54 190 118z" fill="#f08a3c"/><path d="M176 126C144 66 94 46 74 -4C108 2 146 40 190 118z" fill="#f08a3c"/><path d="M176 126C174 60 124 40 104 -10C138 -4 176 34 190 118z" fill="#f7a55a"/><path d="M176 126C204 64 154 44 134 -6C168 0 206 38 190 118z" fill="#f7a55a"/><path d="M132 128C120 92 128 62 150 44c18 22 44 48 48 82z" fill="#d96f24"/></g></svg>
+    </button>
     <div class="uz-hero">
       <h2 id="uzHeroTitle">Chek, chipta, foto va musiqa bitta oynada</h2>
       <p id="uzHeroText">Kerakli bo‘limni oching. Fayllaringiz shu qurilmada qayta ishlanadi.</p>
@@ -2672,10 +2841,6 @@ html.dark[data-ui-style=arc][data-ui-style]:not(#_) #uzBottomDock{--dk:#33206e}
             <button id="btnDownloadReceiptPdf" type="button" title="PDF yuklash" class="uz-ios-act-btn is-rose">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
               <span>PDF</span>
-            </button>
-            <button id="btnDownloadReceiptPng" type="button" title="PNG yuklash" class="uz-ios-act-btn is-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-              <span>PNG</span>
             </button>
             <button id="btnCopyReceiptJpg" type="button" title="JPG sifatida nusxa olish" class="uz-ios-act-btn is-amber">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
@@ -6384,7 +6549,7 @@ updatePreview();
                 <button id="btnPrintAddBlank" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white transition" title="Bo'sh yoki matnli sahifa qo'shish">+ Bo‘sh bet</button>
                 <button id="btnPrintInterleave" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-600 hover:text-white transition" title="2 ta PDF yoki pasport oldi-orqasini aralashtirish (1, N/2+1, 2...)">⇄ Juftlash</button>
                 <button id="btnPrintReverse" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-200/80 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white transition" title="Sahifalar tartibini teskari qilish">⇅</button>
-                <button id="btnPrintCropWizard" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white transition" title="Barcha sahifalarni birma-bir kesib tekislash">✂ Kesish</button>
+                <button id="btnPrintCropWizard" style="display:none !important" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white transition" title="Barcha sahifalarni birma-bir kesib tekislash">✂ Kesish</button>
                 <button id="btnPrintAutoEnhanceAll" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500 hover:text-white transition" title="Barcha rasmlarga avto yorqinlik qo'llash">✨ Yorqin</button>
                 <button id="btnPrintClearQueue" type="button" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-300 hover:bg-rose-600 hover:text-white transition">🗑</button>
               </div>
@@ -6399,7 +6564,7 @@ updatePreview();
             <div class="flex items-center justify-between gap-2">
               <span class="font-bold text-slate-800 dark:text-slate-100">🎨 Tanlangan rasmni sozlash</span>
               <div class="flex items-center gap-1">
-                <button id="btnPrintOpenCrop" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-600 hover:bg-violet-500 text-white transition">✂ Kesish / Avto</button>
+                <button id="btnPrintOpenCrop" style="display:none !important" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-violet-600 hover:bg-violet-500 text-white transition">✂ Kesish / Avto</button>
                 <button id="btnPrintAutoEnhanceOne" type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">✨ Avto</button>
               </div>
             </div>
@@ -6596,8 +6761,7 @@ updatePreview();
           <!-- Animated Floating Quick-Action Dock inside Preview -->
           <div id="printStageDock" class="uz-stage-dock flex-col !gap-1.5" role="toolbar" aria-label="Tezkor tahrirlash paneli">
             <div class="flex flex-wrap items-center justify-center gap-1">
-              <button type="button" class="uz-stage-btn uz-stage-btn-primary" data-stage-trigger="btnPrintOpenCrop" title="Kesish / Avto burchak">✂ Kesish</button>
-              <button type="button" class="uz-stage-btn uz-stage-btn-emerald" data-stage-trigger="btnPrintAutoEnhanceOne" title="Avto sifatini oshirish">✨ Avto</button>
+                            <button type="button" class="uz-stage-btn uz-stage-btn-emerald" data-stage-trigger="btnPrintAutoEnhanceOne" title="Avto sifatini oshirish">✨ Avto</button>
               <span class="uz-stage-sep" aria-hidden="true"></span>
               <button type="button" id="btnPrintRotLeft" class="uz-stage-btn" title="Chapga 90° aylantirish">↺ 90°</button>
               <button type="button" id="btnPrintRotRight" class="uz-stage-btn" title="O‘ngga 90° aylantirish">↻ 90°</button>
@@ -6653,7 +6817,7 @@ updatePreview();
 
           <!-- Auto Face Center & Eye Balance -->
           <button id="btnAutoFaceAlign" type="button" class="hidden" aria-hidden="true" tabindex="-1">Auto</button>
-          <button id="btnQuickPhotoCrop" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm active:scale-[0.98] transition">
+          <button id="btnQuickPhotoCrop" style="display:none !important" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm active:scale-[0.98] transition">
             ✂️ Suratni kesish (Crop)
           </button>
 
@@ -6680,12 +6844,34 @@ updatePreview();
             </div>
           </div>
 
+          <!-- Qo'lda o'lcham (mm yoki px, 300 DPI) -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-850 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Surat o'lchami (qo'lda)</span>
+              <select id="photoSizeUnit" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700">
+                <option value="mm" selected>mm</option>
+                <option value="px">px (300 DPI)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">Kenglik</label>
+                <input id="photoSizeW" type="number" min="5" max="2000" step="1" value="30" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">Balandlik</label>
+                <input id="photoSizeH" type="number" min="5" max="2000" step="1" value="40" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700" />
+              </div>
+            </div>
+            <div id="photoSizeInfo" class="text-[11px] text-slate-500 dark:text-slate-400"></div>
+          </div>
+
           <!-- Crop / Zoom / Position -->
           <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-850 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Kadrni moslash</span>
               <div class="flex items-center gap-2">
-                <button id="btnOpenPhotoCrop" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">✂️ Qirqish (Crop)</button>
+                <button id="btnOpenPhotoCrop" style="display:none !important" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">✂️ Qirqish (Crop)</button>
                 <button id="btnPhotoResetCrop" type="button" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Asliga qaytarish</button>
               </div>
             </div>
@@ -6711,6 +6897,23 @@ updatePreview();
             </div>
           </div>
 
+          <!-- Aylantirish -->
+          <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-studio-850 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Aylantirish</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btnRotL" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition">↺ 90°</button>
+                <button id="btnRotR" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-studio-900 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition">↻ 90°</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-0.5">
+                <span>Qo'shimcha burchak</span><span id="lblPhotoFine">0°</span>
+              </div>
+              <input id="photoFineAngle" type="range" min="-30" max="30" value="0" class="w-full h-1.5" />
+            </div>
+          </div>
+
           <!-- Grid & Cutting Line Settings -->
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
@@ -6731,11 +6934,12 @@ updatePreview();
               <input id="photoGapMm" type="number" min="0" max="12" step="0.5" value="3" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-slate-700" />
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Sifat (DPI)</label>
-              <select id="photoDpiSelect" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-slate-700">
-                <option value="300" selected>300 DPI (Chop etish)</option>
-                <option value="600">600 DPI (Ultra sifat)</option>
-              </select>
+              <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Qog'oz turi</label>
+              <select id="photoPaperSelect" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-slate-700"><option value="l10x15" selected>10×15 yotiq</option><option value="s10x15">10×15 tik</option><option value="a4p">A4 tik</option><option value="a4l">A4 yotiq</option><option value="l13x18">13×18 yotiq</option><option value="s13x18">13×18 tik</option><option value="auto">Avto (qog‘ozni o‘zi)</option></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Sifat</label>
+              <div class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-studio-900 border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200">300 DPI (doim)</div>
             </div>
           </div>
 
@@ -6748,10 +6952,6 @@ updatePreview();
             <button id="btnDownloadPhotoPng" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition">
               PNG yuklash
             </button>
-            <button id="btnPrintPhotoSheet" type="button" class="col-span-2 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-studio-800 dark:hover:bg-studio-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-              Qog'ozga chop etish (102×152 mm)
-            </button>
           </div>
         </div>
 
@@ -6762,12 +6962,10 @@ updatePreview();
           </div>
           <!-- Animated Floating Quick-Action Dock inside Photo Preview -->
           <div id="photoStageDock" class="uz-stage-dock" role="toolbar" aria-label="Surat tezkor boshqaruv paneli">
-            <button type="button" class="uz-stage-btn uz-stage-btn-primary" data-stage-trigger="btnOpenPhotoCrop" title="Suratni kesish">✂ Kesish</button>
-            <button type="button" class="uz-stage-btn uz-stage-btn-emerald" data-stage-trigger="btnAutoFaceAlign" title="Yuzni avtomatik joylash">✨ Avto yuz</button>
             <button type="button" class="uz-stage-btn" data-stage-trigger="btnPhotoResetCrop" title="Kesishni tiklash">↺ Tiklash</button>
             <span class="uz-stage-sep" aria-hidden="true"></span>
             <button type="button" class="uz-stage-btn" data-stage-trigger="btnPastePhoto" title="Buferdan surat qo‘yish">📋 Bufer</button>
-            <button type="button" class="uz-stage-btn" data-stage-trigger="btnPrintPhotoSheet" title="Chop etish">🖨 Chop</button>
+            <button type="button" class="uz-stage-btn" data-stage-trigger="btnRotR" title="Suratni 90° burish">↻ Burish</button>
             <span class="uz-stage-sep" aria-hidden="true"></span>
             <button type="button" id="btnPhotoStageExpand" class="uz-stage-btn" data-stage-expand="photoPreviewStage" title="To‘liq oyna / Kichraytirish">⛶ Katta</button>
           </div>
@@ -7484,6 +7682,14 @@ updatePreview();
               <svg class="uz-style-thumb" viewBox="0 0 52 36" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="52" height="36" rx="0" fill="#ece4ff" /><rect x="3" y="3" width="19" height="14" rx="4" fill="#0b8a5c" /><rect x="24" y="3" width="25" height="14" rx="4" fill="#1c5cf5" /><rect x="3" y="19" width="25" height="14" rx="4" fill="#ff7ab8" /><rect x="30" y="19" width="19" height="14" rx="4" fill="#ffb22e" /></svg>
               <span><span class="uz-style-name">Arc Vibrant</span><span class="uz-style-desc">Rangli bento plitkalar</span></span>
             </button>
+            <button type="button" data-ui-style="lab" class="uz-style-opt w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-left hover:bg-slate-100 dark:hover:bg-studio-800 transition">
+              <svg class="uz-style-thumb" viewBox="0 0 52 36" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="36" fill="#0b2c55"/><path d="M0 9h52M0 18h52M0 27h52M13 0v36M26 0v36M39 0v36" stroke="#2b5a91" stroke-width=".6"/><rect x="3" y="5" width="15" height="26" fill="#0f3666" stroke="#4b7db8"/><path d="M6 18v2M8.500 15v8M11 12v14M13.500 16v6" stroke="#cfe4ff" stroke-width="1.300"/><path d="M22 5h27v7H22zM22 15h27v7H22zM22 25h27v6H22z" fill="#0f3666" stroke="#4b7db8"/><path d="M21 8V4h4M50 8V4h-4" fill="none" stroke="#ffc94d" stroke-width="1.300"/></svg>
+              <span><span class="uz-style-name">Ustaxona</span><span class="uz-style-desc">Ixtirochi chizmasi, ruscha gapiradigan Ziyo</span></span>
+            </button>
+            <button type="button" data-ui-style="eagle" class="uz-style-opt w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-bold text-left hover:bg-slate-100 dark:hover:bg-studio-800 transition">
+              <svg class="uz-style-thumb" viewBox="0 0 52 36" preserveAspectRatio="none" aria-hidden="true"><rect width="52" height="36" fill="#1a5a5c"/><path d="M0 36V20h9v-6h9v9h8V12h9v10h8v-6h9v20z" fill="#051d21"/><path d="M12 17h3v3h-3zM29 15h3v3h-3zM46 19h3v3h-3z" fill="#ffd27a"/><path d="M20 9c4-6 8-6 12-1-4-1-6 0-8 3zM24 11l12-1-10 4z" fill="#f08a3c"/></svg>
+              <span><span class="uz-style-name">Tungi burgut</span><span class="uz-style-desc">Jobirxon uchun: qahramon va tungi shahar</span></span>
+            </button>
           </div>
         </div>
         <button id="btnAnimToggle" type="button" title="Animatsiyalarni yoqish/o‘chirish" class="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-400/30 hover:bg-violet-600 hover:text-white transition leading-none whitespace-nowrap">✨ Anim</button>
@@ -7755,11 +7961,7 @@ updatePreview();
         <div id="liveScanStatusMsg" class="hidden absolute bottom-3 left-3 right-3 text-center text-xs font-semibold px-3 py-2 rounded-xl bg-rose-600/90 text-white"></div>
       </div>
       <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-studio-850 flex flex-wrap items-center justify-between gap-2">
-        <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
-          <input id="liveScanCropAfter" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-600" />
-          <span>Olgandan keyin kesish oynasi</span>
-        </label>
-        <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
           <button id="btnLiveScanFlip" type="button" class="px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-studio-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-studio-700 transition" title="Kamerani almashtirish">🔄</button>
           <button id="btnLiveScanSnap" type="button" class="uz-btn-glow px-5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-violet-600 text-white shadow-lg transition active:scale-95">📸 Suratga olish</button>
           <button id="btnLiveScanDone" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">✓ Tugatish</button>
@@ -10838,39 +11040,22 @@ updatePreview();
     // =========================================================================
     // 10. ID PHOTO SHEET STUDIO (102 × 152 mm photo paper)
     // =========================================================================
+    // ===== Foto varaq: o'lcham (mm/px), qog'oz turi, aylantirish; DPI doim 300 =====
+    const PHOTO_DPI = 300;
+    const PAPER_OPTS = {
+      l10x15: { label: '10 × 15 sm yotiq (152 × 102 mm)', w: 152, h: 102 },
+      s10x15: { label: '10 × 15 sm tik (102 × 152 mm)', w: 102, h: 152 },
+      a4p: { label: 'A4 tik (210 × 297 mm)', w: 210, h: 297 },
+      a4l: { label: 'A4 yotiq (297 × 210 mm)', w: 297, h: 210 },
+      l13x18: { label: '13 × 18 sm yotiq (180 × 130 mm)', w: 180, h: 130 },
+      s13x18: { label: '13 × 18 sm tik (130 × 180 mm)', w: 130, h: 180 },
+      auto: { label: 'Avto: qog‘ozni o‘zi tayyorlaydi', w: 0, h: 0 }
+    };
     const PHOTO_PRESETS = {
-      '3x4': {
-        label: '3 × 4 sm',
-        paperW: 152, paperH: 102, // landscape 4×6" (102×152 mm)
-        photoW: 30, photoH: 40,
-        cols: 4, rows: 2,
-        maxCount: 8, defaultCount: 8,
-        gapMm: 3, rotated: false
-      },
-      '35x45': {
-        label: '35 × 45 mm',
-        paperW: 152, paperH: 102,
-        photoW: 35, photoH: 45,
-        cols: 4, rows: 2,
-        maxCount: 8, defaultCount: 8,
-        gapMm: 2, rotated: false
-      },
-      '5x6': {
-        label: '5 × 6 sm',
-        paperW: 152, paperH: 102,
-        photoW: 60, photoH: 50, // 5×6 cm rotated cleanly fits 2×2 = 4 pcs on 152×102 mm
-        cols: 2, rows: 2,
-        maxCount: 4, defaultCount: 4,
-        gapMm: 1, rotated: true
-      },
-      '9x12': {
-        label: '9 × 12 sm',
-        paperW: 102, paperH: 152, // portrait 102×152 mm
-        photoW: 90, photoH: 120,
-        cols: 1, rows: 1,
-        maxCount: 1, defaultCount: 1,
-        gapMm: 0, rotated: false
-      }
+      '3x4': { label: '3 × 4 sm', cellW: 30, cellH: 40, paper: 'l10x15', rot: 0, gapMm: 3, marginMm: 3, defaultCount: 8 },
+      '35x45': { label: '35 × 45 mm', cellW: 35, cellH: 45, paper: 'l10x15', rot: 0, gapMm: 2, defaultCount: 8 },
+      '5x6': { label: '5 × 6 sm', cellW: 60, cellH: 50, paper: 'l10x15', rot: 90, gapMm: 0, marginMm: 1, defaultCount: 4 },
+      '9x12': { label: '9 × 12 sm', cellW: 90, cellH: 120, paper: 's10x15', rot: 0, gapMm: 0, defaultCount: 1 }
     };
 
     const photoState = {
@@ -10882,46 +11067,90 @@ updatePreview();
       offsetY: 0,
       count: 8,
       gapMm: 3,
+      marginMm: 3,
       borderColor: '#22b8cf',
-      dpi: 300,
+      unit: 'mm',
+      cellWmm: 30,
+      cellHmm: 40,
+      paper: 'l10x15',
+      rot: 0,
+      fine: 0,
       dragging: false,
       dragStartX: 0,
       dragStartY: 0,
       dragBaseX: 0,
       dragBaseY: 0
     };
+
+    function mmToPx(mm, dpi) {
+      return Math.round((mm / 25.4) * dpi);
+    }
+    const pxToMm = (px) => (px * 25.4) / PHOTO_DPI;
+
+    // Qog'ozga nechta foto sig'ishi (cap) va qator/ustun soni
+    function getPhotoLayout() {
+      const s = photoState;
+      const w = s.cellWmm, h = s.cellHmm, g = s.gapMm, m = s.marginMm;
+      let paperW, paperH, cols, rows, cap;
+      if (s.paper === 'auto') {
+        cols = Math.min(Math.max(1, s.count), 4);
+        rows = Math.ceil(Math.max(1, s.count) / cols);
+        paperW = cols * w + (cols - 1) * g + 2 * m;
+        paperH = rows * h + (rows - 1) * g + 2 * m;
+        cap = 20;
+      } else {
+        const paper = PAPER_OPTS[s.paper] || PAPER_OPTS.l10x15;
+        paperW = paper.w; paperH = paper.h;
+        cols = Math.max(0, Math.floor((paperW - 2 * m + g) / (w + g)));
+        rows = Math.max(0, Math.floor((paperH - 2 * m + g) / (h + g)));
+        cap = cols * rows;
+      }
+      const fits = cap > 0;
+      const count = fits ? Math.max(1, Math.min(s.count, cap)) : 0;
+      const usedCols = fits ? Math.min(cols, count) : 0;
+      const usedRows = fits ? Math.ceil(count / usedCols) : 0;
+      const totalW = usedCols * w + (usedCols - 1) * g;
+      const totalH = usedRows * h + (usedRows - 1) * g;
+      return {
+        paperW, paperH, cap, count, fits, usedCols, usedRows,
+        startX: (paperW - totalW) / 2, startY: (paperH - totalH) / 2,
+        w, h, g
+      };
+    }
+
     window._uzGetPhotoLayout = function() {
       try {
-        const p = (typeof PHOTO_PRESETS !== 'undefined' && PHOTO_PRESETS[photoState.presetKey]) || (typeof PHOTO_PRESETS !== 'undefined' && PHOTO_PRESETS['3x4']);
-        const cols = p ? Math.max(1, Number(p.cols || 1)) : 4;
-        const rows = p ? Math.max(1, Number(p.rows || 1)) : 2;
-        const maxGrid = cols * rows;
-        const count = Math.max(1, Math.min(maxGrid, Number(photoState.count || (p && p.defaultCount) || maxGrid)));
-        // If count is 1, show centered 1x1 cleanly
-        if (count === 1) return { cols: 1, rows: 1, count: 1 };
-        return { cols, rows, count };
-      } catch (e) {
-        return { cols: 4, rows: 2, count: 8 };
-      }
+        const L = getPhotoLayout();
+        return { cols: Math.max(1, L.usedCols || 1), rows: Math.max(1, L.usedRows || 1), count: Math.max(1, L.count || 1) };
+      } catch (e) { return { cols: 4, rows: 2, count: 8 }; }
     };
     window._uzGetPhotoThumb = function() {
       try { return (photoState && photoState.img && photoState.img.src) ? photoState.img.src : ''; } catch (e) { return ''; }
     };
 
-    function mmToPx(mm, dpi) {
-      return Math.round((mm / 25.4) * dpi);
-    }
-
-    function populatePhotoCountSelect(preset) {
+    function populatePhotoCountSelect() {
       const sel = $('photoCountSelect');
+      const cap = getPhotoLayout().cap;
+      const max = Math.max(1, Math.min(cap || 1, 20));
+      if (photoState.count > max) photoState.count = max;
       sel.innerHTML = '';
-      for (let i = 1; i <= preset.maxCount; i++) {
+      for (let i = 1; i <= max; i++) {
         const opt = document.createElement('option');
         opt.value = String(i);
         opt.textContent = `${i} dona`;
         if (i === photoState.count) opt.selected = true;
         sel.appendChild(opt);
       }
+    }
+
+    function refreshPhotoSizeInputs() {
+      const u = photoState.unit;
+      const f = (mm) => (u === 'px' ? Math.round(mm * PHOTO_DPI / 25.4) : Math.round(mm * 10) / 10);
+      $('photoSizeW').value = f(photoState.cellWmm);
+      $('photoSizeH').value = f(photoState.cellHmm);
+      const mmW = Math.round(photoState.cellWmm * 10) / 10, mmH = Math.round(photoState.cellHmm * 10) / 10;
+      const pxW = Math.round(photoState.cellWmm * PHOTO_DPI / 25.4), pxH = Math.round(photoState.cellHmm * PHOTO_DPI / 25.4);
+      $('photoSizeInfo').textContent = `${mmW} × ${mmH} mm = ${pxW} × ${pxH} px (300 DPI)`;
     }
 
     function drawPlaceholderPortrait(ctx, x, y, w, h) {
@@ -10945,115 +11174,89 @@ updatePreview();
       ctx.restore();
     }
 
-    function drawCroppedImage(ctx, img, x, y, w, h, zoom, offX, offY, rotated) {
+    // Aylantirilgan manba: 90° qadamlar + ±30° qo'shimcha burchak (keshlanadi)
+    let _photoSrcCache = { img: null, key: '', canvas: null };
+    function getPhotoSource() {
+      const img = photoState.img;
+      if (!img) return null;
+      const ang = ((((photoState.rot || 0) % 360) + 360) % 360) + (photoState.fine || 0);
+      if (Math.abs(ang) < 1e-6) return img;
+      const key = ang.toFixed(2);
+      if (_photoSrcCache.img === img && _photoSrcCache.key === key) return _photoSrcCache.canvas;
+      const rad = ang * Math.PI / 180;
+      const w = img.width, h = img.height;
+      const cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+      const W = Math.max(1, Math.round(w * cos + h * sin));
+      const H = Math.max(1, Math.round(w * sin + h * cos));
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const cx = c.getContext('2d');
+      cx.fillStyle = '#ffffff';
+      cx.fillRect(0, 0, W, H);
+      cx.translate(W / 2, H / 2);
+      cx.rotate(rad);
+      cx.drawImage(img, -w / 2, -h / 2);
+      _photoSrcCache = { img, key, canvas: c };
+      return c;
+    }
+
+    function drawFittedImage(ctx, src, x, y, w, h, zoom, offX, offY) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(x, y, w, h);
       ctx.clip();
-
-      if (rotated) {
-        ctx.translate(x + w / 2, y + h / 2);
-        ctx.rotate(-Math.PI / 2);
-        const rw = h;
-        const rh = w;
-        const targetRatio = rw / rh;
-        const imgRatio = img.width / img.height;
-        let sw, sh;
-        if (imgRatio > targetRatio) {
-          sh = img.height;
-          sw = sh * targetRatio;
-        } else {
-          sw = img.width;
-          sh = sw / targetRatio;
-        }
-        sw /= zoom;
-        sh /= zoom;
-        const maxShiftX = (img.width - sw) / 2;
-        const maxShiftY = (img.height - sh) / 2;
-        const sx = (img.width - sw) / 2 - (offX / 100) * Math.max(maxShiftX, img.width * 0.12);
-        const sy = (img.height - sh) / 2 - (offY / 100) * Math.max(maxShiftY, img.height * 0.12);
-        const csx = Math.max(0, Math.min(img.width - sw, sx));
-        const csy = Math.max(0, Math.min(img.height - sh, sy));
-        ctx.drawImage(img, csx, csy, sw, sh, -rw / 2, -rh / 2, rw, rh);
-      } else {
-        const targetRatio = w / h;
-        const imgRatio = img.width / img.height;
-        let sw, sh;
-        if (imgRatio > targetRatio) {
-          sh = img.height;
-          sw = sh * targetRatio;
-        } else {
-          sw = img.width;
-          sh = sw / targetRatio;
-        }
-        sw /= zoom;
-        sh /= zoom;
-        const maxShiftX = (img.width - sw) / 2;
-        const maxShiftY = (img.height - sh) / 2;
-        const sx = (img.width - sw) / 2 - (offX / 100) * Math.max(maxShiftX, img.width * 0.12);
-        const sy = (img.height - sh) / 2 - (offY / 100) * Math.max(maxShiftY, img.height * 0.12);
-        const csx = Math.max(0, Math.min(img.width - sw, sx));
-        const csy = Math.max(0, Math.min(img.height - sh, sy));
-        ctx.drawImage(img, csx, csy, sw, sh, x, y, w, h);
-      }
+      const targetRatio = w / h;
+      const imgRatio = src.width / src.height;
+      let sw, sh;
+      if (imgRatio > targetRatio) { sh = src.height; sw = sh * targetRatio; }
+      else { sw = src.width; sh = sw / targetRatio; }
+      sw /= zoom;
+      sh /= zoom;
+      const maxShiftX = (src.width - sw) / 2;
+      const maxShiftY = (src.height - sh) / 2;
+      const sx = (src.width - sw) / 2 - (offX / 100) * Math.max(maxShiftX, src.width * 0.12);
+      const sy = (src.height - sh) / 2 - (offY / 100) * Math.max(maxShiftY, src.height * 0.12);
+      const csx = Math.max(0, Math.min(src.width - sw, sx));
+      const csy = Math.max(0, Math.min(src.height - sh, sy));
+      ctx.drawImage(src, csx, csy, sw, sh, x, y, w, h);
       ctx.restore();
     }
 
-    function renderPhotoSheet(targetDpi = null) {
-      const preset = PHOTO_PRESETS[photoState.presetKey];
-      const dpi = targetDpi || photoState.dpi;
+    function renderPhotoSheet() {
+      const L = getPhotoLayout();
       const canvas = $('photoSheetCanvas');
-      const paperPxW = mmToPx(preset.paperW, dpi);
-      const paperPxH = mmToPx(preset.paperH, dpi);
+      const paperPxW = mmToPx(L.paperW, PHOTO_DPI);
+      const paperPxH = mmToPx(L.paperH, PHOTO_DPI);
       canvas.width = paperPxW;
       canvas.height = paperPxH;
-
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, paperPxW, paperPxH);
 
-      const gapPx = mmToPx(photoState.gapMm, dpi);
-      const cellW = mmToPx(preset.photoW, dpi);
-      const cellH = mmToPx(preset.photoH, dpi);
-
-      // Compute max safe gap if user set gap too wide
-      const maxGapX = preset.cols > 1 ? Math.floor((paperPxW - preset.cols * cellW) / (preset.cols - 1)) : 0;
-      const maxGapY = preset.rows > 1 ? Math.floor((paperPxH - preset.rows * cellH) / (preset.rows - 1)) : 0;
-      const effGapX = preset.cols > 1 ? Math.max(0, Math.min(gapPx, maxGapX)) : 0;
-      const effGapY = preset.rows > 1 ? Math.max(0, Math.min(gapPx, maxGapY)) : 0;
-
-      const usedCols = Math.min(preset.cols, Math.max(1, photoState.count));
-      const usedRows = Math.min(preset.rows, Math.max(1, Math.ceil(photoState.count / preset.cols)));
-      const totalW = usedCols * cellW + (usedCols - 1) * effGapX;
-      const totalH = usedRows * cellH + (usedRows - 1) * effGapY;
-      const startX = Math.round((paperPxW - totalW) / 2);
-      const startY = Math.round((paperPxH - totalH) / 2);
-
-      const borderPx = Math.max(1, Math.round(dpi / 150)); // ~2px at 300 DPI
-
-      let drawn = 0;
-      for (let r = 0; r < preset.rows; r++) {
-        for (let c = 0; c < preset.cols; c++) {
-          if (drawn >= photoState.count) break;
-          const x = startX + c * (cellW + effGapX);
-          const y = startY + r * (cellH + effGapY);
-          if (photoState.img) {
-            drawCroppedImage(ctx, photoState.img, x, y, cellW, cellH, photoState.zoom, photoState.offsetX, photoState.offsetY, preset.rotated);
-          } else {
-            drawPlaceholderPortrait(ctx, x, y, cellW, cellH);
-          }
+      if (L.fits) {
+        const src = getPhotoSource();
+        const cellPxW = mmToPx(L.w, PHOTO_DPI);
+        const cellPxH = mmToPx(L.h, PHOTO_DPI);
+        const borderPx = Math.max(1, Math.round(PHOTO_DPI / 150));
+        for (let i = 0; i < L.count; i++) {
+          const r = Math.floor(i / L.usedCols), c = i % L.usedCols;
+          const x = mmToPx(L.startX + c * (L.w + L.g), PHOTO_DPI);
+          const y = mmToPx(L.startY + r * (L.h + L.g), PHOTO_DPI);
+          if (src) drawFittedImage(ctx, src, x, y, cellPxW, cellPxH, photoState.zoom, photoState.offsetX, photoState.offsetY);
+          else drawPlaceholderPortrait(ctx, x, y, cellPxW, cellPxH);
           if (photoState.borderColor !== 'none') {
             ctx.strokeStyle = photoState.borderColor;
             ctx.lineWidth = borderPx;
-            ctx.strokeRect(x, y, cellW, cellH);
+            ctx.strokeRect(x, y, cellPxW, cellPxH);
           }
-          drawn++;
         }
       }
 
-      const sizeText = preset.rotated ? '50 × 60 mm (burilgan)' : `${preset.photoW} × ${preset.photoH} mm`;
-      $('photoSheetSummary').textContent = `${preset.paperW} × ${preset.paperH} mm · ${photoState.count} dona (${preset.cols}×${preset.rows})`;
-      $('photoMetaFooter').textContent = `Qog'oz: ${preset.paperW} × ${preset.paperH} mm · Har surat: ${sizeText} · ${photoState.count} dona · ${dpi} DPI (${paperPxW} × ${paperPxH} px)`;
+      const paperName = photoState.paper === 'auto' ? `Avto ${Math.round(L.paperW)} × ${Math.round(L.paperH)} mm` : `${L.paperW} × ${L.paperH} mm`;
+      $('photoSheetSummary').textContent = L.fits
+        ? `${paperName} · ${L.count} dona (${L.usedCols}×${L.usedRows})`
+        : `${paperName} · surat qog‘ozga sig‘maydi`;
+      $('photoMetaFooter').textContent = `Qog'oz: ${paperName} · Har surat: ${Math.round(L.w * 10) / 10} × ${Math.round(L.h * 10) / 10} mm · ${L.count} dona · ${PHOTO_DPI} DPI (${paperPxW} × ${paperPxH} px)`;
     }
 
     function handlePhotoUpload(file) {
@@ -11079,8 +11282,7 @@ updatePreview();
           $('photoUploadLabel').textContent = file.name;
           photoState.origImg = img;
           renderPhotoSheet();
-          openPhotoCropModal();
-          showToast('Surat yuklandi — kerakli qismini qirqib (Crop) oling!', 'success');
+          showToast('Surat yuklandi — sichqoncha bilan suring, g‘ildirak bilan kattalashtiring!', 'success');
         };
         img.src = ev.target.result;
       };
@@ -11096,20 +11298,67 @@ updatePreview();
       if (files?.[0]) handlePhotoUpload(files[0]);
     });
 
+    function applyPhotoPreset(key) {
+      const p = PHOTO_PRESETS[key];
+      if (!p) return;
+      photoState.presetKey = key;
+      photoState.cellWmm = p.cellW;
+      photoState.cellHmm = p.cellH;
+      photoState.paper = p.paper;
+      photoState.rot = p.rot;
+      photoState.gapMm = p.gapMm;
+      photoState.marginMm = p.marginMm || 3;
+      photoState.count = p.defaultCount;
+      $('photoGapMm').value = String(p.gapMm);
+      $('photoPaperSelect').value = p.paper;
+      refreshPhotoSizeInputs();
+      populatePhotoCountSelect();
+      document.querySelectorAll('.photo-preset-btn').forEach(b => b.classList.toggle('photo-preset-active', b.dataset.photoPreset === key));
+      renderPhotoSheet();
+    }
     document.querySelectorAll('.photo-preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.photoPreset;
-        if (!PHOTO_PRESETS[key]) return;
-        photoState.presetKey = key;
-        const p = PHOTO_PRESETS[key];
-        photoState.count = p.defaultCount;
-        photoState.gapMm = p.gapMm;
-        $('photoGapMm').value = String(p.gapMm);
-        populatePhotoCountSelect(p);
-        document.querySelectorAll('.photo-preset-btn').forEach(b => b.classList.remove('photo-preset-active'));
-        btn.classList.add('photo-preset-active');
-        renderPhotoSheet();
-      });
+      btn.addEventListener('click', () => applyPhotoPreset(btn.dataset.photoPreset));
+    });
+
+    $('photoSizeUnit').addEventListener('change', (e) => {
+      photoState.unit = e.target.value;
+      refreshPhotoSizeInputs();
+    });
+    const onSizeInput = () => {
+      const v = parseFloat(($('photoSizeW').value || '').replace(',', '.'));
+      const hv = parseFloat(($('photoSizeH').value || '').replace(',', '.'));
+      if (!(v > 0) || !(hv > 0)) return;
+      const toMm = (x) => (photoState.unit === 'px' ? pxToMm(x) : x);
+      photoState.cellWmm = Math.max(5, Math.min(2000, toMm(v)));
+      photoState.cellHmm = Math.max(5, Math.min(2000, toMm(hv)));
+      photoState.presetKey = null;
+      document.querySelectorAll('.photo-preset-btn').forEach(b => b.classList.remove('photo-preset-active'));
+      const info = `${Math.round(photoState.cellWmm * 10) / 10} × ${Math.round(photoState.cellHmm * 10) / 10} mm = ${Math.round(photoState.cellWmm * PHOTO_DPI / 25.4)} × ${Math.round(photoState.cellHmm * PHOTO_DPI / 25.4)} px (300 DPI)`;
+      $('photoSizeInfo').textContent = info;
+      populatePhotoCountSelect();
+      renderPhotoSheet();
+    };
+    $('photoSizeW').addEventListener('input', onSizeInput);
+    $('photoSizeH').addEventListener('input', onSizeInput);
+
+    $('photoPaperSelect').addEventListener('change', (e) => {
+      photoState.paper = e.target.value;
+      populatePhotoCountSelect();
+      renderPhotoSheet();
+    });
+
+    // Aylantirish
+    const rotateBy = (deg) => {
+      if (!photoState.img) { showToast('Avval surat yuklang!', 'warning'); return; }
+      photoState.rot = (((photoState.rot || 0) + deg) % 360 + 360) % 360;
+      renderPhotoSheet();
+    };
+    $('btnRotL').addEventListener('click', () => rotateBy(-90));
+    $('btnRotR').addEventListener('click', () => rotateBy(90));
+    $('photoFineAngle').addEventListener('input', (e) => {
+      photoState.fine = parseInt(e.target.value, 10) || 0;
+      $('lblPhotoFine').textContent = `${photoState.fine}°`;
+      renderPhotoSheet();
     });
 
     $('photoZoom').addEventListener('input', (e) => {
@@ -11150,10 +11399,7 @@ updatePreview();
     });
     $('photoGapMm').addEventListener('input', (e) => {
       photoState.gapMm = Math.max(0, Math.min(12, parseFloat(e.target.value) || 0));
-      renderPhotoSheet();
-    });
-    $('photoDpiSelect').addEventListener('change', (e) => {
-      photoState.dpi = parseInt(e.target.value, 10) || 300;
+      populatePhotoCountSelect();
       renderPhotoSheet();
     });
 
@@ -11183,20 +11429,31 @@ updatePreview();
     ['pointerup', 'pointercancel'].forEach(ev => {
       pCanvas.addEventListener(ev, () => { photoState.dragging = false; });
     });
+    pCanvas.style.touchAction = 'none';
+    pCanvas.addEventListener('wheel', (e) => {
+      if (!photoState.img) return;
+      e.preventDefault();
+      const z = Math.max(1, Math.min(2.6, (photoState.zoom || 1) * (e.deltaY < 0 ? 1.08 : 1 / 1.08)));
+      photoState.zoom = z;
+      const pct = Math.round(z * 100);
+      $('photoZoom').value = pct;
+      $('lblPhotoZoom').textContent = `${pct}%`;
+      renderPhotoSheet();
+    }, { passive: false });
 
     function downloadPhotoSheet(format) {
-      renderPhotoSheet(photoState.dpi);
+      renderPhotoSheet();
       const canvas = $('photoSheetCanvas');
       const mime = format === 'png' ? 'image/png' : 'image/jpeg';
       const dataUrl = format === 'png' ? canvas.toDataURL(mime) : canvas.toDataURL(mime, 0.96);
-      const p = PHOTO_PRESETS[photoState.presetKey];
+      const L = getPhotoLayout();
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = sanitizeFilename(`${photoState.fileName}_${photoState.presetKey}_${photoState.count}dona_${p.paperW}x${p.paperH}mm`) + `.${format}`;
+      a.download = sanitizeFilename(`${photoState.fileName}_${photoState.count}dona_${Math.round(L.paperW)}x${Math.round(L.paperH)}mm_300dpi`) + `.${format}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast(`Foto varaq (${format.toUpperCase()}, ${photoState.dpi} DPI) yuklab olindi!`, 'success');
+      showToast(`Foto varaq (${format.toUpperCase()}, 300 DPI) yuklab olindi!`, 'success');
     }
 
     $('btnDownloadPhotoJpg').addEventListener('click', () => downloadPhotoSheet('jpg'));
@@ -11211,12 +11468,6 @@ updatePreview();
       st.textContent = cssRule;
     }
 
-    $('btnPrintPhotoSheet').addEventListener('click', () => {
-      setDynamicPrintPage('@page { size: 102mm 152mm; margin: 0; }');
-      document.body.classList.remove('print-receipt');
-      renderPhotoSheet(300);
-      window.print();
-    });
 
     // Interactive Crop Modal Engine
     const cropState = {
@@ -12421,7 +12672,7 @@ Xarid cheki`;
         showToast('Buferga ruxsat berilmadi — Ctrl+V bosing', 'warning');
       }
     });
-    $('btnDownloadReceiptPng').addEventListener('click', () => {
+    $('btnDownloadReceiptPng')?.addEventListener('click', () => {
       renderReceiptPreview();
       const canvas = renderReceiptToCanvas();
       canvas.toBlob(blob => {
@@ -14408,7 +14659,8 @@ Xarid cheki`;
     if ($('btnUnifiedHitsTab')) $('btnUnifiedHitsTab').addEventListener('click', () => switchUnifiedMediaTab('hits'));
 
     // Init Photo Sheet Studio
-    populatePhotoCountSelect(PHOTO_PRESETS['3x4']);
+    refreshPhotoSizeInputs();
+    populatePhotoCountSelect();
     renderPhotoSheet();
 
     // =========================================================================
@@ -15299,7 +15551,7 @@ Xarid cheki`;
               <button type="button" data-pq-act="up" title="Yuqoriga" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">▲</button>
               <button type="button" data-pq-act="down" title="Pastga" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">▼</button>
               <button type="button" data-pq-act="swap" title="Keyingi sahifa bilan almashtirish" class="p-1 rounded hover:bg-cyan-500 hover:text-white text-cyan-600 dark:text-cyan-400 text-[10px] font-bold">⇄</button>
-              <button type="button" data-pq-act="crop" title="Shu sahifani kesish va tekislash" class="p-1 rounded bg-violet-100/80 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white text-[10px] font-bold">✂</button>
+              <button type="button" style="display:none !important" data-pq-act="crop" title="Shu sahifani kesish va tekislash" class="p-1 rounded bg-violet-100/80 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white text-[10px] font-bold">✂</button>
               <button type="button" data-pq-act="rot" title="90° aylantirish" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">↻</button>
               <button type="button" data-pq-act="dup" title="Nusxa" class="p-1 rounded hover:bg-slate-200 dark:hover:bg-studio-800 text-[10px]">+</button>
               <button type="button" data-pq-act="del" title="O'chirish" class="p-1 rounded hover:bg-rose-500 hover:text-white text-rose-500 text-[10px] font-bold">×</button>
@@ -16033,9 +16285,6 @@ Xarid cheki`;
         renderPreview();
         updateLiveBadge();
         if (typeof showToast === 'function') showToast(`Skan ${state.items.length}-bet qo‘shildi!`, 'success');
-        if ($('liveScanCropAfter')?.checked) {
-          openCropModal(false);
-        }
       });
 
       // Build multi-page PDF from prepared sheets
@@ -16487,6 +16736,7 @@ Xarid cheki`;
       }
       function playSfx(kind = 'click') {
         if (!soundEnabled) return;
+        if (window.uzLab?.isLab()) { window.uzLab.sfx(kind); return; }
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime;
@@ -19913,7 +20163,9 @@ Xarid cheki`;
         vercel: { ac: '#000',    on: '#fff', r: '0',     p: '0',    f: 'Inter', bd: '#000', dac: '#fff', don: '#000', dbg: '#000', dsf: '#000', dbd: '#4a4a4a' },
         stripe: { ac: '#635bff', on: '#fff', r: '999px', p: '10px', f: 'Manrope', dbg: '#0a1a30', dsf: '#10294a', dbd: '#1f3d63' },
         notion: { ac: '#1d4fb8', on: '#fff', r: '3px',   p: '3px',  f: 'Inter', bd: '#c5d8ee', dac: '#8db4ff', don: '#101723', dbg: '#1d2128', dsf: '#242932', dbd: '#2f3f55' },
-        arc:    { ac: '#1c5cf5', on: '#fff', r: '14px',  p: '20px', f: 'Rubik', bd: '#dccff8', dbg: '#21104a', dsf: '#2a1760', dbd: '#3b2578' }
+        arc:    { ac: '#1c5cf5', on: '#fff', r: '14px',  p: '20px', f: 'Rubik', bd: '#dccff8', dbg: '#21104a', dsf: '#2a1760', dbd: '#3b2578' },
+        lab:    { ac: '#0d4f9e', on: '#fff', r: '2px', p: '2px', f: 'Inter', bd: '#7ea4d1', dac: '#cfe4ff', don: '#0b2c55', dbg: '#0f3666', dsf: '#0c2e59', dbd: '#4b7db8' },
+        eagle:  { ac: '#c2470f', on: '#fff', r: '8px', p: '8px', f: 'Inter', bd: '#c2ab88', dac: '#ff9a52', don: '#2b1204', dbg: '#124046', dsf: '#0d363c', dbd: '#3f7d7e' }
       };
       const syncAviaStyle = (pick) => {
         const doc = document.getElementById('aviaFrame')?.contentDocument;
@@ -19936,7 +20188,7 @@ Xarid cheki`;
       };
       document.getElementById('aviaFrame')?.addEventListener('load', () => syncAviaStyle(document.documentElement.dataset.uiStyle));
       const applyUiStyle = (st) => {
-        const valid = ['glass', 'linear', 'vercel', 'stripe', 'notion', 'arc'];
+        const valid = ['glass', 'linear', 'vercel', 'stripe', 'notion', 'arc', 'lab', 'eagle'];
         const pick = valid.includes(st) ? st : 'glass';
         document.documentElement.dataset.uiStyle = pick;
         document.body.dataset.uiStyle = pick;
@@ -20626,5 +20878,249 @@ Xarid cheki`;
   })();
   </script>
 
+  <script id="uzLabJs">
+  (function () {
+    // "Ustaxona" uslubi: rus tilida gapiradigan yordamchi Ziyo va sintez qilingan asbob tovushlari
+    const $ = (id) => document.getElementById(id);
+    const root = document.documentElement;
+    const isLab = () => root.dataset.uiStyle === 'lab';
+    const VKEY = 'uznoz_ziyo_voice_v1';
+    let voiceOn = true;
+    try { voiceOn = localStorage.getItem(VKEY) !== '0'; } catch (e) {}
+    const soundOn = () => { try { return localStorage.getItem('uznoz_sound_v1') !== '0'; } catch (e) { return true; } };
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+    const SAY = {
+      accReceipt: ['Стол для чеков готов. Вставьте текст оплаты, таблицу соберу сам.', 'Чеки. Печать под рукой, чернила не высохли.'],
+      accAvia: ['Авиакасса открыта. Загрузите билет, проверим маршрут.', 'Билеты на столе. Сверьте фамилию с паспортом, это экономит нервы.'],
+      accEditor: ['Музыкальный верстак включён. Жду ваши файлы.', 'Обложка, исполнитель, год. Наведём порядок в треках.'],
+      accPrint: ['Печать и фото. Проверьте, есть ли бумага в принтере.', 'Лист размечен. Кладите снимок.'],
+      accInvite: ['Приглашения и объявления. Пишите коротко, буквы увеличу сам.', 'Чем короче объявление, тем дальше его видно.'],
+      accCalc: ['Калькулятор слушает.', 'Считаем. Округлять без спроса не буду.'],
+      pdf: ['Документ собран. Взгляните перед печатью.', 'Готово. Один лист лучше проверить глазами.'],
+      print: ['Отправляю на печать. Масштаб оставьте сто процентов.'],
+      stamp: ['Печать поставлена.'],
+      error: ['Не получилось. Причина написана на экране.'],
+      water: ['Пора выпить воды. Чертежи подождут.'],
+      bye: ['Голос выключен. Буду писать молча.']
+    };
+    const greet = () => {
+      const h = new Date().getHours();
+      const t = h < 5 ? 'Доброй ночи' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+      return t + '. Я Зиё, помощник мастерской. Инструменты разложены, с чего начнём?';
+    };
+    const status = () => {
+      const p = $('prayerBtnText')?.textContent.trim(), w = $('waterNavTimer')?.textContent.trim();
+      const d = new Date();
+      let s = `Сейчас ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}.`;
+      if (w) s += ` До стакана воды ${parseInt(w, 10) || 0} мин.`;
+      s += navigator.onLine ? ' Связь есть.' : ' Интернета нет, но чеки и печать работают.';
+      return s;
+    };
+
+    // --- ovoz
+    const synth = window.speechSynthesis;
+    let talking = false, lastSay = 0;
+    const ruVoice = () => {
+      const v = (synth?.getVoices() || []).filter(x => /^ru/i.test(x.lang));
+      return v.find(x => /dmitr|pavel|maxim|yuri|male/i.test(x.name) && !/female/i.test(x.name)) || v[0] || null;
+    };
+    const syncNote = () => {
+      const n = $('uzLabNote'); if (!n) return;
+      n.textContent = !synth ? 'Bu brauzer ovoz chiqara olmaydi, javoblar matnda ko‘rinadi.'
+        : ruVoice() ? '' : 'Kompyuterda ruscha ovoz topilmadi, javoblar matnda ko‘rinadi. Windows sozlamalaridan ruscha nutq paketini o‘rnating.';
+      n.hidden = !n.textContent;
+    };
+    if (synth) synth.onvoiceschanged = syncNote;
+    function say(text, force) {
+      if (!isLab() || !text) return;
+      const now = Date.now();
+      if (!force && now - lastSay < 1500) return;
+      lastSay = now;
+      if ($('uzLabSay')) $('uzLabSay').textContent = text;
+      if (!synth || !voiceOn || !soundOn() || !ruVoice()) { pulse(900); return; }
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ru-RU'; u.voice = ruVoice(); u.rate = 1.04; u.pitch = 0.9; u.volume = 0.95;
+      u.onstart = () => { talking = true; draw(); };
+      u.onend = u.onerror = () => { talking = false; };
+      synth.speak(u);
+    }
+    const sayKey = (k, force) => say(pick(SAY[k]), force);
+
+    // --- ovoz to'lqini
+    let waveUntil = 0, raf = 0;
+    const pulse = (ms) => { waveUntil = performance.now() + ms; draw(); };
+    function draw() {
+      const cv = $('uzLabWave'); if (!cv || raf) return;
+      const step = (t) => {
+        const live = (talking || t < waveUntil) && !document.body.classList.contains('uz-no-anim');
+        const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+        if (w) {
+          if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+          const c = cv.getContext('2d'), css = getComputedStyle(root);
+          c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+          const n = 41, gap = w / n;
+          for (let i = 0; i < n; i++) {
+            const env = 1 - Math.abs(i - (n - 1) / 2) / (n / 2);
+            const a = live ? Math.abs(Math.sin(t * 0.011 + i * 0.9) * Math.sin(t * 0.0047 + i * 0.37)) * env : 0;
+            const bh = 3 + a * (h - 22);
+            c.fillStyle = css.getPropertyValue(i % 10 === 0 ? '--mk' : '--ac');
+            c.fillRect(i * gap + gap * 0.3, (h - bh) / 2, gap * 0.4, bh);
+          }
+        }
+        raf = live && isLab() ? requestAnimationFrame(step) : 0;
+      };
+      raf = requestAnimationFrame(step);
+    }
+
+    // --- asbob tovushlari (fayllarsiz, WebAudio)
+    let ac;
+    function sfx(kind) {
+      if (!soundOn()) return;
+      try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return; }
+      const t0 = ac.currentTime;
+      const tone = (type, f1, f2, at, len, vol) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.setValueAtTime(f1, t0 + at); o.frequency.exponentialRampToValueAtTime(f2, t0 + at + len);
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.linearRampToValueAtTime(vol, t0 + at + Math.min(0.03, len * 0.2)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+        o.connect(g).connect(ac.destination); o.start(t0 + at); o.stop(t0 + at + len + 0.02);
+      };
+      const hiss = (f1, f2, at, len, vol, q) => {
+        const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * len), ac.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+        s.buffer = b; f.type = 'bandpass'; f.Q.value = q || 3; f.frequency.setValueAtTime(f1, t0 + at); f.frequency.exponentialRampToValueAtTime(f2, t0 + at + len);
+        g.gain.setValueAtTime(vol, t0 + at); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+        s.connect(f).connect(g).connect(ac.destination); s.start(t0 + at);
+      };
+      if (kind === 'boot') { // rele, transformator, uch nota
+        hiss(2600, 900, 0, 0.04, 0.3); tone('sawtooth', 48, 96, 0.05, 1.1, 0.035); hiss(300, 3200, 0.1, 0.9, 0.05, 1.5);
+        [293.7, 440, 659.3].forEach((f, i) => tone('triangle', f, f, 0.75 + i * 0.13, 0.5, 0.06));
+      } else if (kind === 'open') { // tortma: yo'lak va qulf
+        hiss(500, 1900, 0, 0.16, 0.12); hiss(3000, 1500, 0.16, 0.03, 0.28); tone('square', 130, 92, 0.16, 0.05, 0.03);
+      } else if (kind === 'success') { // press va qo'ng'iroq
+        tone('sine', 110, 55, 0, 0.12, 0.14); tone('triangle', 880, 880, 0.12, 0.35, 0.05); tone('triangle', 1318.5, 1318.5, 0.2, 0.45, 0.035);
+      } else if (kind === 'error') { tone('square', 196, 185, 0, 0.12, 0.03); tone('square', 147, 139, 0.16, 0.2, 0.03);
+      } else if (kind === 'calc') { hiss(3400, 2600, 0, 0.018, 0.2, 5);
+      } else { hiss(2400, 1300, 0, 0.028, 0.2, 4); tone('sine', 210, 150, 0, 0.03, 0.03); }
+    }
+    window.uzLab = { isLab, sfx, say };
+
+    // --- hodisalar
+    let greeted = false;
+    function enter() {
+      const f = document.createElement('div'); f.id = 'uzLabFlash'; document.body.append(f); setTimeout(() => f.remove(), 950);
+      sfx('boot'); greeted = true;
+      setTimeout(() => say(greet(), true), 1000);
+    }
+    let prev = root.dataset.uiStyle;
+    new MutationObserver(() => {
+      const cur = root.dataset.uiStyle;
+      if (cur === prev) return;
+      prev = cur;
+      if (cur === 'lab') { syncNote(); draw(); enter(); } else { synth?.cancel(); talking = false; }
+    }).observe(root, { attributes: true, attributeFilter: ['data-ui-style'] });
+
+    document.addEventListener('click', (e) => {
+      if (!isLab()) return;
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'btnSoundToggle') { if (!soundOn()) synth?.cancel(); return; }
+      const acc = b.dataset.accToggle || b.dataset.jumpAcc;
+      if (acc) { greeted = true; if ($(acc === 'accPhoto' ? 'accPrint' : acc)?.classList.contains('acc-open')) sayKey(acc === 'accPhoto' ? 'accPrint' : acc); return; }
+      if (/Print$|PrintReceipt$/.test(b.id)) return sayKey('print');
+      if (/(Open|Download).*Pdf|Pdf$/i.test(b.id)) return sayKey('pdf');
+      if (b.id === 'btnReceiptStampNow') return sayKey('stamp');
+      // Brauzer birinchi bosishgacha ovozga ruxsat bermaydi
+      if (!greeted && !b.closest('.uz-lab,#uiStylePopover') && b.id !== 'btnUiStyleToggle') { greeted = true; say(greet()); }
+    });
+    document.querySelectorAll('[data-lab-go]').forEach(b => b.addEventListener('click', () => document.querySelector(`nav [data-jump-acc="${b.dataset.labGo}"]`)?.click()));
+    const vb = $('btnLabVoice');
+    const syncVoice = () => { vb.setAttribute('aria-pressed', voiceOn); vb.textContent = voiceOn ? 'Ovoz yoqiq' : 'Ovoz o‘chiq'; };
+    vb?.addEventListener('click', () => {
+      voiceOn = !voiceOn; try { localStorage.setItem(VKEY, voiceOn ? '1' : '0'); } catch (e) {}
+      synth?.cancel(); talking = false; syncVoice(); say(voiceOn ? greet() : SAY.bye[0], true);
+    });
+    $('btnLabStatus')?.addEventListener('click', () => say(status(), true));
+    const toast = window.showToast;
+    window.showToast = function (msg, type) {
+      const r = toast.apply(this, arguments);
+      if (isLab()) {
+        if (type === 'error') { sfx('error'); sayKey('error'); }
+        else if (/suv ich/i.test(String(msg))) sayKey('water', true);
+      }
+      return r;
+    };
+    if (vb) syncVoice(); syncNote();
+    if ($('uzLabSay')) $('uzLabSay').textContent = greet();
+    if (isLab()) draw();
+  })();
+  </script>
+  <script id="uzEagleJs">
+  (function () {
+    // "Tungi burgut" uslubi: qahramon shahar ustidan uchadi, binolar tomida JOBIRXON yonadi
+    const root = document.documentElement, city = document.getElementById('uzCity');
+    if (!city) return;
+    const hero = city.querySelector('.eagle'), towers = [...city.querySelectorAll('.uz-towers i')];
+    const isEagle = () => root.dataset.uiStyle === 'eagle';
+    const calm = () => document.body.classList.contains('uz-no-anim') || matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let raf = 0, ac;
+    function audio() {
+      try {
+        if (localStorage.getItem('uznoz_sound_v1') === '0' || !navigator.userActivation?.hasBeenActive) return null;
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state === 'suspended') ac.resume();
+        return ac;
+      } catch (e) { return null; }
+    }
+    function wind(sec) { // qanot shamoli
+      const a = audio(); if (!a) return;
+      const t = a.currentTime, b = a.createBuffer(1, a.sampleRate * sec, a.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      s.buffer = b; f.type = 'bandpass'; f.Q.value = 0.8;
+      f.frequency.setValueAtTime(240, t); f.frequency.linearRampToValueAtTime(900, t + sec / 2); f.frequency.linearRampToValueAtTime(220, t + sec);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + sec / 2); g.gain.linearRampToValueAtTime(0.0001, t + sec);
+      s.connect(f).connect(g).connect(a.destination); s.start(t);
+    }
+    function lamp(i) { // chiroq yonishi: rele va past akkord notasi
+      const a = audio(); if (!a) return;
+      const t = a.currentTime, hz = [146.8, 174.6, 220, 261.6, 293.7, 349.2, 440, 587.3][i];
+      [['square', 1900, 0.012, 0.02], ['triangle', hz, 0.075, 0.7], ['sine', hz / 2, 0.06, 0.8]].forEach(([type, f, v, len]) => {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0004, t + len);
+        o.connect(g).connect(a.destination); o.start(t); o.stop(t + len + 0.02);
+      });
+    }
+    const finish = () => { hero.style.opacity = 0; towers.forEach(x => x.classList.add('on')); };
+    function fly() {
+      cancelAnimationFrame(raf);
+      if (calm()) return finish();
+      towers.forEach(x => x.classList.remove('on'));
+      wind(4.6);
+      const t0 = performance.now(), D = 5000;
+      const step = (t) => {
+        const p = (t - t0) / D, W = city.clientWidth, H = city.clientHeight;
+        if (p >= 1 || !isEagle()) return finish();
+        const k = Math.max(0.42, Math.min(1, H / 400)) * (W < 700 ? 0.62 : 0.92), x = -340 * k + p * (W + 680 * k);
+        const a = p * Math.PI * 2.4, y = H * 0.03 + (1 - Math.cos(a)) * H * 0.045;
+        hero.style.opacity = 1;
+        hero.style.transform = `translate(${x - 165 * k}px,${y}px) scale(${k}) rotate(${Math.sin(a) * 7}deg)`;
+        const left = city.getBoundingClientRect().left;
+        towers.forEach((el, i) => {
+          const r = el.getBoundingClientRect();
+          if (!el.classList.contains('on') && x > r.left - left + r.width / 2) { el.classList.add('on'); lamp(i); }
+        });
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+    hero.style.transformOrigin = '0 0';
+    city.addEventListener('click', fly);
+    let prev = root.dataset.uiStyle;
+    new MutationObserver(() => { const c = root.dataset.uiStyle; if (c !== prev) { prev = c; if (c === 'eagle') setTimeout(fly, 250); } }).observe(root, { attributes: true, attributeFilter: ['data-ui-style'] });
+    if (isEagle()) setTimeout(fly, 600);
+  })();
+  </script>
 </body>
 </html>
