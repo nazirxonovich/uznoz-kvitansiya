@@ -38,7 +38,7 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
     body {
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       position: relative;
@@ -677,6 +677,8 @@
         height: 40mm !important;
       }
       body * { visibility: hidden !important; }
+      body.print-invite #invitePrintHost, body.print-invite #invitePrintHost img,
+      body.print-doc-mode #docPrintHost, body.print-doc-mode #docPrintHost * { visibility: visible !important; }
       #printPhotoImg, #photoSheetCanvas {
         visibility: visible !important;
         position: fixed !important;
@@ -7074,6 +7076,14 @@ updatePreview();
           </div>
 
           <div id="adFormWrap" class="hidden space-y-2 text-xs">
+            <label class="block space-y-0.5">
+              <span class="text-[10px] font-semibold text-slate-500">Bosma o‘lchami</span>
+              <select id="adSheets" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-studio-850 font-semibold">
+                <option value="1" selected>Oddiy: 1 ta A4 varaq</option>
+                <option value="4">Katta plakat: 4 ta A4 varaq (2×2)</option>
+              </select>
+              <span id="adPosterHint" class="hidden block text-[10px] leading-snug text-slate-500 dark:text-slate-400"></span>
+            </label>
             <div class="grid grid-cols-2 gap-1.5">
               <label class="space-y-0.5">
                 <span class="text-[10px] font-semibold text-slate-500">Rang mavzusi</span>
@@ -7138,10 +7148,21 @@ updatePreview();
                     <span>Avto to‘ldirish</span>
                   </label>
                 </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer"><span>Harf rangi</span><input id="adTextColor" type="color" value="#e30613" class="w-8 h-6 rounded border border-slate-300 dark:border-slate-700 cursor-pointer" /></label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer"><span>Kontur rangi</span><input id="adStrokeColor" type="color" value="#000000" class="w-8 h-6 rounded border border-slate-300 dark:border-slate-700 cursor-pointer" /></label>
+                  <button id="btnAdColorReset" type="button" title="Qizil harf, qora kontur" class="px-2 py-1 rounded-md bg-white dark:bg-studio-900 border border-slate-300 dark:border-slate-700 text-[10px]">↺ Standart</button>
+                  <label class="inline-flex items-center gap-1 cursor-pointer" title="Har bir qator o‘z o‘lchamida varaq eniga to‘ladi"><input id="adPerLine" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600" /><span>Har qator eniga to‘lsin</span></label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer" title="Qator qisqa bo‘lsa, harflar balandlikka cho‘ziladi"><input id="adStretch" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600" /><span>Bo‘yiga cho‘zish</span></label>
+                </div>
+                <label class="block space-y-0.5 text-[10px]">
+                  <div class="flex justify-between"><span>Kontur qalinligi</span><span id="valAdStroke" class="font-bold tabular-nums">3%</span></div>
+                  <input id="adStrokeW" type="range" min="0" max="8" step="0.5" value="3" class="w-full" />
+                </label>
                 <div class="grid grid-cols-2 gap-2 text-[10px]">
                   <label class="space-y-0.5">
                     <div class="flex justify-between"><span>Shrift kattaligi</span><span id="valAdFontSize" class="font-bold tabular-nums">Avto</span></div>
-                    <input id="adFontSize" type="range" min="40" max="420" value="180" class="w-full" />
+                    <input id="adFontSize" type="range" min="40" max="1200" value="180" class="w-full" />
                   </label>
                   <label class="space-y-0.5">
                     <div class="flex justify-between"><span>Qator oralig‘i</span><span id="valAdLineH" class="font-bold tabular-nums">1.16</span></div>
@@ -13351,7 +13372,211 @@ Xarid cheki`;
       return `${st}${wt}${Math.round(sizePx)}px ${fam}`;
     }
 
+    // A4 e'lon: harf rangi va konturi (standart: qizil harf, qora kontur)
+    const AD_INK_KEY = 'uznoz_ad_ink_v1';
+    const AD_INK_DEFAULT = { color: '#e30613', stroke: '#000000', width: 3, stretch: true, perLine: true };
+    function getAdInk() {
+      return {
+        color: $('adTextColor')?.value || AD_INK_DEFAULT.color,
+        stroke: $('adStrokeColor')?.value || AD_INK_DEFAULT.stroke,
+        k: Number($('adStrokeW')?.value ?? AD_INK_DEFAULT.width) / 100
+      };
+    }
+    // Kontur harf ortidan chiziladi, shuning uchun harfning o'zi ingichkalashmaydi
+    function drawAdText(ctx, text, x, y, size, fill, ink) {
+      if (ink.k > 0) {
+        ctx.save();
+        ctx.shadowColor = 'transparent';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = size * ink.k * 2;
+        ctx.strokeStyle = ink.stroke;
+        ctx.strokeText(text, x, y);
+        ctx.restore();
+      }
+      ctx.fillStyle = fill;
+      ctx.fillText(text, x, y);
+    }
+    // Berilgan o'lchamda matn egallaydigan haqiqiy joy (harf chegaralari va kontur bilan)
+    function measureAdBlock(ctx, srcLines, size, availW, ratio, ink) {
+      ctx.font = getAdFontStr(size);
+      const edge = size * ink.k;
+      const lines = [];
+      srcLines.forEach(l => wrapCanvasLines(ctx, l, availW - edge * 2).forEach(seg => lines.push(seg)));
+      let maxW = 0;
+      lines.forEach(l => { maxW = Math.max(maxW, ctx.measureText(l).width); });
+      const first = ctx.measureText(lines[0] || 'A');
+      const last = ctx.measureText(lines[lines.length - 1] || 'A');
+      const asc = first.actualBoundingBoxAscent + edge;
+      const desc = Math.max(last.actualBoundingBoxDescent, adTypo.underline ? size * 0.18 : 0) + edge;
+      const lineH = size * ratio;
+      return { size, lines, lineH, asc, desc, w: maxW + edge * 2, h: asc + desc + lineH * (lines.length - 1) };
+    }
+    // Sig'adigan ENG KATTA o'lchamni topadi: yuqori chegara yo'q, faqat qog'ozning o'zi
+    function fitAdBlock(ctx, srcLines, availW, availH, ratio, ink) {
+      let lo = 12, hi = Math.max(availW, availH) * 1.6;
+      let best = measureAdBlock(ctx, srcLines, lo, availW, ratio, ink);
+      while (hi - lo > 0.5) {
+        const mid = (lo + hi) / 2;
+        const b = measureAdBlock(ctx, srcLines, mid, availW, ratio, ink);
+        if (b.w <= availW && b.h <= availH) { best = b; lo = mid; } else hi = mid;
+      }
+      return best;
+    }
+    // So'zlarni k ta qatorga eni imkon qadar teng qilib bo'ladi
+    function splitAdBalanced(ctx, words, k) {
+      const n = words.length;
+      const width = (a, b) => ctx.measureText(words.slice(a, b).join(' ')).width;
+      const best = [new Array(n + 1).fill(Infinity)], from = [[]];
+      best[0][0] = 0;
+      for (let r = 1; r <= k; r++) {
+        best[r] = new Array(n + 1).fill(Infinity); from[r] = [];
+        for (let e = r; e <= n; e++) for (let a = r - 1; a < e; a++) {
+          const v = Math.max(best[r - 1][a], width(a, e));
+          if (v < best[r][e]) { best[r][e] = v; from[r][e] = a; }
+        }
+      }
+      const out = [];
+      for (let r = k, e = n; r > 0; r--) { const a = from[r][e]; out.unshift(words.slice(a, e).join(' ')); e = a; }
+      return out;
+    }
+    // Har qator alohida: hammasi enga to'ladi, bo'yi sig'masa eng katta qatorlargina kichrayadi
+    function fitAdPerLine(ctx, srcLines, availW, availH, ratio, ink) {
+      const U = 200;
+      ctx.font = getAdFontStr(U);
+      const src = srcLines.map(l => l.split(/\s+/).filter(Boolean)).filter(w => w.length);
+      const gapK = Math.max(0.03, ratio - 1);
+      const cache = {};
+      const segsOf = (i, k) => cache[i + '_' + k] || (cache[i + '_' + k] = splitAdBalanced(ctx, src[i], k).map(text => {
+        const m = ctx.measureText(text);
+        return {
+          text, w: m.width / U,
+          a: m.actualBoundingBoxAscent / U + ink.k,
+          d: Math.max(m.actualBoundingBoxDescent / U, adTypo.underline ? 0.18 : 0) + ink.k
+        };
+      }));
+      const seen = new Set();
+      let best = null;
+      for (let base = availW; base > 14; base *= 0.92) {
+        const ks = src.map(words => Math.min(words.length, wrapCanvasLines(ctx, words.join(' '), availW * U / base).length));
+        const key = ks.join();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const rows = [];
+        src.forEach((words, i) => {
+          const segs = segsOf(i, ks[i]);
+          const sizes = segs.map(g => availW / (g.w + ink.k * 2));
+          // Uzun gap bo'laklari bir xil o'lchamda qoladi, aks holda o'qish qiyinlashadi
+          const common = segs.length > 1 && words.length > 4 ? Math.min(...sizes) : 0;
+          // Bitta gapning qatorlari orasidagi masofa ham bir tekis bo'lsin
+          const even = common ? { a: Math.max(...segs.map(g => g.a)), d: Math.max(...segs.map(g => g.d)) } : null;
+          segs.forEach((g, j) => rows.push({ ...g, ...even, tight: Boolean(common && j), max: common || sizes[j] }));
+        });
+        const total = (cap) => {
+          let h = 0;
+          rows.forEach((r, j) => {
+            r.size = Math.min(r.max, cap);
+            r.gap = j ? gapK * (r.tight ? 0.4 : 1) * (r.size + rows[j - 1].size) / 2 : 0;
+            h += r.size * (r.a + r.d) + r.gap;
+          });
+          return h;
+        };
+        let lo = 0, hi = Math.max(...rows.map(r => r.max));
+        if (total(hi) > availH) {
+          for (let t = 0; t < 40; t++) { const mid = (lo + hi) / 2; if (total(mid) <= availH) lo = mid; else hi = mid; }
+          hi = lo;
+        }
+        const h = total(hi);
+        const szs = rows.map(r => r.size);
+        const area = rows.reduce((sum, r) => sum + r.size * r.size * r.w * (r.a + r.d), 0);
+        const score = area * Math.pow(Math.min(...szs) / Math.max(...szs), 0.2);
+        if (!best || score > best.score) best = { score, h, rows: rows.map(r => ({ ...r })) };
+      }
+      return best;
+    }
+    function drawAdRow(ctx, line, tx, ty, size, fill, ink, sy) {
+      if (sy > 1.01 && ink.k > 0) {
+        // Cho'zilgan harfda ham kontur har tomondan bir xil qalin chiqsin
+        const edge = size * ink.k;
+        ctx.fillStyle = ink.stroke;
+        for (let i = 0; i < 48; i++) {
+          const t = i / 48 * Math.PI * 2;
+          ctx.fillText(line, tx + Math.cos(t) * edge, ty + Math.sin(t) * edge / sy);
+        }
+        ctx.fillStyle = fill;
+        ctx.fillText(line, tx, ty);
+      } else drawAdText(ctx, line, tx, ty, size, fill, ink);
+    }
+    function drawAdPerLine(ctx, b, x, y, w, h, fill, ink) {
+      const sy = $('adStretch')?.checked ? Math.min(2.2, Math.max(1, h / b.h)) : 1;
+      const n = b.rows.length;
+      const extra = n > 1 ? Math.min((h - b.h * sy) / sy / (n - 1), b.h * 0.12 / n) : 0;
+      const totalH = b.h + Math.max(0, extra) * (n - 1);
+      const align = adTypo.align || 'center';
+      ctx.save();
+      ctx.translate(0, y + (h - totalH * sy) / 2);
+      ctx.scale(1, sy);
+      ctx.textAlign = align;
+      ctx.textBaseline = 'alphabetic';
+      let ty = 0;
+      b.rows.forEach((r, j) => {
+        ctx.font = getAdFontStr(r.size);
+        const edge = r.size * ink.k;
+        const tx = align === 'left' ? x + edge : align === 'right' ? x + w - edge : x + w / 2;
+        ty += r.gap + (j ? Math.max(0, extra) : 0) + r.size * r.a;
+        if (adTypo.underline) {
+          const mw = r.size * r.w, uh = Math.max(4, r.size * 0.055), uy = ty + r.size * 0.12;
+          const ux = align === 'center' ? tx - mw / 2 : align === 'right' ? tx - mw : tx;
+          if (ink.k > 0) { ctx.fillStyle = ink.stroke; ctx.fillRect(ux - edge, uy - edge, mw + edge * 2, uh + edge * 2); }
+          ctx.fillStyle = fill; ctx.fillRect(ux, uy, mw, uh);
+        }
+        drawAdRow(ctx, r.text, tx, ty, r.size, fill, ink, sy);
+        ty += r.size * r.d;
+      });
+      ctx.restore();
+      return Math.max(...b.rows.map(r => r.size));
+    }
+    function drawAdBlock(ctx, b, x, y, w, h, fill, ink, fillHeight) {
+      const n = b.lines.length;
+      let sy = 1;
+      if (fillHeight) {
+        if ($('adStretch')?.checked) sy = Math.min(2.5, Math.max(1, h / b.h));
+        const spare = h - b.h * sy;
+        // Ortgan balandlik qatorlar orasiga teng taqsimlanadi
+        if (n > 1 && spare > 0) {
+          const add = Math.min(spare / sy / (n - 1), b.lineH * 0.35 / (sy * sy));
+          b.lineH += add; b.h += add * (n - 1);
+        }
+      }
+      const align = adTypo.align || 'center';
+      const edge = b.size * ink.k;
+      const tx = align === 'left' ? x + edge : align === 'right' ? x + w - edge : x + w / 2;
+      ctx.save();
+      ctx.translate(0, y + (h - b.h * sy) / 2);
+      ctx.scale(1, sy);
+      ctx.textAlign = align;
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = getAdFontStr(b.size);
+      let ty = b.asc;
+      b.lines.forEach(line => {
+        if (adTypo.underline) {
+          const mw = ctx.measureText(line).width;
+          const ux = align === 'center' ? tx - mw / 2 : align === 'right' ? tx - mw : tx;
+          const uh = Math.max(4, b.size * 0.055), uy = ty + b.size * 0.12;
+          if (ink.k > 0) {
+            ctx.fillStyle = ink.stroke;
+            ctx.fillRect(ux - edge, uy - edge, mw + edge * 2, uh + edge * 2);
+          }
+          ctx.fillStyle = fill;
+          ctx.fillRect(ux, uy, mw, uh);
+        }
+        drawAdRow(ctx, line, tx, ty, b.size, fill, ink, sy);
+        ty += b.lineH;
+      });
+      ctx.restore();
+    }
+
     function renderAdToCanvas(ctx, W, H) {
+      const ink = getAdInk();
       const thKey = $('adTheme')?.value || 'outline';
       const th = AD_THEMES[thKey] || AD_THEMES.outline;
       const isOutline = Boolean(th.isOutline);
@@ -13446,26 +13671,31 @@ Xarid cheki`;
         return;
       }
 
-      // Headline
+      // Sarlavha: asosiy matn bo'lmasa, butun varaqni o'zi to'ldiradi
       if (title) {
-        ctx.save();
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        let titleSize = isLand ? (bodyLines.length ? 156 : 260) : (bodyLines.length ? 148 : 220);
-        ctx.font = getAdFontStr(titleSize);
-        while (ctx.measureText(title).width > innerW * 0.96 && titleSize > 52) {
-          titleSize -= 6;
-          ctx.font = getAdFontStr(titleSize);
+        const alone = !bodyLines.length;
+        const reserve = (subtitle ? 100 : 0) + (badge ? 160 : 0);
+        const freeH = Math.max(120, bottomLimit - cursorY - reserve);
+        const tH = alone ? freeH : Math.min(freeH * 0.4, H * (isLand ? 0.17 : 0.12));
+        const tW = innerW - 40;
+        const poster = alone && autoSize && $('adPerLine')?.checked;
+        let tb;
+        if (poster) tb = fitAdPerLine(ctx, [title], tW, tH, lineRatio, ink);
+        else if (alone) tb = autoSize ? fitAdBlock(ctx, [title], tW, tH, lineRatio, ink) : measureAdBlock(ctx, [title], manualSize, tW, lineRatio, ink);
+        else {
+          // Matn bilan birga: bir qatorga sig'sa bir qator, uzun bo'lsa ikki qatorga bo'linadi
+          tb = fitAdBlock(ctx, [title], tW, tH, lineRatio, ink);
         }
-        if (!isOutline) {
-          ctx.shadowColor = 'rgba(0,0,0,0.34)';
-          ctx.shadowBlur = 20;
-          ctx.shadowOffsetY = 8;
+        const boxH = alone ? tH : tb.h;
+        if (poster) {
+          const big = drawAdPerLine(ctx, tb, innerX + 20, cursorY, tW, boxH, isOutline ? ink.color : '#ffffff', ink);
+          if ($('valAdFontSize')) $('valAdFontSize').textContent = `Avto (${Math.round(big)})`;
+        } else if (alone) {
+          const lbl = $('valAdFontSize');
+          if (lbl) lbl.textContent = autoSize ? `Avto (${Math.round(tb.size)})` : String(Math.round(tb.size));
         }
-        ctx.fillStyle = isOutline ? th.textColor : '#ffffff';
-        ctx.fillText(title, W / 2, cursorY);
-        ctx.restore();
-        cursorY += titleSize + 20;
+        if (!poster) drawAdBlock(ctx, tb, innerX + 20, cursorY, tW, boxH, isOutline ? ink.color : '#ffffff', ink, alone && autoSize);
+        cursorY += boxH + 28;
       }
 
       // Subtitle
@@ -13479,8 +13709,7 @@ Xarid cheki`;
           subSize -= 4;
           ctx.font = getAdFontStr(subSize);
         }
-        ctx.fillStyle = isOutline ? th.subColor : th.accent;
-        ctx.fillText(subtitle, W / 2, cursorY);
+        drawAdText(ctx, subtitle, W / 2, cursorY, subSize, isOutline ? ink.color : th.accent, ink);
         ctx.restore();
         cursorY += subSize + 22;
       }
@@ -13542,61 +13771,18 @@ Xarid cheki`;
         const availW = cardW - (isOutline ? 56 : 92);
         const availH = cardH - 44;
 
-        let fSize = autoSize ? (isLand ? 440 : 400) : manualSize;
-        let wrapped = [];
-        let lineH = 0;
-        let totalH = 0;
-
-        if (autoSize) {
-          while (fSize >= 24) {
-            ctx.font = getAdFontStr(fSize);
-            lineH = Math.round(fSize * lineRatio);
-            wrapped = [];
-            let maxLineW = 0;
-            for (const bl of bodyLines) {
-              const segs = wrapCanvasLines(ctx, bl, availW);
-              segs.forEach(seg => {
-                wrapped.push(seg);
-                const lw = ctx.measureText(seg).width;
-                if (lw > maxLineW) maxLineW = lw;
-              });
-            }
-            totalH = wrapped.length * lineH;
-            if (totalH <= availH && maxLineW <= availW * 1.01) break;
-            fSize -= 6;
-          }
-          const lbl = $('valAdFontSize');
-          if (lbl) lbl.textContent = `Avto (${Math.round(fSize)})`;
+        const bx = cardX + (cardW - availW) / 2;
+        const lbl = $('valAdFontSize');
+        if (autoSize && $('adPerLine')?.checked) {
+          const big = drawAdPerLine(ctx, fitAdPerLine(ctx, bodyLines, availW, availH, lineRatio, ink), bx, cardY + 22, availW, availH, ink.color, ink);
+          if (lbl) lbl.textContent = `Avto (${Math.round(big)})`;
         } else {
-          ctx.font = getAdFontStr(fSize);
-          lineH = Math.round(fSize * lineRatio);
-          bodyLines.forEach(bl => wrapCanvasLines(ctx, bl, availW).forEach(seg => wrapped.push(seg)));
-          totalH = wrapped.length * lineH;
-          const lbl = $('valAdFontSize');
-          if (lbl) lbl.textContent = String(Math.round(fSize));
+          const block = autoSize
+            ? fitAdBlock(ctx, bodyLines, availW, availH, lineRatio, ink)
+            : measureAdBlock(ctx, bodyLines, manualSize, availW, lineRatio, ink);
+          if (lbl) lbl.textContent = autoSize ? `Avto (${Math.round(block.size)})` : String(Math.round(block.size));
+          drawAdBlock(ctx, block, bx, cardY + 22, availW, availH, ink.color, ink, autoSize);
         }
-
-        let ty = cardY + (cardH - totalH) / 2;
-        const align = adTypo.align || 'center';
-        const tx = align === 'left' ? cardX + (isOutline ? 28 : 46)
-                 : align === 'right' ? cardX + cardW - (isOutline ? 28 : 46)
-                 : W / 2;
-
-        ctx.save();
-        ctx.textAlign = align;
-        ctx.textBaseline = 'top';
-        ctx.font = getAdFontStr(fSize);
-        ctx.fillStyle = '#0f172a';
-        wrapped.forEach(line => {
-          ctx.fillText(line, tx, ty);
-          if (adTypo.underline) {
-            const mw = ctx.measureText(line).width;
-            const ux = align === 'center' ? tx - mw / 2 : align === 'right' ? tx - mw : tx;
-            ctx.fillRect(ux, ty + fSize * 1.02, mw, Math.max(4, Math.round(fSize * 0.055)));
-          }
-          ty += lineH;
-        });
-        ctx.restore();
       }
 
       // Centered Footer Bar
@@ -13634,7 +13820,7 @@ Xarid cheki`;
               ctx.lineWidth = 4;
               ctx.stroke();
             }
-            const mat = UzQrGen.generate(qrText);
+            const mat = UzQrGen.create(qrText).mod;
             const n = mat.length;
             const qPad = 12;
             const cell = (qrSize - qPad * 2) / n;
@@ -13652,7 +13838,7 @@ Xarid cheki`;
         const txCenter = innerX + (innerW - qrReserved) / 2;
         const maxTxtW = innerW - qrReserved - 46;
         const lines = [];
-        if (phone) lines.push({ text: '☎ ' + phone, size: isLand ? 88 : 98, color: isOutline ? '#0f172a' : th.accent, weight: 900 });
+        if (phone) lines.push({ text: '☎ ' + phone, size: isLand ? 88 : 98, color: isOutline ? ink.color : th.accent, weight: 900, ink: true });
         if (address) lines.push({ text: address, size: isLand ? 42 : 48, color: isOutline ? '#1e293b' : '#ffffff', weight: 700 });
         if (footer) lines.push({ text: footer, size: isLand ? 32 : 36, color: isOutline ? '#475569' : 'rgba(255,255,255,0.85)', weight: 600 });
 
@@ -13669,13 +13855,53 @@ Xarid cheki`;
               sz -= 3;
               ctx.font = `${item.weight} ${sz}px Inter, system-ui, sans-serif`;
             }
-            ctx.fillStyle = item.color;
-            ctx.fillText(item.text, txCenter, fy);
+            if (item.ink) drawAdText(ctx, item.text, txCenter, fy, sz, item.color, ink);
+            else { ctx.fillStyle = item.color; ctx.fillText(item.text, txCenter, fy); }
             fy += stepH;
           });
           ctx.restore();
         }
       }
+    }
+    // Katta plakat: e'lon 2×2 ta A4 ga bo'linadi. Printer varaq chetiga bosolmagani uchun
+    // har varaqda 8 mm hoshiya qoladi, varaqlar punktir bo'ylab kesib ulanadi.
+    const AD_POSTER_MARGIN = 8;
+    function isAdPoster() { return invState.mode === 'ad' && $('adSheets')?.value === '4'; }
+    function adPosterGeom() {
+      const land = ($('adOrientation')?.value || 'portrait') === 'landscape';
+      const pw = land ? 297 : 210, ph = land ? 210 : 297;
+      return { land, pw, ph, tw: pw - AD_POSTER_MARGIN * 2, th: ph - AD_POSTER_MARGIN * 2 };
+    }
+    // Butun plakatni chizadi; pxPerMm — bosma aniqligi
+    function renderAdPoster(pxPerMm) {
+      const g = adPosterGeom();
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(g.tw * 2 * pxPerMm); cv.height = Math.round(g.th * 2 * pxPerMm);
+      const ctx = cv.getContext('2d');
+      const W = g.land ? 2339 : 1654;
+      const k = cv.width / W;
+      ctx.scale(k, k);
+      renderAdToCanvas(ctx, W, cv.height / k);
+      return cv;
+    }
+    function renderAdPosterPages() {
+      const g = adPosterGeom(), q = 200 / 25.4, m = AD_POSTER_MARGIN * q;
+      const full = renderAdPoster(q);
+      const tw = full.width / 2, th = full.height / 2;
+      const names = ['yuqori chap', 'yuqori o‘ng', 'pastki chap', 'pastki o‘ng'];
+      return names.map((name, i) => {
+        const col = i % 2, row = i >> 1;
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(g.pw * q); cv.height = Math.round(g.ph * q);
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(full, col * tw, row * th, tw, th, m, m, tw, th);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.setLineDash([12, 10]);
+        ctx.strokeRect(m - 1, m - 1, tw + 2, th + 2);
+        ctx.fillStyle = '#64748b'; ctx.font = '600 20px Inter, Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(`${i + 1}/4, ${name}. Punktir bo‘ylab kesing`, cv.width / 2, row ? cv.height - m * 0.36 : m * 0.64);
+        return cv;
+      });
     }
     function isInviteLandscapeCount(cnt) {
       return cnt === 1 || cnt === 4 || cnt === 'a4_4';
@@ -13692,7 +13918,16 @@ Xarid cheki`;
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
       if (invState.mode === 'ad') {
-        renderAdToCanvas(ctx, W, H);
+        if (!isAdPoster()) { renderAdToCanvas(ctx, W, H); return; }
+        // Ko'rinish: yig'ilgan plakat va varaqlar tutashadigan chiziqlar
+        const full = renderAdPoster(W / (adPosterGeom().tw * 2));
+        cv.width = full.width; cv.height = full.height;
+        ctx.drawImage(full, 0, 0);
+        ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 5; ctx.setLineDash([26, 18]);
+        ctx.beginPath();
+        ctx.moveTo(cv.width / 2, 0); ctx.lineTo(cv.width / 2, cv.height);
+        ctx.moveTo(0, cv.height / 2); ctx.lineTo(cv.width, cv.height / 2);
+        ctx.stroke();
         return;
       }
       const getG = (idx) => Array.isArray(guestListOverride) ? (guestListOverride[idx] || '') : undefined;
@@ -13983,6 +14218,7 @@ Xarid cheki`;
         if ($('invFormWrap')) $('invFormWrap').classList.toggle('hidden', mode !== 'invite');
         if ($('cardFormWrap')) $('cardFormWrap').classList.toggle('hidden', mode !== 'card');
         if ($('adFormWrap')) $('adFormWrap').classList.toggle('hidden', mode !== 'ad');
+        document.querySelectorAll('[id^="btnInvCount"]').forEach(b => { b.style.display = mode === 'ad' ? 'none' : ''; });
         if ($('invTheme') && $('invTheme').parentElement) $('invTheme').parentElement.classList.toggle('hidden', mode === 'ad');
         renderInviteCanvas();
       };
@@ -14020,7 +14256,33 @@ Xarid cheki`;
         if ($('valAdLineH')) $('valAdLineH').textContent = Number($('adLineH').value).toFixed(2);
         renderInviteCanvas();
       });
-      ['adTheme','adOrientation','adTitle','adBadge','adSubtitle','adBody','adPhone','adAddress','adFooter','adShowQr','adQrData','adFont','adFontAuto'].forEach(id => {
+      const saveAdInk = () => {
+        if ($('valAdStroke')) $('valAdStroke').textContent = $('adStrokeW').value + '%';
+        try { localStorage.setItem(AD_INK_KEY, JSON.stringify({ color: $('adTextColor').value, stroke: $('adStrokeColor').value, width: Number($('adStrokeW').value), stretch: $('adStretch').checked, perLine: $('adPerLine').checked })); } catch (e) {}
+      };
+      const setAdInk = (v) => {
+        $('adTextColor').value = v.color; $('adStrokeColor').value = v.stroke;
+        $('adStrokeW').value = v.width; $('adStretch').checked = !!v.stretch; $('adPerLine').checked = !!v.perLine;
+        $('valAdStroke').textContent = $('adStrokeW').value + '%';
+      };
+      let savedInk = {};
+      try { savedInk = JSON.parse(localStorage.getItem(AD_INK_KEY) || '{}') || {}; } catch (e) {}
+      setAdInk({ ...AD_INK_DEFAULT, ...savedInk });
+      ['adTextColor','adStrokeColor','adStrokeW','adStretch','adPerLine'].forEach(id => $(id).addEventListener('input', () => { saveAdInk(); renderInviteCanvas(); }));
+      $('btnAdColorReset').addEventListener('click', () => { setAdInk(AD_INK_DEFAULT); saveAdInk(); renderInviteCanvas(); });
+      // Qalin shrift yuklangach o'lcham qayta hisoblanadi
+      if ($('btnInvModeAd') && document.fonts?.load) $('btnInvModeAd').addEventListener('click', () => {
+        Promise.all([document.fonts.load('900 100px Inter', 'Aa‘'), document.fonts.load('900 100px Inter', 'Яя')])
+          .then(() => { if (invState.mode === 'ad') renderInviteCanvas(); }).catch(() => {});
+      });
+      const syncPosterHint = () => {
+        const g = adPosterGeom(), hint = $('adPosterHint');
+        hint.classList.toggle('hidden', !isAdPoster());
+        hint.textContent = `Tayyor o‘lchami ${(g.tw * 2 / 10).toFixed(1)} × ${(g.th * 2 / 10).toFixed(1)} sm. Chop etishda masshtabni 100% qoldiring, varaqlarni punktir bo‘ylab kesib ulang.`;
+      };
+      ['adSheets','adOrientation'].forEach(id => $(id).addEventListener('change', syncPosterHint));
+      $('btnInvModeAd').addEventListener('click', syncPosterHint);
+      ['adSheets','adTheme','adOrientation','adTitle','adBadge','adSubtitle','adBody','adPhone','adAddress','adFooter','adShowQr','adQrData','adFont','adFontAuto'].forEach(id => {
         const el = $(id);
         if (el) {
           el.addEventListener('input', renderInviteCanvas);
@@ -14034,6 +14296,11 @@ Xarid cheki`;
       const cv = $('inviteCanvas');
       if (!cv) return null;
       const spec = getInvitePageSpec(invState.count);
+      if (isAdPoster()) {
+        return buildMultiPagePdfBlob(renderAdPosterPages().map(pg => ({
+          jpegBytes: canvasToJpegBytes(pg, 0.92), imgW: pg.width, imgH: pg.height, pageW: spec.ptW, pageH: spec.ptH
+        })));
+      }
       const jpegBytes = canvasToJpegBytes(cv, 0.92);
       return buildMultiPagePdfBlob([{
         jpegBytes,
@@ -14047,7 +14314,7 @@ Xarid cheki`;
       $('btnInvDownloadPdf').addEventListener('click', () => {
         const blob = buildCurrentInvitePdfBlob();
         if (!blob) return;
-        const prefix = invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma';
+        const prefix = isAdPoster() ? 'uznoz_plakat_4xA4' : invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma';
         openPdfBlob(blob, `${prefix}_${receiptFileDate()}.pdf`);
         if (typeof showToast === 'function') showToast('PDF ochildi!', 'success');
       });
@@ -14056,7 +14323,7 @@ Xarid cheki`;
       $('btnInvOpenPdf').addEventListener('click', () => {
         const blob = buildCurrentInvitePdfBlob();
         if (!blob) return;
-        const prefix = invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma';
+        const prefix = isAdPoster() ? 'uznoz_plakat_4xA4' : invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka' : 'taklifnoma';
         openPdfBlob(blob, `${prefix}_${receiptFileDate()}.pdf`);
       });
     }
@@ -14064,8 +14331,8 @@ Xarid cheki`;
       $('btnInvDownloadPng').addEventListener('click', () => {
         renderInviteCanvas();
         const a = document.createElement('a');
-        a.download = (invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka_102x152' : 'taklifnoma_102x152') + '.png';
-        a.href = $('inviteCanvas').toDataURL('image/png');
+        a.download = (isAdPoster() ? 'uznoz_plakat' : invState.mode === 'ad' ? 'uznoz_elon_A4' : invState.mode === 'card' ? 'uznoz_vizitka_102x152' : 'taklifnoma_102x152') + '.png';
+        a.href = (isAdPoster() ? renderAdPoster(200 / 25.4) : $('inviteCanvas')).toDataURL('image/png');
         a.click();
       });
     }
@@ -14081,7 +14348,18 @@ Xarid cheki`;
         const _ph = _spec.ph;
         const modeCls = _spec.modeCls;
         setDynamicPrintPage(`@page { size: ${_pw} ${_ph}; margin: 0; }`);
-        img.src = cv.toDataURL('image/png');
+        const extra = [];
+        if (isAdPoster()) {
+          const pages = renderAdPosterPages().map(pg => pg.toDataURL('image/png'));
+          img.src = pages[0];
+          pages.slice(1).forEach(src => {
+            const im = document.createElement('img');
+            im.src = src; im.alt = 'Plakat';
+            host.appendChild(im); extra.push(im);
+          });
+          document.documentElement.classList.add('print-invite-batch');
+          document.body.classList.add('print-invite-batch');
+        } else img.src = cv.toDataURL('image/png');
         document.body.classList.remove('print-receipt', 'print-invite-landscape', 'print-invite-portrait', 'print-invite-a4-portrait', 'print-invite-a4-landscape');
         document.documentElement.classList.remove('print-receipt-mode', 'print-invite-landscape', 'print-invite-portrait', 'print-invite-a4-portrait', 'print-invite-a4-landscape');
         document.documentElement.classList.add('print-invite-mode', modeCls);
@@ -14089,11 +14367,17 @@ Xarid cheki`;
         const cleanup = () => {
           document.body.classList.remove('print-invite', 'print-invite-landscape', 'print-invite-portrait', 'print-invite-a4-portrait', 'print-invite-a4-landscape');
           document.documentElement.classList.remove('print-invite-mode', 'print-invite-landscape', 'print-invite-portrait', 'print-invite-a4-portrait', 'print-invite-a4-landscape');
+          if (extra.length) {
+            extra.forEach(im => im.remove());
+            document.body.classList.remove('print-invite-batch');
+            document.documentElement.classList.remove('print-invite-batch');
+          }
           window.removeEventListener('afterprint', cleanup);
         };
         window.addEventListener('afterprint', cleanup);
         const go = () => { window.print(); };
-        if (img.complete) setTimeout(go, 80);
+        if (extra.length) Promise.all([img, ...extra].map(im => im.decode().catch(() => {}))).then(go);
+        else if (img.complete) setTimeout(go, 80);
         else { img.onload = () => setTimeout(go, 40); }
         setTimeout(cleanup, 5000);
       });
